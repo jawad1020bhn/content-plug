@@ -42,6 +42,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 009 | `quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v4.mp4` | Aal-e-Imran 3:193–194 | Mohamed Siddiq El-Minshawi | en | 48.02 s | 35.9 MB | `45bb2853c9f7` | **v4** — 30 px taller at the same width; layout another 40 px higher |
 | 010 | `quran-010_az-zumar_39-53_minshawi_en_1080x1920_v1.mp4` | Az-Zumar 39:53 | Mohamed Siddiq El-Minshawi | en | 25.00 s | 21.1 MB | `5dbcf38fe1fb` | **review-ready** — full ayah, separate mercy-hook cover, Board K waterfall gorge |
 | 010 | `quran-010_az-zumar_39-53_minshawi_en_1080x1920_v2.mp4` | Az-Zumar 39:53 | Mohamed Siddiq El-Minshawi | en | 25.00 s | 12.6 MB | `f4dd530c0603` | **v2 review-ready** — user pin with flowers, tree and cloud; same recitation and subtitle timing |
+| 011 | `quran-011_ad-duha_93-4-5_ad-dussary_en_1080x1920_v1.mp4` | Ad-Duha 93:4–5 | Sheikh Yasser Al-Dosari | en | 8.90 s | 4.2 MB | `545c5a88e253` | **review-ready** — user pin, animated verse reveal and matching loop |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -81,6 +82,7 @@ projections.
 | 009 v4 | same user pin as v3 | same source and top alignment as v3 | 144 | Identical AAC to 009 v3 | 860×1086 popup, 30 px taller; 40 px layout lift from v3 verified on title, captions and progress line |
 | 010 | Pinterest board “K” (`jawed1025t`) | candidate **010**, continuous waterfall gorge at 21.50–42.60 s (~0.84×), no grading | 121 | Minshawi Murattal at native pace, lead trim/tail pad only (−15.14 LUFS, −0.62 dBTP) | 4 Rowwad beats, 860×1106 popup, 25.00 s, mercy hook on cover only |
 | 010 v2 | user pin (pin.it/7bsc63iXb) | pin **1119214944936122501**, 10.43 s flower field and cloud, two passes with 0.4 s dissolve | 121 | Identical AAC to 010 v1 | Same 860×1106 popup and 4 Rowwad beats; crop biased upward to keep the cloud and tree; 25.00 s |
+| 011 | user pin (pin.it/38Pvxueio) | pin **1119214944936119730**, prayer rug and alpine window pan, 0.20–9.10 s | 160 | Al-Dosari Murattal, original pace, trim and silent pad only (−12.0 LUFS, −0.5 dBTP) | 3 Saheeh beats, 860×1090 popup, kinetic edging and verse progress, loop luma MAE 0.400 |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.

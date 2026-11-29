@@ -1,0 +1,99 @@
+{
+  "series": "quran",
+  "slot": "011",
+  "slug": "011_ad-duha_93-4-5_ad-dussary",
+  "version": "v1",
+  "status": "review-ready",
+  "file": "outputs/quran-011_ad-duha_93-4-5_ad-dussary_en_1080x1920_v1.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 8.9,
+  "bytes": 4244086,
+  "sha256": "545c5a88e25362e316425d3ee0f438e69f6ce4d2469e26bc3e7d23fd7fa269f0",
+  "title": "And You Will Be Satisfied | Ad-Duha 93:4–5 | Yasser Al-Dosari",
+  "surah": {
+    "name": "Ad-Duha",
+    "number": 93,
+    "ayah_range": "4–5"
+  },
+  "reciter": {
+    "name": "Sheikh Yasser Al-Dosari",
+    "qf_chapter_reciter_id": 97,
+    "style": "Murattal"
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_id": "1119214944936119730",
+    "pin_url": "https://pin.it/38Pvxueio",
+    "uploader": "𝚀𝚄𝚁'𝙰𝙽 -قرآن",
+    "source_window_s": [
+      0.2,
+      9.1
+    ],
+    "scene": "Prayer rug and alpine valley through a window",
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "visual_polish": {
+    "opener": "Popup visible at frame zero with a traveling light sweep",
+    "popup_px": {
+      "width": 860,
+      "height": 1090,
+      "top": 160,
+      "left": 110,
+      "radius": 64
+    },
+    "beat_times": [
+      [
+        0.17,
+        4.38
+      ],
+      [
+        4.38,
+        7.1
+      ],
+      [
+        7.1,
+        8.31
+      ]
+    ],
+    "effects": [
+      "Traveling edge highlights",
+      "Expanding corner brackets at the verse switch",
+      "Cool-to-gold verse transition",
+      "Voice-responsive two-segment progress rail",
+      "Highlighted final phrase",
+      "0.52 s visual match dissolve"
+    ]
+  },
+  "audio": {
+    "treatment": "Original pace, lossily encoded to AAC after trim and silent pad; no gain, music, or effects.",
+    "chapter_trim_s": [
+      7.32,
+      15.65
+    ]
+  },
+  "qa": {
+    "loudness_lufs": -12.0,
+    "true_peak_dbtp": -0.5,
+    "frames": 267,
+    "loop_luma_mae": 0.4,
+    "max_consecutive_frame_luma_mae": 4.383,
+    "min_caption_gaps_px": [
+      54,
+      38
+    ],
+    "audio_packet_data_matches_native_pace_trim": true,
+    "source_text_match": true
+  },
+  "cover": "metadata/011_ad-duha_93-4-5_ad-dussary/poster.png",
+  "caption": "metadata/011_ad-duha_93-4-5_ad-dussary/caption.txt",
+  "credits": "metadata/011_ad-duha_93-4-5_ad-dussary/credits.txt",
+  "published": false
+}

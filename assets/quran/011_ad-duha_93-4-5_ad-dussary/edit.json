@@ -1,0 +1,11 @@
+{
+  "audio_start_s": 7.32,
+  "audio_stop_s": 15.65,
+  "duration_s": 8.90,
+  "clip_window_s": [0.20, 9.10],
+  "beats": [
+    {"ref": "93:4", "start": 0.17, "end": 4.38, "arabic": "وَلَلۡأٓخِرَةُ خَيۡرٞ لَّكَ مِنَ ٱلۡأُولَىٰ", "english": "And the Hereafter is better for you\\Nthan the first [life]."},
+    {"ref": "93:5", "start": 4.38, "end": 7.10, "arabic": "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ", "english": "And your Lord is going to give you,"},
+    {"ref": "93:5", "start": 7.10, "end": 8.31, "arabic": "فَتَرۡضَىٰٓ", "english": "and you will be satisfied."}
+  ]
+}

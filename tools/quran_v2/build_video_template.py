@@ -82,6 +82,7 @@ ARABIC_Y = (1236, 1248)  # two lines, one line
 ENGLISH_Y = (1422, 1408)
 REF_Y = 1548
 FILAMENT_Y = 1612
+SHOW_FILAMENT = True
 MOTE_SEED = 2026002
 GRAIN_SEED = 2026005
 BACKGROUND_EFFECTS = None
@@ -646,7 +647,7 @@ def render_visual_base(only_frames: list[int] | None = None) -> dict[int, np.nda
         canvas[hy_hdr : hy_hdr + 120, :] = np.maximum(canvas[hy_hdr : hy_hdr + 120, :], header_bgr)
 
         # 5. Ultra-thin recitation progress filament (follows the voice-first recitation start)
-        if t >= REC_START_S:
+        if SHOW_FILAMENT and t >= REC_START_S:
             prog = max(0.0, min(1.0, (t - REC_START_S) / (REC_END_S - REC_START_S)))
             fade_in_p = min(1.0, (t - REC_START_S) / 0.35)
             bar_w = 168
