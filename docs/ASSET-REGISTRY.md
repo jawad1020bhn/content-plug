@@ -27,6 +27,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin **1119214944936149443** (pin.it/TyccIFsfB, NOT board K) | `assets/quran/008_…` | 008 | open road through green valley under towering clouds (9.83 s) | `assets/quran/008_…/pinterest/008_pin_1119214944936149443.mp4`, looped ×5 with 0.4 s xfades |
 | user pin **1119214944936118877** (pin.it/69696p6RX) | `assets/quran/009_…` | 009 | hills, fields, clouds and wind turbines (14.57 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936118886** (pin.it/7FdofUUxi) | `assets/quran/009_…` | 009 v2 | fields and clouds through a train window (8.20 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
+| `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | `assets/quran/010_…` | 010 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 
 ### Available in the repo, never used
 
@@ -47,7 +48,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | 007 | 12.7 s | train-window view over green fields & clouds | unused (interior frame, not pure nature) |
 | 008 | 247.4 s | cloud/mist-wrapped lush waterfall cliff, single drone shot | **spent — video 003** (89.0 s window) |
 | 009 | 10.1 s | storm surf close-up → coastal road, dark green sea | **spent (deleted)** |
-| 010 | 248.3 s | dramatic storm clouds over alpine road, 60 fps | unused (freed — v1/v2 superseded by v3 user-pin clip) |
+| 010 | 248.3 s | vertical multi-scene nature montage, 60 fps | **spent — video 010** (continuous waterfall gorge, 21.50–42.60 s) |
 | user pin 1119214944936119709 | 15.0 s | horses, sunset valley (pin.it/4dAF6a3gS, NOT board K) | **spent — video 005 v3** (whole @1.083×, 2 cuts) |
 | user pin 1119214944936149443 | 9.83 s | open road, green valley, dramatic clouds (pin.it/TyccIFsfB, NOT board K) | **spent — video 008** (×5 loop, 0.4 s xfades, 0.805×) |
 | user pin 1119214944936118877 | 14.57 s | hills, fields, clouds and wind turbines (pin.it/69696p6RX, NOT board K) | **spent — video 009** (softened montage, ×4 crossfaded source) |
@@ -69,6 +70,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 003 | Sheikh Ali Abdullah Jaber | mp3quran:76 | 18:107–108 | `assets/quran/003_…/recitation_raw.m4a` | spent |
 | 008 | Sheikh Ghaith Samreen | n/a (YouTube `_DKUKYc_QxE` via Invidious itag 140) | 20:13–17 | `assets/quran/008_…/audio/008_20-13-17_ghaith-samreen.m4a` | spent |
 | 009 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 3:193–194 | `assets/quran/009_…/recitation_raw.m4a` | spent |
+| 010 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 39:53 | `assets/quran/010_…/039053.mp3` | spent |
 
 A recitation trim is spent for that verse+reciter pairing. Re-using the *same* audio for a *different*
 verse card with a different background is allowed only if the human asks for a re-cut (that becomes
@@ -81,7 +83,7 @@ verse card with a different background is allowed only if the human asks for a r
 | Edition | Version | Used in | Status |
 |---|---|---|---|
 | `english_saheeh` — Noor International Center | v1.1.2 | 001, 002, 004, 006, 007, 009 | in use, credit it |
-| `english_rwwad` — Rowwad Translation Center | v1.0.21 | 000, 003, 005, 008 | in use, credit it |
+| `english_rwwad` — Rowwad Translation Center | v1.0.21 | 000, 003, 005, 008, 010 | in use, credit it |
 
 Rotating the edition between videos is a legitimate way to feel fresh; never mix two editions inside
 one video, and never edit the wording.

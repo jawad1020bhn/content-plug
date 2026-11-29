@@ -5,7 +5,7 @@ Planning memory so slot `003+` starts in minutes. Source of truth for spend rema
 
 ---
 
-## 1. Background queue (board “K”, all still unused)
+## 1. Background queue (board “K”)
 
 Original MP4s are **not** in the repo anymore; they live in git history at commit
 `422b92c177ef5bd40a0761db318d1a7626a553f9` under `assets/quran/001_…/pinterest/`. Re-import with
@@ -15,17 +15,14 @@ re-fetch from Pinterest: pin ids (`e1_Afq…`) expire across sessions.
 | # | Length | Scene | Fit notes |
 |---|---|---|---|
 | 001 | 17.1 s | winding dark river, forest, gloomy cloud | **spent — video 004** (full clip at 0.9254×) |
-| 002 | 11.1 s | man bending over water by houses | person in frame — avoid unless cropped out |
+| 002 | 11.1 s | man bending over water by houses | **spent — video 007** |
 | 003 | 6.5 s | forest river, landscape 736×414 | landscape source: heavy crop, only for short cards |
-| 006 | 7.8 s | snow lake + prayer-rug POV, glacier wall | winter/quiet verses; short cards only |
+| 006 | 7.8 s | snow lake + prayer-rug POV, glacier wall | **spent — video 006** |
 | 007 | 12.7 s | train-window view over green fields & clouds | interior frame — not pure nature |
 | 008 | 247.4 s | cloud/mist-wrapped lush waterfall cliff, single drone shot | **spent — video 003** (89.0 s window) |
-| 010 | 248.3 s | dramatic storm clouds over alpine road, 60 fps | unused (freed — v1/v2 superseded by v3 user-pin clip; montage, scout clean windows) |
+| 010 | 248.3 s | vertical nature montage | **spent — video 010** (21.50–42.60 s waterfall gorge window) |
 
-Long cards (≥35 s) have **one** unused long candidate again: **010** (248 s, freed when v3
-switched to the human's pin clip — montage, scout a clean window first). Everything else
-unused is ≤17.1 s, so keep the verse recitation ≤ clip×1.3 − 1 s (house stretch rule),
-or ask the human for a new clip.
+For long cards, bring a fresh clip or check the current board for an unspent source. The remaining archived candidates above are short.
 
 ## 2. Reciter × verse queue (timings already fetched & verified)
 
@@ -44,6 +41,7 @@ or ask the human for a new clip.
 | Mohamed Siddiq El-Minshawi | QF reciter `9` (Murattal) | 94:5-6 | 11.63 s incl. 0.5 s waqf gap | **spent — video 006** (with hardship comes ease ×2, calm-voice slot) |
 | Sheikh Ghaith Samreen | YouTube (no QF id) | 20:13–17 | 38.30 s five-ayah passage | **spent — video 008** (Musa chosen at the valley, RAW+gain audio, Mushaf Arabic 80) |
 | Mohamed Siddiq El-Minshawi | QF reciter `9` (Murattal) | 3:193–194 | 48.02 s two-ayah cut | **spent — video 009** (prayers of the believers, boundary-trim only) |
+| Mohamed Siddiq El-Minshawi | QF reciter `9` (Murattal) | 39:53 | 25.00 s full ayah | **spent — video 010** (Do not despair of Allah’s mercy) |
 
 mp3quran timing endpoint: `https://www.mp3quran.net/api/v3/ayat_timing?surah=<s>&read=<id>`;
 audio CDN pattern `https://cdn.mp3quran.net/audio/<slug>/r1/<surah padded>.mp3` (eg `ali-jaber/r1/002.mp3`).
@@ -56,7 +54,7 @@ Natural next series: mercy & nearness (2:186), then tawakkul/comfort verses.
 ## 3. Translation rotation
 
 `english_saheeh` v1.1.2 (Noor International) used in 001 **and** 002; rotated to
-`english_rwwad` v1.0.21 (Rowwad Center) for 003 and back to `english_saheeh` for 004. Keep rotating saheeh ↔ rwwad between videos (005 → rwwad, 006 → saheeh, 007 → saheeh break, 008 → rwwad spent, 009 → saheeh spent, 010 → rwwad) —
+`english_rwwad` v1.0.21 (Rowwad Center) for 003 and back to `english_saheeh` for 004. Keep rotating saheeh ↔ rwwad between videos (005 → rwwad, 006 → saheeh, 007 → saheeh break, 008 → rwwad spent, 009 → saheeh spent, 010 → rwwad spent, 011 → saheeh) —
 one edition per video, verbatim, credited. Never The Clear Quran (resource 131) or Tanzil.
 
 ## 4. Kickoff checklist for slot NNN
