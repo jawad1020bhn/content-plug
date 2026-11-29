@@ -1,0 +1,48 @@
+name: Import Ali Jaber for Slot 011 v4
+on:
+  push:
+    branches: [arena/b8306c22-content-plug]
+    paths: [.github/triggers/import-slot011-v4.trigger]
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - shell: bash
+        run: |
+          set -euo pipefail
+          A=assets/quran/011_al-baqarah_2-22_ali-jaber
+          mkdir -p "$A"
+          curl -fsSL --retry 2 'https://everyayah.com/data/Ali_Jaber_64kbps/002022.mp3' -o "$A/everyayah_002022.mp3" &
+          p1=$!
+          curl -fsSL --retry 2 'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76' -o /tmp/baqarah-timing.json &
+          p2=$!
+          url='https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3'
+          (curl -fsSL --retry 2 "$url" -o /tmp/002.mp3 || curl -fsSL --retry 2 'https://server11.mp3quran.net/a_jbr/002.mp3' -o /tmp/002.mp3) &
+          p3=$!
+          pip -q install imageio-ffmpeg
+          wait "$p1" || true
+          if wait "$p2" && wait "$p3"; then
+            python - "$A" <<'PY'
+          import imageio_ffmpeg, json, pathlib, subprocess, sys
+          a=pathlib.Path(sys.argv[1]); raw=json.load(open('/tmp/baqarah-timing.json'))
+          if isinstance(raw,dict): raw=next(v for v in raw.values() if isinstance(v,list))
+          def verse(v): return int(v.get('ayah',v.get('aya',v.get('ayah_number',0))))
+          records=[v for v in raw if verse(v) in [20,21,22,23,24]]
+          (a/'mp3quran_2-22_timing.json').write_text(json.dumps(records,indent=2)+'\n')
+          target=next(v for v in records if verse(v)==22)
+          l=(float(target['start_time'])-900)/1000; r=(float(target['end_time'])+900)/1000
+          subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-i','/tmp/002.mp3','-ss',str(l),'-t',str(r-l),'-map','0:a:0','-c:a','flac',str(a/'chapter_window.flac')],check=True)
+          (a/'chapter_offset_s.txt').write_text(f'{l:.3f}\n')
+          PY
+          fi
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add "$A"
+          git commit -m 'Import Ali Jaber 2:22 recordings and source timing'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
