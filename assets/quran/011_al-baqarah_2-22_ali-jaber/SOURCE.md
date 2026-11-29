@@ -15,3 +15,12 @@ copied from v4 without re-encoding. Remotion drives the edge-to-edge scenery, op
 phrase-timed reframes, bilingual line reveals, and fine progress line. The Arabic and English wording
 is identical to v4, with changed visual line breaks only. No added music or effects on the recitation.
 See `tools/remotion-slot011/README.md` for editable Studio and export instructions.
+
+## V6 — Living Atlas (fully illustrated)
+
+V6 replaces the Pinterest footage with code-generated relief terrain, contours, cloud and rain
+signals, river flow, and botanical growth in one continuous virtual camera. There is no stock footage,
+AI imagery, or external visual asset. The terrain is fictional, not a depiction of a geographic site.
+Arabic and English wording and the complete Ali Jaber voice are retained, with packet-identical
+v4/v5 AAC. Motion techniques draw on the MIT-licensed Tazm skill pack (see `.agents/references/tazm-skills/`).
+Build and preview instructions: `tools/remotion-slot011/README.md`.

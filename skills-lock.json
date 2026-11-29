@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "claude-reel-maker": {
+      "source": "sli101/tazm-skills",
+      "commit": "370a43c736328dc688fc804de9906fdb71ccefd5",
+      "sourceType": "github",
+      "skillPath": "claude-reel-maker/SKILL.md",
+      "computedHash": "1606cbbcc7e88355c40a0b2041da173486d5cf6a701e9750bc451d7ae026b9dd"
+    },
     "remotion-best-practices": {
       "source": "remotion-dev/skills",
       "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",

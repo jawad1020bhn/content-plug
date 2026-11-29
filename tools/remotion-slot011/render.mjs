@@ -12,7 +12,9 @@ import {ff, v4} from './prepare-media.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
 const slug = '011_al-baqarah_2-22_ali-jaber';
-const job = join(root, 'jobs', `${slug}_v5`);
+const atlas=process.argv.includes('--atlas');
+const version=atlas?'v6':'v5';
+const job = join(root, 'jobs', `${slug}_${version}`);
 const meta = join(root, 'metadata', slug);
 mkdirSync(job, {recursive:true});
 mkdirSync(meta, {recursive:true});
@@ -32,9 +34,10 @@ if (process.env.REMOTION_OFFLINE_CHROMIUM === '1') {
   browserExecutable = await chromium.executablePath();
 }
 const serveUrl = await bundle({entryPoint:join(here,'src/index.tsx'),publicDir:join(here,'public')});
-const composition = await selectComposition({serveUrl,id:'Slot011V5',browserExecutable});
-for (const frame of stillOnly ? [0,132,450,620,870,1031] : [132]) {
-  const stillName = join(stillOnly ? job : meta, stillOnly ? `preview-${frame}.png` : 'poster_v5.png');
+const composition = await selectComposition({serveUrl,id:atlas?'Slot011V6':'Slot011V5',browserExecutable});
+const reviewFrames = atlas ? [0,170,445,650,875,1031] : [0,132,450,620,870,1031];
+for (const frame of stillOnly ? reviewFrames : [atlas ? 650 : 132]) {
+  const stillName = join(stillOnly ? job : meta, stillOnly ? `preview-${frame}.png` : `poster_${version}.png`);
   await renderStill({composition,serveUrl,browserExecutable,frame,output:stillName,imageFormat:'png',logLevel:'warn'});
   console.log(`Still: ${stillName}`);
 }
@@ -44,7 +47,7 @@ if (!stillOnly) {
   await renderMedia({composition,serveUrl,browserExecutable,outputLocation:visual,codec:'h264',
     crf:18,pixelFormat:'yuv420p',muted:true,concurrency:2,logLevel:'warn',
     onProgress:({progress})=>{const step=Math.floor(progress*10); if(step!==print){print=step;console.log(`${step*10}%`);}}});
-  const output = join(root,'outputs',`quran-${slug}_en_1080x1920_v5.mp4`);
+  const output = join(root,'outputs',`quran-${slug}_en_1080x1920_${version}.mp4`);
   // Copy the approved v4 audio; only Remotion's newly rendered visual stream changes.
   ff('-i',visual,'-i',v4,'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',output);
   console.log(output);
