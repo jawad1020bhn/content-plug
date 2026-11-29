@@ -83,6 +83,8 @@ ENGLISH_Y = (1422, 1408)
 REF_Y = 1548
 FILAMENT_Y = 1612
 SHOW_FILAMENT = True
+SHOW_MOTES = True
+SHOW_OPENING_SWEEP = True
 MOTE_SEED = 2026002
 GRAIN_SEED = 2026005
 BACKGROUND_EFFECTS = None
@@ -482,7 +484,7 @@ def render_visual_base(only_frames: list[int] | None = None) -> dict[int, np.nda
 
     # Deterministic floating motes (28 warm-ivory micro-particles)
     rng = np.random.default_rng(MOTE_SEED)
-    n_motes = 28
+    n_motes = 28 if SHOW_MOTES else 0
     mote_x0 = rng.uniform(48, W - 48, n_motes)
     mote_y0 = rng.uniform(80, H - 120, n_motes)
     mote_vy = rng.uniform(14.0, 31.0, n_motes)
@@ -493,7 +495,7 @@ def render_visual_base(only_frames: list[int] | None = None) -> dict[int, np.nda
     mote_sp = make_mote_sprite(17)
     mote_col = np.array([200.0, 214.0, 226.0], dtype=np.float32)
     # 12 tiny far-layer motes for depth (9 px sprite, dimmer, slower)
-    n_far = 12
+    n_far = 12 if SHOW_MOTES else 0
     far_x0 = rng.uniform(48, W - 48, n_far)
     far_y0 = rng.uniform(80, H - 120, n_far)
     far_vy = rng.uniform(6.0, 14.0, n_far)
@@ -630,7 +632,7 @@ def render_visual_base(only_frames: list[int] | None = None) -> dict[int, np.nda
         canvas[POP_Y : POP_Y + POP_H, POP_X : POP_X + POP_W] = np.clip(comp_card, 0, 255).astype(np.uint8)
 
         # 3b. First-frame light sweep: specular band glides L->R across the card (0..0.7 s)
-        if t < 0.70:
+        if SHOW_OPENING_SWEEP and t < 0.70:
             sweep_u = t / 0.70
             sweep_xc = -220.0 + (POP_W + 440.0) * sweep_u
             sweep_xx = np.arange(POP_W, dtype=np.float32)[None, :]

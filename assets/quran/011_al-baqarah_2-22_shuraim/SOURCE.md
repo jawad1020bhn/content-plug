@@ -8,3 +8,11 @@ V2 re-edits the same user-selected Pinterest footage with a different ayah. The 
 - **Graphics:** A four-stage icon sequence ties earth and sky, rain, provision, and the closing reminder to the voice. An English phrase highlight follows the matching Arabic word's timing. Progress ticks mark actual caption transitions. The end match-dissolves visually to the opening in 0.57 s; audio is not looped or repeated.
 
 To rebuild: `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v2.py`.
+
+## V3: voice remaster and minimal line animation
+
+The same complete 2:22 source, footage, 23.90 s duration, and word timings are retained. The V3 master adds a gentle low-mid warmth lift, a small cut to reduce muddiness, light compression, and three low-level reflections (29, 53, and 89 ms). True peak is limited; pitch and pace are unchanged. No music, pitch effects, or source footage audio.
+
+A single ivory stroke morphs at the phrase boundaries from a landscape to a drop, a sprout, and a closing diamond. Four low-contrast segments track phrase progress; one highlight travels across the stroke at each aligned keyword. Captions stay anchored, sound and captions follow the same beat map, and V2's particles and opening sweep are disabled for this variant. Separate V3 output; V1 and V2 remain available.
+
+Rebuild V3: `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v3.py`.
