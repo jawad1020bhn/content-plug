@@ -7,3 +7,11 @@
 - **Motion:** Four large masked section titles, a time-weighted progress line directly underneath, and one wave of light across the lower image edge at each phrase entry. The Arabic and English captions stay anchored for readability. No morphing line or icon row.
 
 Rebuild: run `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v4.py`.
+
+## V5 — Remotion rebuild
+
+Same 34.40 s revision length, Pinterest pin and complete Ali Jaber voice. The AAC audio stream is
+copied from v4 without re-encoding. Remotion drives the edge-to-edge scenery, opening pullback,
+phrase-timed reframes, bilingual line reveals, and fine progress line. The Arabic and English wording
+is identical to v4, with changed visual line breaks only. No added music or effects on the recitation.
+See `tools/remotion-slot011/README.md` for editable Studio and export instructions.

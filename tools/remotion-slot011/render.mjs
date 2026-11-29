@@ -1,0 +1,51 @@
+import {fileURLToPath} from 'node:url';
+import {mkdirSync, existsSync, readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {brotliDecompressSync} from 'node:zlib';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import chromium from '@sparticuz/chromium';
+import {ff, v4} from './prepare-media.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const here = fileURLToPath(new URL('./', import.meta.url));
+const slug = '011_al-baqarah_2-22_ali-jaber';
+const job = join(root, 'jobs', `${slug}_v5`);
+const meta = join(root, 'metadata', slug);
+mkdirSync(job, {recursive:true});
+mkdirSync(meta, {recursive:true});
+const stillOnly = process.argv.includes('--still');
+let browserExecutable = null;
+// The default Remotion browser is preferred. Arena cannot reach its distribution host.
+if (process.env.REMOTION_OFFLINE_CHROMIUM === '1') {
+  if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('Offline browser mode requires Linux x64');
+  const deps = join(tmpdir(),'slot011-chrome-deps');
+  if (!existsSync(join(deps,'lib/libnspr4.so'))) {
+    mkdirSync(deps,{recursive:true});
+    const archive = join(here,'node_modules/@sparticuz/chromium/bin/al2023.tar.br');
+    const tar = spawnSync('tar',['-xf','-','-C',deps],{input:brotliDecompressSync(readFileSync(archive))});
+    if (tar.status !== 0) throw new Error('Failed to extract Chromium compatibility libraries');
+  }
+  process.env.LD_LIBRARY_PATH = [join(deps,'lib'), process.env.LD_LIBRARY_PATH].filter(Boolean).join(':');
+  browserExecutable = await chromium.executablePath();
+}
+const serveUrl = await bundle({entryPoint:join(here,'src/index.tsx'),publicDir:join(here,'public')});
+const composition = await selectComposition({serveUrl,id:'Slot011V5',browserExecutable});
+for (const frame of stillOnly ? [0,132,450,620,870,1031] : [132]) {
+  const stillName = join(stillOnly ? job : meta, stillOnly ? `preview-${frame}.png` : 'poster_v5.png');
+  await renderStill({composition,serveUrl,browserExecutable,frame,output:stillName,imageFormat:'png',logLevel:'warn'});
+  console.log(`Still: ${stillName}`);
+}
+if (!stillOnly) {
+  const visual = join(job,'visual-remotion.mp4');
+  let print = -1;
+  await renderMedia({composition,serveUrl,browserExecutable,outputLocation:visual,codec:'h264',
+    crf:18,pixelFormat:'yuv420p',muted:true,concurrency:2,logLevel:'warn',
+    onProgress:({progress})=>{const step=Math.floor(progress*10); if(step!==print){print=step;console.log(`${step*10}%`);}}});
+  const output = join(root,'outputs',`quran-${slug}_en_1080x1920_v5.mp4`);
+  // Copy the approved v4 audio; only Remotion's newly rendered visual stream changes.
+  ff('-i',visual,'-i',v4,'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',output);
+  console.log(output);
+}

@@ -1,0 +1,86 @@
+{
+  "series": "quran",
+  "slot": "011",
+  "slug": "011_al-baqarah_2-22_ali-jaber",
+  "version": "v5",
+  "status": "review-ready",
+  "file": "outputs/quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v5.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 34.4,
+  "bytes": 27637805,
+  "sha256": "52a6977c68764ebe370497aeb20cca9436f39a83416878b496876a3bb7169186",
+  "title": "From Rain to Provision | Al-Baqarah 2:22 | Ali Jaber",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "22"
+  },
+  "reciter": {
+    "name": "Sheikh Ali Abdullah Jaber",
+    "style": "Hafs Murattal",
+    "source": "https://everyayah.com/data/Ali_Jaber_64kbps/002022.mp3"
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_id": "1119214944936119730",
+    "pin_url": "https://pin.it/38Pvxueio",
+    "source_window_s": [
+      0.2,
+      14.96
+    ],
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "motion": {
+    "treatment": "Full-bleed footage with opening pullback, phrase-timed reframing, line-by-line caption reveals, keyword accent and one fine progress line.",
+    "beat_times": [
+      [
+        0.29,
+        11.17
+      ],
+      [
+        11.17,
+        17.57
+      ],
+      [
+        17.57,
+        24.34
+      ],
+      [
+        24.34,
+        33.76
+      ]
+    ],
+    "visual_loop_dissolve_s": 0.68
+  },
+  "audio": {
+    "treatment": "Complete recitation at original pitch and pace; light EQ, compression and peak control. No music, footage audio, or added reverb.",
+    "source": "assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3",
+    "source_window_s": [
+      0.7,
+      34.17
+    ],
+    "revision_note": "AAC packets and timing are identical to v4."
+  },
+  "qa": {
+    "frames": 1032,
+    "duration_s": 34.4,
+    "canonical_text_match": true,
+    "aac_packets_identical_to_v4": true,
+    "loop_luma_mae": 0.573,
+    "max_adjacent_frame_luma_mae": 4.676,
+    "min_arabic_english_gap_px": 54
+  },
+  "cover": "metadata/011_al-baqarah_2-22_ali-jaber/poster_v5.png",
+  "caption": "metadata/011_al-baqarah_2-22_ali-jaber/caption_v5.txt",
+  "credits": "metadata/011_al-baqarah_2-22_ali-jaber/credits_v5.txt",
+  "published": false,
+  "renderer": "Remotion 4.0.547"
+}
