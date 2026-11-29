@@ -1,0 +1,9 @@
+Credits for the post caption or description, not burned into the video.
+
+Quran data: Quran Foundation (https://quran.com/93/4 and https://quran.com/93/5). Arabic: QPC Hafs, King Fahd Glorious Quran Printing Complex. Verse-end numbers are shown separately as references.
+Reciter: Sheikh Yasser Al-Dosari (Yasser ad-Dussary; Quran Foundation chapter-reciter 97, Murattal). Source chapter and word boundaries: https://api.quran.com/api/v4/chapter_recitations/97/93?segments=true. Both ayahs are complete at native speed. Source footage audio is not used.
+English: Saheeh International, QF translation resource 20.
+Fonts: KFGQPC Uthmanic Hafs and Cormorant Garamond (SIL OFL 1.1).
+Footage: user-supplied Pinterest pin https://www.pinterest.com/pin/1119214944936119730/ (short link https://pin.it/38Pvxueio), shared by 𝚀𝚄𝚁'𝙰𝙽 -قرآن. Original authorship and reuse rights have not been verified. Confirm reuse rights before publishing.
+
+Human approval required before publishing.
