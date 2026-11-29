@@ -2,6 +2,7 @@
 """Slot 011 v2: follow the imagery of Al-Baqarah with a phrase-timed visual rail."""
 import json
 import math
+import re
 import subprocess
 
 import cv2
@@ -108,7 +109,7 @@ def motion(beats):
     return draw
 
 
-def config(edit):
+def config(edit, job=JOB, motion_factory=motion, minimal=False):
     b = edit['beats']
     card.BEATS = b
     card.BEAT_STARTS = [x['start'] for x in b]
@@ -129,18 +130,19 @@ def config(edit):
     card.ENGLISH_Y=(1559,1559)
     card.REF_Y=1694
     card.SHOW_FILAMENT=False
-    card.BACKGROUND_EFFECTS=motion(b)
+    card.BACKGROUND_EFFECTS=motion_factory(b)
+    card.SHOW_MOTES=card.SHOW_OPENING_SWEEP=not minimal
     card.MOTE_SEED=2026211
     card.GRAIN_SEED=2026212
-    card.PIN_CLIP=JOB/'pin.mp4'
-    card.VISUAL_BASE=JOB/'visual.mp4'
-    card.HEADER_ASS=JOB/'header.ass'
-    card.HEADER_PNG=JOB/'header.png'
-    card.ASS_PATH=JOB/'captions.ass'
-    card.ENV_NPY=JOB/'env.npy'
+    card.PIN_CLIP=job/'pin.mp4'
+    card.VISUAL_BASE=job/'visual.mp4'
+    card.HEADER_ASS=job/'header.ass'
+    card.HEADER_PNG=job/'header.png'
+    card.ASS_PATH=job/'captions.ass'
+    card.ENV_NPY=job/'env.npy'
 
 
-def captions(beats):
+def captions(beats, minimal=False):
     card.write_captions_ass()
     text=card.ASS_PATH.read_text().replace('Cormorant Garamond Light,58,','Cormorant Garamond Light,63,')
     text=text.replace(r'\fad(250,220)\blur6\t(0,300,\blur0)',r'\fad(125,95)\blur2\t(0,120,\blur0)')
@@ -158,24 +160,31 @@ def captions(beats):
         assert phrase in b['english']
         # Inline color transition keeps words stationary. The highlight follows the source word time.
         at=max(0,round((b['emphasis_at']-b['start']-.10)*1000))
-        color=['D8EBFF','FFE1A8','C1F5CB','AEE5FF'][b['stage']]
+        color='BDE2F3' if minimal else ['D8EBFF','FFE1A8','C1F5CB','AEE5FF'][b['stage']]
         emphasis=fr'{{\t({at},{at+200},\1c&H{color}&)}}{phrase}{{\1c&HD8D2C6&}}'
         lines[i]=lines[i][:-len(b['english'])]+b['english'].replace(phrase,emphasis,1)
+    if minimal:
+        for i in arabic_events+english_events:
+            # Lock type to its baseline; the single glyph carries the physical motion.
+            lines[i]=re.sub(r'\\move\(540,\d+,540,(\d+),0,\d+\)',
+                            lambda m: fr'\pos(540,{m[1]})',lines[i])
+            lines[i]=re.sub(r'\\fscx96\\fscy96\\t\(0,\d+,\\fscx100\\fscy100\)','',lines[i])
     card.ASS_PATH.write_text('\n'.join(lines)+'\n')
 
 
-def render():
-    JOB.mkdir(parents=True,exist_ok=True)
-    META.mkdir(parents=True,exist_ok=True)
+def render(*, job=JOB, motion_factory=motion, audio_fx='', minimal=False,
+           video=VIDEO, poster=META/'poster_v2.png'):
+    job.mkdir(parents=True,exist_ok=True)
+    poster.parent.mkdir(parents=True,exist_ok=True)
     edit=json.loads((ASSETS/'edit.json').read_text())
-    config(edit)
+    config(edit,job,motion_factory,minimal)
     ss,stop=edit['clip_window_s']
     ffmpeg('-i',PIN,'-ss',ss,'-t',f'{stop-ss:.3f}','-map','0:v:0','-an','-vf','setsar=1',
            '-c:v','libx264','-crf',16,'-pix_fmt','yuv420p',card.PIN_CLIP)
-    voice=JOB/'voice.m4a'
+    voice=job/'voice.m4a'
     ss,stop=edit['source_audio_window_s']
     ffmpeg('-i',ASSETS/'recitation_source.mp3','-ss',ss,'-map','0:a:0',
-           '-af',f"atrim=duration={stop-ss:.3f},adelay={round(edit['lead_s']*1000)}:all=1,apad=whole_dur={card.DURATION_S}",
+           '-af',f"atrim=duration={stop-ss:.3f},adelay={round(edit['lead_s']*1000)}:all=1,apad=whole_dur={card.DURATION_S}{audio_fx}",
            '-t',card.DURATION_S,'-c:a','aac','-b:a','192k',voice)
     pcm=subprocess.check_output([card.FFMPEG,'-v','error','-i',str(voice),'-ac','1','-ar','44100','-f','f32le','-'])
     count=card.TOTAL_FRAMES*1470
@@ -187,17 +196,17 @@ def render():
         level+=(.4 if value>level else .15)*(value-level)
         rms[i]=level
     np.save(card.ENV_NPY,np.clip(rms/(np.percentile(rms,95) or 1),0,1))
-    captions(edit['beats'])
+    captions(edit['beats'],minimal)
     card.render_visual_base()
-    mux(edit,voice)
+    mux(edit,voice,video,poster)
 
 
-def mux(edit,voice):
+def mux(edit,voice,video=VIDEO,poster=META/'poster_v2.png'):
     overlay=f'ass=filename={card.ff_escape(card.ASS_PATH)}:fontsdir={card.ff_escape(card.FONT_DIR)}:shaping=1'
     ffmpeg('-i',card.VISUAL_BASE,'-i',voice,'-map','0:v:0','-map','1:a:0','-vf',overlay,
-           '-c:v','libx264','-crf',18,'-preset','medium','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',VIDEO)
-    ffmpeg('-ss',edit['cover_time_s'],'-i',VIDEO,'-frames:v',1,'-update',1,META/'poster_v2.png')
-    print(VIDEO,flush=True)
+           '-c:v','libx264','-crf',18,'-preset','medium','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',video)
+    ffmpeg('-ss',edit['cover_time_s'],'-i',video,'-frames:v',1,'-update',1,poster)
+    print(video,flush=True)
 
 
 if __name__=='__main__':
