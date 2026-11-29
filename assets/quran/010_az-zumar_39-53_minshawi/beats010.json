@@ -1,0 +1,34 @@
+{
+  "translation": "Rowwad Translation Center, QuranEnc english_rwwad; footnote marker [15] omitted in video",
+  "lead_trim_s": 0.55,
+  "beats": [
+    {
+      "ref": "39:53",
+      "start": 0.45,
+      "end": 8.42,
+      "arabic": "قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ\\Nأَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ",
+      "english": "Say [Allah says], “O My slaves\\Nwho have transgressed\\Nagainst themselves,"
+    },
+    {
+      "ref": "39:53",
+      "start": 8.42,
+      "end": 12.39,
+      "arabic": "لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ",
+      "english": "do not despair of Allah’s mercy,"
+    },
+    {
+      "ref": "39:53",
+      "start": 12.39,
+      "end": 19.89,
+      "arabic": "إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ",
+      "english": "for indeed Allah forgives all sins."
+    },
+    {
+      "ref": "39:53",
+      "start": 19.89,
+      "end": 24.55,
+      "arabic": "إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
+      "english": "He is indeed the All-Forgiving,\\Nthe Most Merciful."
+    }
+  ]
+}

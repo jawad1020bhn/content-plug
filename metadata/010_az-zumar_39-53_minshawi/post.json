@@ -1,0 +1,103 @@
+{
+  "series": "quran",
+  "slot": "010",
+  "slug": "010_az-zumar_39-53_minshawi",
+  "version": "v1",
+  "status": "review-ready",
+  "file": "outputs/quran-010_az-zumar_39-53_minshawi_en_1080x1920_v1.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 25.0,
+  "bytes": 21098157,
+  "sha256": "5dbcf38fe1fb38c37642155bc50143b35babaad44715843fd96727f7002aeb75",
+  "title": "Do Not Despair of Allah’s Mercy | Az-Zumar 39:53 | Minshawi",
+  "surah": {
+    "name": "Az-Zumar",
+    "number": 39,
+    "ayah_range": "53"
+  },
+  "reciter": {
+    "name": "Mohamed Siddiq El-Minshawi",
+    "qf_id": 9,
+    "style": "Murattal"
+  },
+  "translation": {
+    "edition": "english_rwwad",
+    "publisher": "Rowwad Translation Center",
+    "source": "QuranEnc 39:53",
+    "note": "Footnote marker [15] omitted on screen"
+  },
+  "background": {
+    "board": "K",
+    "board_owner": "jawed1025t",
+    "candidate_index": 10,
+    "window_s": [
+      21.5,
+      42.6
+    ],
+    "scene": "continuous waterfall gorge",
+    "reuse_rights_verified": false
+  },
+  "visual_polish": {
+    "style_reference": "Slot 009 v5 / 003 v2",
+    "popup_width": 860,
+    "popup_height": 1106,
+    "popup_top": 121,
+    "popup_radius": 64,
+    "opener": "fake-scroll",
+    "beat_times": [
+      [
+        0.45,
+        8.42
+      ],
+      [
+        8.42,
+        12.39
+      ],
+      [
+        12.39,
+        19.89
+      ],
+      [
+        19.89,
+        24.55
+      ]
+    ],
+    "cover_hook_only": true
+  },
+  "audio_polish": {
+    "treatment": "Lead silence trim and tail silence pad only; no gain, reverb, music, effects, or time stretch.",
+    "voice_first_onset_s": 0.45,
+    "measured_lufs": -15.14,
+    "true_peak_dbtp": -0.62
+  },
+  "qa": {
+    "video_frames": 750,
+    "loop_endpoints_luma_mae": 0.586,
+    "isolated_near_static_frame_pairs": 9,
+    "longest_near_static_run": 1,
+    "scene_jump_frames": [],
+    "caption_gaps_sampled": [
+      [
+        31,
+        33
+      ],
+      [
+        31,
+        26
+      ],
+      [
+        31,
+        23
+      ],
+      [
+        31,
+        34
+      ]
+    ],
+    "aac_packets_match_master": true,
+    "human_reviewed": false,
+    "approved_for_posting": false
+  }
+}
