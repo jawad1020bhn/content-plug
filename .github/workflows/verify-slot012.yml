@@ -1,0 +1,18 @@
+name: Fetch reference takes for Ash-Shams alignment
+on:
+  push:
+    branches: [arena/4048e2e0-content-plug]
+    paths: [.github/triggers/verify-slot012.trigger]
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir reference
+          seq -w 1 15 | xargs -P 8 -I X curl -fsSL --retry 1 --max-time 12 'https://everyayah.com/data/Ali_Jaber_64kbps/0910X.mp3' -o 'reference/0910X.mp3' || true
+          curl -fsSL --max-time 10 'https://server11.mp3quran.net/a_jbr/091.mp3' -o reference/alternate.mp3 || true
+          ls -l reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alignment
+          path: reference/
