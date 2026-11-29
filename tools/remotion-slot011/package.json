@@ -1,0 +1,25 @@
+{
+  "name": "slot-011-remotion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-media": "node prepare-media.mjs",
+    "studio": "remotion studio src/index.tsx --host=0.0.0.0 --port=3100 --no-open",
+    "render": "node render.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "158.0.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
