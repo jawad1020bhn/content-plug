@@ -1,0 +1,125 @@
+{
+ "pin_url": "https://pin.it/38Pvxueio",
+ "status": "success",
+ "stages": {
+  "ytdlp_meta": {
+   "rc": 0,
+   "out_tail": "age\": null, \"format_note\": \"1\", \"filesize_approx\": null, \"tbr\": 1114.906, \"width\": 720, \"height\": 1280, \"resolution\": \"720x1280\", \"fps\": 29.0, \"dynamic_range\": \"SDR\", \"vcodec\": \"avc1.64081F\", \"vbr\": 1114.906, \"stretched_ratio\": null, \"aspect_ratio\": 0.56, \"acodec\": null, \"abr\": null, \"asr\": null, \"audio_channels\": null, \"_type\": \"video\", \"_version\": {\"version\": \"2026.11.23\", \"current_git_head\": null, \"release_git_head\": \"696c0673e9e06bf50514a11e6796644771ce330e\", \"repository\": \"yt-dlp/yt-dlp\"}}\n",
+   "err_tail": ""
+  },
+  "ytdlp_dl": {
+   "rc": 1,
+   "out_tail": "s://pin.it/38Pvxueio\n[generic] 38Pvxueio: Downloading webpage\n[redirect] Following redirect to https://www.pinterest.com/pin/1119214944936119730/sent/?invite_code=f42b147a307b4416bb27524348e83180&sender=1119215082304641687&sfo=1\n[Pinterest] Extracting URL: https://www.pinterest.com/pin/1119214944936119730/sent/?invite_code=f42b147a307b4416bb27524348e83...15082304641687&sfo=1\n[Pinterest] 1119214944936119730: Download Pin JSON metadata\n[Pinterest] 1119214944936119730: Downloading m3u8 information\n",
+   "err_tail": "ERROR: [Pinterest] 1119214944936119730: Requested format is not available. Use --list-formats for a list of available formats\n"
+  },
+  "gallerydl_dl": {
+   "rc": 0,
+   "out_tail": "assets/quran/011_ad-duha_staging/pinterest_pin/pinterest/clip.mp4\n",
+   "err_tail": "8)\n[downloader.ytdl][debug]  75.1% of ~ 128.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  86.7% of ~ 112.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  87.7% of ~ 113.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  89.7% of ~ 115.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  93.4% of ~ 119.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  88.2% of ~ 127.20KiB at  109.26KiB/s ETA Unknown (frag 7/8)\n[downloader.ytdl][debug]  87.6% of ~ 128.10KiB at  109.26KiB/s ETA Unknown (frag 8/8)\n[downloader.ytdl][debug] 100.0% of ~ 113.20KiB at  109.26KiB/s ETA Unknown (frag 8/8)\n[downloader.ytdl][debug] 100.0% of ~ 115.20KiB at  132.32KiB/s ETA Unknown (frag 8/8)\n[downloader.ytdl][debug] 100.0% of ~ 119.20KiB at  132.32KiB/s ETA Unknown (frag 8/8)\n[downloader.ytdl][debug] 100.0% of ~ 123.35KiB at  132.32KiB/s ETA Unknown (frag 8/8)\n[downloader.ytdl][debug] 100.0% of ~ 123.35KiB at  132.32KiB/s ETA Unknown (frag 9/8)\n[downloader.ytdl][debug] 100% of  123.35KiB in 00:00:00 at 198.64KiB/s\n[downloader.ytdl][debug] Merging formats into \"assets/quran/011_ad-duha_staging/pinterest_pin/pinterest/clip.mp4\"\n[downloader.ytdl][debug] Deleting original file assets/quran/011_ad-duha_staging/pinterest_pin/pinterest/clip.f1114.mp4 (pass -k to keep)\n[downloader.ytdl][debug] Deleting original file assets/quran/011_ad-duha_staging/pinterest_pin/pinterest/clip.faudio1-1.mp4 (pass -k to keep)\n"
+  },
+  "probe": {
+   "rc": 0,
+   "out_tail": "video\",\n            \"width\": 720,\n            \"height\": 1280,\n            \"r_frame_rate\": \"29/1\",\n            \"avg_frame_rate\": \"29/1\",\n            \"duration\": \"15.206897\"\n        },\n        {\n            \"codec_name\": \"aac\",\n            \"codec_type\": \"audio\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"duration\": \"15.210000\"\n        }\n    ],\n    \"format\": {\n        \"duration\": \"15.210000\",\n        \"size\": \"2128407\",\n        \"bit_rate\": \"1119477\"\n    }\n}\n",
+   "err_tail": ""
+  },
+  "still_00": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_01": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_02": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_03": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_04": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_05": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_06": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_07": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_08": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_09": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_10": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "still_11": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  },
+  "sheet": {
+   "rc": 0,
+   "out_tail": "",
+   "err_tail": ""
+  }
+ },
+ "resolved_url": "https://www.pinterest.com/pin/1119214944936119730/sent/?invite_code=f42b147a307b4416bb27524348e83180&sender=1119215082304641687&sfo=1",
+ "pin_id": "?invite_code=f42b147a307b4416bb27524348e83180&sender=1119215082304641687&sfo=1",
+ "title": "Pinterest video #1119214944936119730",
+ "meta_duration": 15.207,
+ "uploader": "𝚀𝚄𝚁'𝙰𝙽 -قرآن",
+ "is_video": true,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "29/1",
+    "avg_frame_rate": "29/1",
+    "duration": "15.206897"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "r_frame_rate": "0/0",
+    "avg_frame_rate": "0/0",
+    "duration": "15.210000"
+   }
+  ],
+  "format": {
+   "duration": "15.210000",
+   "size": "2128407",
+   "bit_rate": "1119477"
+  }
+ },
+ "file": "assets/quran/011_ad-duha_staging/pinterest_pin/clip.mp4"
+}
