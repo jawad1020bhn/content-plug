@@ -20,14 +20,19 @@ jobs:
             if curl -fsSL --retry 1 "$api/recitations/$reciter/by_ayah/2:22?segments=true" -o "/tmp/qf_$reciter.json"; then
               url=$(jq -r '.audio_files[0].url // empty' "/tmp/qf_$reciter.json")
               if [ -n "$url" ]; then
-                case "$url" in https://*) ;; *) url="https://audio.qurancdn.com/$url";; esac
+                case "$url" in https://*) ;; //*) url="https:$url";; *) url="https://audio.qurancdn.com/$url";; esac
                 if curl -fsSL --retry 1 "$url" -o "$A/source_$reciter.mp3"; then
                   cp "/tmp/qf_$reciter.json" "$A/timing_$reciter.json"
-                  ffprobe -v error -show_entries format=duration -of csv=p=0 "$A/source_$reciter.mp3"
+                  (
+                    curl -fsSL --retry 1 "$api/chapter_recitations/$reciter/2?segments=true" |
+                      jq -e '[.audio_file.timestamps[] | select(.verse_key=="2:22")] | .[0] // empty' > "/tmp/chapter_$reciter.json" &&
+                      cp "/tmp/chapter_$reciter.json" "$A/chapter_$reciter.json"
+                  ) &
                 fi
               fi
             fi
           done
+          wait
           ls "$A"/source_*.mp3
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config user.name 'github-actions[bot]'
