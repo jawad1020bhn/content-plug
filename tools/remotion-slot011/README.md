@@ -26,3 +26,21 @@ frames so that headless rendering does not depend on random-access H.264 decodin
 the visual track; FFmpeg copies the existing
 AAC packets to the final MP4 without re-encoding. The `public/` folder is generated and ignored.
 The official `remotion-best-practices` skill is installed at `.agents/skills/` in the repository root.
+
+## V6: Living Atlas
+
+V6 uses no footage. `src/terrain.ts` creates the elevation field, shaded triangular facets, cliff
+strata, contour lines and watershed. `src/Atlas.tsx` moves a shared camera through four visual states:
+land and sky, precipitation, growth, and the final engraved view. It is driven solely by frame and
+recitation landmarks, with no external imagery or generated audio. The design draws on the installed
+Tazm `red-relief`, `blue-grid`, `glow-world`, and `claude-reel-maker` skills and `motion-20` reference.
+
+```sh
+npm run prepare-atlas                           # v4 audio and local fonts; no footage required
+npm run studio                                 # select Slot011V6
+npm run render-atlas -- --still                 # six QA stills
+npm run render-atlas                            # full MP4 and cover
+```
+
+Use `REMOTION_OFFLINE_CHROMIUM=1` for the Arena render as above. The v5 assets remain optional and can
+be staged separately with `prepare-media` when opening Slot011V5.

@@ -1,0 +1,6 @@
+Quran: Al-Baqarah 2:22 — https://quran.com/2/22
+Arabic: QPC Hafs, King Fahd Glorious Quran Printing Complex, via Quran Foundation.
+English: Saheeh International (Quran Foundation translation resource 20).
+Voice: Sheikh Ali Abdullah Jaber, Hafs Murattal, via EveryAyah. Full ayah at native pitch and pace. V4 audio retained without re-encoding. No music.
+Visuals: Original procedural terrain and illustration authored for this edit in Remotion. Motion references: Tazm Skills (MIT), https://github.com/sli101/tazm-skills. No Pinterest or other third-party footage in v6.
+Fonts: KFGQPC Uthmanic Hafs and Cormorant Garamond (SIL OFL 1.1).
