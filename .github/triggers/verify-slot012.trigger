@@ -1,1 +1,1 @@
-verify timing independently
+compare normalized waveform windows
