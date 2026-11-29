@@ -1,0 +1,119 @@
+{
+  "series": "quran",
+  "slot": "011",
+  "slug": "011_al-baqarah_2-22_ali-jaber",
+  "version": "v4",
+  "status": "review-ready",
+  "file": "outputs/quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v4.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 34.4,
+  "bytes": 14062734,
+  "sha256": "7fb0c817610fe3c7d8f6ef710fb2598e99fa4da4817c4278941945ba15a6357b",
+  "title": "From Rain to Provision | Al-Baqarah 2:22 | Ali Jaber",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "22"
+  },
+  "reciter": {
+    "name": "Sheikh Ali Abdullah Jaber",
+    "style": "Hafs Murattal",
+    "source": "https://everyayah.com/data/Ali_Jaber_64kbps/002022.mp3"
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_id": "1119214944936119730",
+    "pin_url": "https://pin.it/38Pvxueio",
+    "source_window_s": [
+      0.2,
+      14.96
+    ],
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "motion": {
+    "stages": [
+      "Earth & Sky",
+      "Rain",
+      "Provision",
+      "The Reminder"
+    ],
+    "beat_times": [
+      [
+        0.29,
+        11.17
+      ],
+      [
+        11.17,
+        17.57
+      ],
+      [
+        17.57,
+        24.34
+      ],
+      [
+        24.34,
+        33.76
+      ]
+    ],
+    "timing_method": "Audio-aligned editorial landmarks, not official word timings",
+    "treatment": "Masked title and section number, per-phrase progress and an image-integrated light sweep; captions hold on fixed baselines.",
+    "visual_loop_dissolve_s": 0.57
+  },
+  "audio": {
+    "treatment": "Complete recitation at original pitch and pace; light EQ, compression and peak control. No music, footage audio, or added reverb.",
+    "source": "assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3",
+    "source_window_s": [
+      0.7,
+      34.17
+    ]
+  },
+  "qa": {
+    "frames": 1032,
+    "duration_s": 34.4,
+    "canonical_text_match": true,
+    "aac_packet_match": true,
+    "loudness_lufs": -15.9,
+    "true_peak_dbtp": -5.3,
+    "source_audio_alignment": [
+      [
+        -0.083,
+        0.9631
+      ],
+      [
+        0.0,
+        0.9507
+      ],
+      [
+        0.0,
+        0.9454
+      ],
+      [
+        -0.083,
+        0.9732
+      ],
+      [
+        0.0,
+        0.9596
+      ],
+      [
+        0.0,
+        0.9599
+      ]
+    ],
+    "loop_endpoint_luma_mae": 0.351,
+    "max_frame_pair_luma_mae": 3.019,
+    "min_arabic_english_gap_px": 40
+  },
+  "cover": "metadata/011_al-baqarah_2-22_ali-jaber/poster_v4.png",
+  "caption": "metadata/011_al-baqarah_2-22_ali-jaber/caption_v4.txt",
+  "credits": "metadata/011_al-baqarah_2-22_ali-jaber/credits_v4.txt",
+  "published": false
+}

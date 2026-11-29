@@ -88,6 +88,7 @@ SHOW_OPENING_SWEEP = True
 MOTE_SEED = 2026002
 GRAIN_SEED = 2026005
 BACKGROUND_EFFECTS = None
+FOREGROUND_EFFECTS = None
 
 SCROLL_END_S = 0.84
 REC_START_S = 0.85
@@ -642,6 +643,9 @@ def render_visual_base(only_frames: list[int] | None = None) -> dict[int, np.nda
             roi_s = canvas[POP_Y : POP_Y + POP_H, POP_X : POP_X + POP_W].astype(np.float32)
             roi_s += sweep_add[:, :, None] * np.array([0.92, 0.97, 1.0], dtype=np.float32)[None, None, :]
             canvas[POP_Y : POP_Y + POP_H, POP_X : POP_X + POP_W] = np.clip(roi_s, 0, 255).astype(np.uint8)
+
+        if FOREGROUND_EFFECTS is not None:
+            FOREGROUND_EFFECTS(canvas, t, v_env)
 
         # 4. Header ('Surah Al-Baqarah') locked above popup card (y_center ~ 286 -> top = 226)
         header_anchor = POP_Y if HEADER_ANCHOR_Y is None else HEADER_ANCHOR_Y

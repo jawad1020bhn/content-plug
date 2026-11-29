@@ -130,6 +130,7 @@ def config(edit, job=JOB, motion_factory=motion, minimal=False):
     card.ENGLISH_Y=(1559,1559)
     card.REF_Y=1694
     card.SHOW_FILAMENT=False
+    card.FOREGROUND_EFFECTS=None
     card.BACKGROUND_EFFECTS=motion_factory(b)
     card.SHOW_MOTES=card.SHOW_OPENING_SWEEP=not minimal
     card.MOTE_SEED=2026211
@@ -173,18 +174,22 @@ def captions(beats, minimal=False):
 
 
 def render(*, job=JOB, motion_factory=motion, audio_fx='', minimal=False,
-           video=VIDEO, poster=META/'poster_v2.png'):
+           video=VIDEO, poster=META/'poster_v2.png', edit_path=ASSETS/'edit.json',
+           audio_source=ASSETS/'recitation_source.mp3', caption_builder=captions):
     job.mkdir(parents=True,exist_ok=True)
     poster.parent.mkdir(parents=True,exist_ok=True)
-    edit=json.loads((ASSETS/'edit.json').read_text())
+    edit=json.loads(edit_path.read_text())
     config(edit,job,motion_factory,minimal)
     ss,stop=edit['clip_window_s']
     ffmpeg('-i',PIN,'-ss',ss,'-t',f'{stop-ss:.3f}','-map','0:v:0','-an','-vf','setsar=1',
            '-c:v','libx264','-crf',16,'-pix_fmt','yuv420p',card.PIN_CLIP)
     voice=job/'voice.m4a'
     ss,stop=edit['source_audio_window_s']
-    ffmpeg('-i',ASSETS/'recitation_source.mp3','-ss',ss,'-map','0:a:0',
-           '-af',f"atrim=duration={stop-ss:.3f},adelay={round(edit['lead_s']*1000)}:all=1,apad=whole_dur={card.DURATION_S}{audio_fx}",
+    # Trim on the source timeline before adding padding; output -ss would discard padding
+    # and shorten an already-trimmed tail when the source window starts after zero.
+    trim=f'atrim=start={ss:.3f}:end={stop:.3f},asetpts=PTS-STARTPTS' if ss else f'atrim=duration={stop:.3f}'
+    ffmpeg('-i',audio_source,'-map','0:a:0',
+           '-af',f"{trim},adelay={round(edit['lead_s']*1000)}:all=1,apad=whole_dur={card.DURATION_S}{audio_fx}",
            '-t',card.DURATION_S,'-c:a','aac','-b:a','192k',voice)
     pcm=subprocess.check_output([card.FFMPEG,'-v','error','-i',str(voice),'-ac','1','-ar','44100','-f','f32le','-'])
     count=card.TOTAL_FRAMES*1470
@@ -196,7 +201,7 @@ def render(*, job=JOB, motion_factory=motion, audio_fx='', minimal=False,
         level+=(.4 if value>level else .15)*(value-level)
         rms[i]=level
     np.save(card.ENV_NPY,np.clip(rms/(np.percentile(rms,95) or 1),0,1))
-    captions(edit['beats'],minimal)
+    caption_builder(edit['beats'],minimal)
     card.render_visual_base()
     mux(edit,voice,video,poster)
 
