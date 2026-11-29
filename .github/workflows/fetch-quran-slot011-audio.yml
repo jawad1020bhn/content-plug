@@ -1,0 +1,30 @@
+name: Fetch Quran slot 011 audio
+on:
+  push:
+    branches: [arena/4365e629-content-plug]
+    paths: [.github/triggers/fetch-quran-slot011-audio.trigger]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      PACK: assets/quran/011_ad-duha_93-5_ad-dussary
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Import Yasser Ad-Dussary 93:5 and timing
+        run: |
+          set -euo pipefail
+          mkdir -p "$PACK"
+          curl -fsSL --retry 3 --max-time 40 'https://api.quran.com/api/v4/verses/by_key/93:5?words=true&audio=97&fields=text_qpc_hafs&word_fields=text_qpc_hafs&translations=20' -o "$PACK/qf_93-5.json"
+          url=$(python3 -c 'import json,sys; from urllib.parse import urljoin; v=json.load(open(sys.argv[1]))["verse"]; assert v["verse_key"]=="93:5"; print(urljoin("https://audio.qurancdn.com/",v["audio"]["url"]))' "$PACK/qf_93-5.json")
+          curl -fsSL --retry 3 --max-time 40 "$url" -o "$PACK/093005.mp3"
+          test "$(wc -c < "$PACK/093005.mp3")" -gt 5000
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$PACK"
+          git diff --cached --quiet || git commit -m 'Import Ad-Dussary recitation and timing for Ad-Duha 93:5'
+          git push origin "HEAD:$GITHUB_REF_NAME" || (git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME")
