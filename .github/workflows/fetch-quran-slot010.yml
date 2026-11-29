@@ -1,0 +1,29 @@
+name: Fetch Quran slot 010 audio
+on:
+  push:
+    branches: [arena/d92008ca-content-plug]
+    paths: [.github/triggers/fetch-quran-slot010.trigger]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      PACK: assets/quran/010_az-zumar_39-53_minshawi
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Download Minshawi Murattal 39:53 and Quran Foundation timing
+        run: |
+          set -euo pipefail
+          mkdir -p "$PACK"
+          curl -fsSL --retry 3 --max-time 40 https://audio.qurancdn.com/Minshawi/Murattal/mp3/039053.mp3 -o "$PACK/039053.mp3"
+          curl -fsSL --retry 3 --max-time 40 'https://api.quran.com/api/v4/verses/by_key/39:53?words=true&audio=9&fields=text_qpc_hafs&word_fields=text_qpc_hafs' -o "$PACK/qf_39-53.json"
+          python3 -m json.tool "$PACK/qf_39-53.json" > /dev/null
+          test "$(wc -c < "$PACK/039053.mp3")" -gt 5000
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$PACK"
+          git diff --cached --quiet || git commit -m 'Import Minshawi Murattal audio and timing for Az-Zumar 39:53'
+          git push origin "HEAD:$GITHUB_REF_NAME"
