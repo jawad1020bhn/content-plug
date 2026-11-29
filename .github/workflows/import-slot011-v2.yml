@@ -1,0 +1,32 @@
+name: Import Slot 011 v2 recitation
+on:
+  push:
+    paths: [.github/triggers/import-slot011-v2.trigger]
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set -euo pipefail
+          A=assets/quran/011_al-baqarah_ad-dussary
+          mkdir -p "$A"
+          api=https://api.quran.com/api/v4
+          curl -fsSL --retry 4 "$api/chapter_recitations/97/2?segments=true" -o /tmp/baqarah.json
+          jq '{audio_file:(.audio_file|{audio_url,verse_timings:(.verse_timings|map(select(.verse_key|test("^2:(20|21|22|23)$"))))})}' /tmp/baqarah.json > "$A/qf_timing.json"
+          test "$(jq '.audio_file.verse_timings|length' "$A/qf_timing.json")" -eq 4
+          for ayah in 21 22; do
+            curl -fsSL --retry 4 "$api/verses/by_key/2:$ayah?fields=text_qpc_hafs&translations=20" -o "$A/qf_2-$ayah.json"
+          done
+          curl -fsSL --retry 4 "$(jq -er '.audio_file.audio_url' "$A/qf_timing.json")" -o /tmp/002.mp3
+          read -r cut dur < <(python -c 'import json,sys; t=json.load(open(sys.argv[1]))["audio_file"]["verse_timings"]; a=max(0,t[1]["timestamp_from"]/1000-.9); b=t[2]["timestamp_to"]/1000+.9; print(f"{a:.3f} {b-a:.3f}")' "$A/qf_timing.json")
+          printf '%s\n' "$cut" > "$A/source_offset_s.txt"
+          ffmpeg -nostdin -v error -i /tmp/002.mp3 -ss "$cut" -t "$dur" -map 0:a:0 -c:a flac "$A/source_trim.flac"
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add "$A"
+          git commit -m 'Import Al-Baqarah 2:21–22 source and timing for Slot 011 v2'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
