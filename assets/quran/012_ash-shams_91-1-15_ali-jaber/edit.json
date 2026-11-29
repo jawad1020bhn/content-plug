@@ -1,0 +1,191 @@
+{
+  "fps": 30,
+  "frames": 2322,
+  "opening": {
+    "n": 0,
+    "label": "بِسْمِ ٱللَّهِ",
+    "frame": 14,
+    "english": [
+      "In the name of Allah, the Most Compassionate,",
+      "the Most Merciful."
+    ],
+    "arabic": [
+      "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "label": "91:01",
+      "frame": 165,
+      "english": [
+        "By the sun and its brightness,"
+      ],
+      "arabic": [
+        "وَٱلشَّمۡسِ وَضُحَىٰهَا"
+      ]
+    },
+    {
+      "n": 2,
+      "label": "91:02",
+      "frame": 266,
+      "english": [
+        "and by the moon as it follows it,"
+      ],
+      "arabic": [
+        "وَٱلۡقَمَرِ إِذَا تَلَىٰهَا"
+      ]
+    },
+    {
+      "n": 3,
+      "label": "91:03",
+      "frame": 379,
+      "english": [
+        "and by the day as it displays it,"
+      ],
+      "arabic": [
+        "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا"
+      ]
+    },
+    {
+      "n": 4,
+      "label": "91:04",
+      "frame": 519,
+      "english": [
+        "and by the night as it covers it,"
+      ],
+      "arabic": [
+        "وَٱلَّيۡلِ إِذَا يَغۡشَىٰهَا"
+      ]
+    },
+    {
+      "n": 5,
+      "label": "91:05",
+      "frame": 642,
+      "english": [
+        "and by the sky and how He made it,"
+      ],
+      "arabic": [
+        "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا"
+      ]
+    },
+    {
+      "n": 6,
+      "label": "91:06",
+      "frame": 768,
+      "english": [
+        "and by the earth and how He spread it,"
+      ],
+      "arabic": [
+        "وَٱلۡأَرۡضِ وَمَا طَحَىٰهَا"
+      ]
+    },
+    {
+      "n": 7,
+      "label": "91:07",
+      "frame": 871,
+      "english": [
+        "and by the soul and how He fashioned it,"
+      ],
+      "arabic": [
+        "وَنَفۡسٖ وَمَا سَوَّىٰهَا"
+      ]
+    },
+    {
+      "n": 8,
+      "label": "91:08",
+      "frame": 959,
+      "english": [
+        "then inspired it [to know] its wickedness",
+        "and righteousness,"
+      ],
+      "arabic": [
+        "فَأَلۡهَمَهَا فُجُورَهَا وَتَقۡوَىٰهَا"
+      ]
+    },
+    {
+      "n": 9,
+      "label": "91:09",
+      "frame": 1154,
+      "english": [
+        "Indeed, he who purifies his soul",
+        "will attain success,"
+      ],
+      "arabic": [
+        "قَدۡ أَفۡلَحَ مَن زَكَّىٰهَا"
+      ]
+    },
+    {
+      "n": 10,
+      "label": "91:10",
+      "frame": 1269,
+      "english": [
+        "and he who corrupts it will be doomed."
+      ],
+      "arabic": [
+        "وَقَدۡ خَابَ مَن دَسَّىٰهَا"
+      ]
+    },
+    {
+      "n": 11,
+      "label": "91:11",
+      "frame": 1392,
+      "english": [
+        "Thamūd rejected [the messenger]",
+        "because of their transgression,"
+      ],
+      "arabic": [
+        "كَذَّبَتۡ ثَمُودُ بِطَغۡوَىٰهَآ"
+      ]
+    },
+    {
+      "n": 12,
+      "label": "91:12",
+      "frame": 1505,
+      "english": [
+        "when the most wretched among them rose."
+      ],
+      "arabic": [
+        "إِذِ ٱنۢبَعَثَ أَشۡقَىٰهَا"
+      ]
+    },
+    {
+      "n": 13,
+      "label": "91:13",
+      "frame": 1622,
+      "english": [
+        "Although the messenger of Allah warned them,",
+        "“Hands off the she-camel of Allah and her drink!”"
+      ],
+      "arabic": [
+        "فَقَالَ لَهُمۡ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقۡيَٰهَا"
+      ]
+    },
+    {
+      "n": 14,
+      "label": "91:14",
+      "frame": 1853,
+      "english": [
+        "Yet they rejected him and hamstrung her.",
+        "So their Lord destroyed them for their sin",
+        "and leveled them to the ground."
+      ],
+      "arabic": [
+        "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمۡدَمَ عَلَيۡهِمۡ",
+        "رَبُّهُم بِذَنۢبِهِمۡ فَسَوَّىٰهَا"
+      ]
+    },
+    {
+      "n": 15,
+      "label": "91:15",
+      "frame": 2173,
+      "english": [
+        "And He has no fear",
+        "of the consequences thereof."
+      ],
+      "arabic": [
+        "وَلَا يَخَافُ عُقۡبَٰهَا"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "starts_s": [
+    5.49,
+    8.87,
+    12.64,
+    17.3,
+    21.4,
+    25.6,
+    29.03,
+    31.97,
+    38.48,
+    42.3,
+    46.41,
+    50.15,
+    54.07,
+    61.78,
+    72.43
+  ],
+  "basis": "MP3Quran timing as index; actual source placements checked against 15 EveryAyah waveforms (alignment.json) and editorial cue onsets placed using the local waveform envelope."
+}
