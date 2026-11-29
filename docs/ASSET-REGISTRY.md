@@ -29,7 +29,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin **1119214944936118886** (pin.it/7FdofUUxi) | `assets/quran/009_…` | 009 v2 | fields and clouds through a train window (8.20 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | `assets/quran/010_…` | 010 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936122501** (pin.it/7bsc63iXb) | `assets/quran/010_…` | 010 v2 | blue flower field, lone tree and cloud | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
-| user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
+| user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 v1/v2 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
 
 ### Available in the repo, never used
 
@@ -75,6 +75,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 009 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 3:193–194 | `assets/quran/009_…/recitation_raw.m4a` | spent |
 | 010 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 39:53 | `assets/quran/010_…/039053.mp3` | spent |
 | 011 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:4–5 | `assets/quran/011_…/093.mp3` | spent |
+| 011 v2 | Sheikh Saud Ash-Shuraim | 10 (Murattal) | 2:22 | `assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3` | spent |
 
 A recitation trim is spent for that verse+reciter pairing. Re-using the *same* audio for a *different*
 verse card with a different background is allowed only if the human asks for a re-cut (that becomes

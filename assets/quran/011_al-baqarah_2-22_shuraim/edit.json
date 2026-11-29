@@ -1,0 +1,55 @@
+{
+  "duration_s": 23.9,
+  "clip_window_s": [
+    0.2,
+    14.96
+  ],
+  "source_audio_window_s": [
+    0,
+    22.66
+  ],
+  "lead_s": 0.2,
+  "cover_time_s": 3.8,
+  "beats": [
+    {
+      "ref": "2:22",
+      "start": 0.301,
+      "end": 6.611,
+      "stage": 0,
+      "arabic": "ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ فِرَٰشٗا\\Nوَٱلسَّمَآءَ بِنَآءٗ",
+      "english": "[He] who made for you the earth\\Na bed [spread out] and the sky a ceiling",
+      "emphasis": "the sky a ceiling",
+      "emphasis_at": 3.411
+    },
+    {
+      "ref": "2:22",
+      "start": 6.611,
+      "end": 11.161,
+      "stage": 1,
+      "arabic": "وَأَنزَلَ مِنَ ٱلسَّمَآءِ مَآءٗ",
+      "english": "and sent down from the sky, rain",
+      "emphasis": "rain",
+      "emphasis_at": 9.791
+    },
+    {
+      "ref": "2:22",
+      "start": 11.161,
+      "end": 16.871,
+      "stage": 2,
+      "arabic": "فَأَخۡرَجَ بِهِۦ مِنَ ٱلثَّمَرَٰتِ رِزۡقٗا لَّكُمۡۖ",
+      "english": "and brought forth thereby fruits\\Nas provision for you.",
+      "emphasis": "fruits",
+      "emphasis_at": 14.371
+    },
+    {
+      "ref": "2:22",
+      "start": 16.871,
+      "end": 23.28,
+      "stage": 3,
+      "arabic": "فَلَا تَجۡعَلُواْ لِلَّهِ أَندَادٗا\\Nوَأَنتُمۡ تَعۡلَمُونَ",
+      "english": "So do not attribute to Allāh equals\\Nwhile you know [that there is\\Nnothing similar to Him].",
+      "emphasis": "to Allāh",
+      "emphasis_at": 18.121
+    }
+  ]
+}

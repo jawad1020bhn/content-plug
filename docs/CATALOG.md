@@ -43,6 +43,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 010 | `quran-010_az-zumar_39-53_minshawi_en_1080x1920_v1.mp4` | Az-Zumar 39:53 | Mohamed Siddiq El-Minshawi | en | 25.00 s | 21.1 MB | `5dbcf38fe1fb` | **review-ready** — full ayah, separate mercy-hook cover, Board K waterfall gorge |
 | 010 | `quran-010_az-zumar_39-53_minshawi_en_1080x1920_v2.mp4` | Az-Zumar 39:53 | Mohamed Siddiq El-Minshawi | en | 25.00 s | 12.6 MB | `f4dd530c0603` | **v2 review-ready** — user pin with flowers, tree and cloud; same recitation and subtitle timing |
 | 011 | `quran-011_ad-duha_93-4-5_ad-dussary_en_1080x1920_v1.mp4` | Ad-Duha 93:4–5 | Sheikh Yasser Al-Dosari | en | 8.90 s | 4.2 MB | `545c5a88e253` | **review-ready** — user pin, animated verse reveal and matching loop |
+| 011 | `quran-011_al-baqarah_2-22_shuraim_en_1080x1920_v2.mp4` | Al-Baqarah 2:22 | Sheikh Saud Ash-Shuraim | en | 23.90 s | 11.2 MB | `f64210973b20` | **v2 review-ready** — full ayah, same pin, phrase-timed icon rail and karaoke-style emphasis |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -83,6 +84,7 @@ projections.
 | 010 | Pinterest board “K” (`jawed1025t`) | candidate **010**, continuous waterfall gorge at 21.50–42.60 s (~0.84×), no grading | 121 | Minshawi Murattal at native pace, lead trim/tail pad only (−15.14 LUFS, −0.62 dBTP) | 4 Rowwad beats, 860×1106 popup, 25.00 s, mercy hook on cover only |
 | 010 v2 | user pin (pin.it/7bsc63iXb) | pin **1119214944936122501**, 10.43 s flower field and cloud, two passes with 0.4 s dissolve | 121 | Identical AAC to 010 v1 | Same 860×1106 popup and 4 Rowwad beats; crop biased upward to keep the cloud and tree; 25.00 s |
 | 011 | user pin (pin.it/38Pvxueio) | pin **1119214944936119730**, prayer rug and alpine window pan, 0.20–9.10 s | 160 | Al-Dosari Murattal, original pace, trim and silent pad only (−12.0 LUFS, −0.5 dBTP) | 3 Saheeh beats, 860×1090 popup, kinetic edging and verse progress, loop luma MAE 0.400 |
+| 011 v2 | same pin as 011 v1 | one 0.20–14.96 s continuous window at ~0.62× | 170 | Ash-Shuraim Murattal, native pace; silent lead and tail (−17.3 LUFS, −2.6 dBTP) | Four Saheeh beats; animated earth/sky → rain → provision → closing reminder, 23.90 s, loop luma MAE 0.429 |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.
