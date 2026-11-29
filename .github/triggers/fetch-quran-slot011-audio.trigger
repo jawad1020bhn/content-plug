@@ -1,1 +1,1 @@
-Quran Foundation reciter 97, 93:5
+Quran Foundation chapter-reciter 97: Ad-Duha 93:4–5, chapter timestamp endpoint
