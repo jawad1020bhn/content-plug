@@ -28,6 +28,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin **1119214944936118877** (pin.it/69696p6RX) | `assets/quran/009_…` | 009 | hills, fields, clouds and wind turbines (14.57 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936118886** (pin.it/7FdofUUxi) | `assets/quran/009_…` | 009 v2 | fields and clouds through a train window (8.20 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | `assets/quran/010_…` | 010 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
+| user pin **1119214944936122501** (pin.it/7bsc63iXb) | `assets/quran/010_…` | 010 v2 | blue flower field, lone tree and cloud | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 
 ### Available in the repo, never used
 
@@ -53,6 +54,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin 1119214944936149443 | 9.83 s | open road, green valley, dramatic clouds (pin.it/TyccIFsfB, NOT board K) | **spent — video 008** (×5 loop, 0.4 s xfades, 0.805×) |
 | user pin 1119214944936118877 | 14.57 s | hills, fields, clouds and wind turbines (pin.it/69696p6RX, NOT board K) | **spent — video 009** (softened montage, ×4 crossfaded source) |
 | user pin 1119214944936118886 | 8.20 s | fields and clouds through a train window (pin.it/7FdofUUxi) | **spent — video 009 v2** (top-aligned popup, crossfaded repeats) |
+| user pin 1119214944936122501 | 10.43 s | blue flower field, lone tree and cloud (pin.it/7bsc63iXb, NOT board K) | **spent — video 010 v2** (two passes, 0.4 s dissolve) |
 | 011 | 32.6 s | lakeside town, emerald water & alpine chalets | **spent — video 002** |
 | 012 | 18.1 s | riverside village, stone bridge, misty hills | **spent — video 001** |
 

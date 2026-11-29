@@ -10,3 +10,15 @@ Rebuild from the repository root after `./setup.sh`:
 ```sh
 .venv/bin/python tools/quran_v2/build_slot010.py
 ```
+
+## v2 — replacement popup
+
+- **Source:** user-supplied Pinterest [pin 1119214944936122501](https://www.pinterest.com/pin/1119214944936122501/) ([short link](https://pin.it/7bsc63iXb)), shared by **Wander With Me**. Blue and white flower field, lone tree, and towering cloud. The imported video track is 10.433 s at 720×1280, 30 fps. Creator and reuse rights are not independently verified.
+- **Treatment:** two passes joined by a 0.4 s dissolve and mapped across 25 s (~0.82×). Slightly top-biased crop to keep the full cloud and tree, plus foreground flowers. Same 860×1106 popup, verse timing, and standalone cover design as v1. Source soundtrack is unused; v1 AAC is stream-copied.
+- **Source SHA-256:** `a760767805e8d044e6d803b4ec2b17e46bbb0eca00cd2cc3c181f5aaba6c8480`.
+
+Rebuild from the repository root after `./setup.sh`:
+
+```sh
+.venv/bin/python tools/quran_v2/build_slot010.py --version 2
+```
