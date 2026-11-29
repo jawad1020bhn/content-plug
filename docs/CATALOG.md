@@ -48,6 +48,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 011 | `quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v4.mp4` | Al-Baqarah 2:22 | Sheikh Ali Abdullah Jaber | en | 34.40 s | 14.1 MB | `7fb0c817610f` | **v4 review-ready** — native-pace Ali Jaber, chapter titles with scene-edge light reveals |
 | 011 | `quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v5.mp4` | Al-Baqarah 2:22 | Sheikh Ali Abdullah Jaber | en | 34.40 s | 27.6 MB | `52a6977c6876` | **v5 review-ready** — Remotion rebuild, edge-to-edge footage and line-by-line captions |
 | 011 | `quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v6.mp4` | Al-Baqarah 2:22 | Sheikh Ali Abdullah Jaber | en | 34.40 s | 29.3 MB | `87c747717eac` | **v6 review-ready** — Living Atlas: fully illustrated relief terrain, weather, water and growth |
+| 012 | `quran-012_ash-shams_91-1-15_ali-jaber_en_1080x1920_v1.mp4` | Ash-Shams 91:1–15 | Sheikh Ali Abdullah Jaber | en | 77.40 s | 28.4 MB | `111320eabc74` | **review-ready** — complete surah, original woodcut folio and deep recitation master |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -93,6 +94,7 @@ projections.
 | 011 v4 | same pin as 011 v1–v3 | continuous 0.20–14.96 s window, retimed to Ali Jaber | 170 | Ali Jaber Murattal, native pitch and pace, light EQ and compression (-15.9 LUFS, -5.3 dBTP) | Four masked section titles and phrase progress, fixed captions, loop luma MAE 0.351 |
 | 011 v5 | same pin as 011 v1–v4 | continuous 0.20–14.96 s window, 30 fps conformed | 0 | Exact v4 AAC | Remotion full-bleed edit, opening pullback and phrase reframes, match dissolve with loop luma MAE 0.573 |
 | 011 v6 | original procedural relief map | no footage | — | Exact v4/v5 AAC | Remotion Living Atlas with a shared camera, engraved terrain, rainfall and botanical growth; loop luma MAE 0.132 |
+| 012 | original procedural woodcut and paper craft | no footage | 268 | Full chapter with calibrated denoise, EQ, compression and dark stereo room (−14.2 LUFS, −4.64 dBTP) | Four illustrated chapters, three paper folds, 15 frame-aligned QPC/Rowwad ayahs plus opening basmalah, original recitation clock |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.

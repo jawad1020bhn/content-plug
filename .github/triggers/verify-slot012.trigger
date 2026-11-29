@@ -1,1 +1,0 @@
-compare normalized waveform windows
