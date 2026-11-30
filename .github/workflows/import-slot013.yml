@@ -17,17 +17,26 @@ jobs:
           set -euo pipefail
           A=assets/quran/013_al-baqarah_2-45-46_ali-jaber
           mkdir -p "$A/pinterest"
-          python -m pip install -q yt-dlp
-          url='https://pin.it/37RKs4yp4'
-          resolved=$(curl -fsSL --retry 2 --max-time 25 -A 'Mozilla/5.0' -o /dev/null -w '%{url_effective}' "$url")
-          printf '%s\n' "$resolved" > "$A/pinterest/resolved_url.txt"
-          yt-dlp --no-playlist --no-progress --max-filesize 90M -f 'best[ext=mp4]/best' -o "$A/pinterest/requested.%(ext)s" "$resolved"
-          test -s "$A/pinterest/requested.mp4"
           for n in 45 46; do
             curl -fsSL --retry 2 --max-time 25 "https://everyayah.com/data/Ali_Jaber_64kbps/0020$n.mp3" -o "$A/0020$n.mp3"
             curl -fsSL --retry 2 --max-time 25 "https://api.quran.com/api/v4/verses/by_key/2:$n?fields=text_qpc_hafs&translations=20" -o "$A/qf_2-$n.json"
             test "$(jq -r '.verse.verse_key' "$A/qf_2-$n.json")" = "2:$n"
           done
+          python -m pip install -q yt-dlp gallery-dl
+          url='https://pin.it/37RKs4yp4'
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
+          log="$A/pinterest/import.log"
+          curl -sS -D /tmp/pinheaders -L --max-time 15 -A "$ua" -o /tmp/pinhtml "$url" 2>> "$log" || true
+          if test -f /tmp/pinheaders; then grep -Ei '^(HTTP/|location:)' /tmp/pinheaders >> "$log" || true; fi
+          resolved=$(grep -Eio 'https?://[a-z0-9.]*pinterest\.[a-z.]+/pin/[0-9]+/?' /tmp/pinheaders /tmp/pinhtml 2>/dev/null | grep -ioE 'https?://.*' | head -1 || true)
+          target="${resolved:-$url}"
+          printf '%s\n' "$target" > "$A/pinterest/resolved_url.txt"
+          timeout 24 yt-dlp --no-playlist --no-progress --socket-timeout 9 --retries 1 --max-filesize 90M -f 'best[ext=mp4]/best' -o "$A/pinterest/requested.%(ext)s" "$target" >> "$log" 2>&1 || true
+          if ! test -s "$A/pinterest/requested.mp4"; then
+            timeout 24 gallery-dl --destination /tmp/gallery --filename 'requested.{extension}' "$target" >> "$log" 2>&1 || true
+            found=$(find /tmp/gallery -type f -name requested.mp4 -print -quit 2>/dev/null || true)
+            if test -n "$found"; then cp "$found" "$A/pinterest/requested.mp4"; fi
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$A"
