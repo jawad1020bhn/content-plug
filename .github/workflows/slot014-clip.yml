@@ -1,0 +1,36 @@
+name: Retrieve selected Board K grain-field clip
+on:
+  push:
+    branches: [arena/91d35ec1-content-plug]
+    paths: [.github/triggers/slot014-clip]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/quran/014_al-baqarah_2-261_ali-jaber
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          A=assets/quran/014_al-baqarah_2-261_ali-jaber
+          id='e1_AfqPShx76aUT1qQuwjeMtXVvpCUnQ2N0oqLTI4hF-lGNEFUx7BHLBg'
+          mkdir -p "$A/pinterest"
+          python -m pip -q install yt-dlp imageio-ffmpeg
+          FFMPEG=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          ln -s "$FFMPEG" /tmp/ffmpeg
+          yt-dlp --no-progress --ignore-errors --socket-timeout 14 --ffmpeg-location /tmp/ffmpeg \
+            --match-filter "id = '$id'" -f 'bv[ext=mp4]/b[ext=mp4]/bv/b' --remux-video mp4 \
+            --write-info-json -o "$A/pinterest/board-k.%(ext)s" 'https://www.pinterest.com/jawed1025t/k/'
+          test "$(jq -r .id "$A/pinterest/board-k.info.json")" = "$id"
+          test "$(wc -c < "$A/pinterest/board-k.mp4")" -gt 100000
+          jq '{id,title,duration,width,height,format_id}' "$A/pinterest/board-k.info.json" > "$A/pinterest/source.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$A/pinterest/board-k.mp4" "$A/pinterest/source.json"
+          git commit -m 'Import unused Board K grain-field footage for Slot 014'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
