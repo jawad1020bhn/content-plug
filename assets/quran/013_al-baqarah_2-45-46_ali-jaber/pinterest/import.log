@@ -1,0 +1,11 @@
+HTTP/2 308 
+location: https://api.pinterest.com/url_shortener/37RKs4yp4/redirect/
+HTTP/2 302 
+location: https://www.pinterest.com/pin/1119214944936149221/sent/?invite_code=61b1dd37b5ac408a8ef87ceb895cf1ba&sender=1119215082304641687&sfo=1
+HTTP/2 200 
+[Pinterest] Extracting URL: https://www.pinterest.com/pin/1119214944936149221/
+[Pinterest] 1119214944936149221: Download Pin JSON metadata
+[Pinterest] 1119214944936149221: Downloading m3u8 information
+ERROR: [Pinterest] 1119214944936149221: Requested format is not available. Use --list-formats for a list of available formats
+[downloader.ytdl][warning] You have requested merging of multiple formats but ffmpeg is not installed. The formats won't be merged
+/tmp/gallery/pinterest/requested.mp4
