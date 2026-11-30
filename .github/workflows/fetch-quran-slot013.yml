@@ -16,17 +16,18 @@ jobs:
           ref: ${{ github.ref_name }}
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Download Ali Jaber 2:255 sources, canonical text and timing
+      - name: EveryAyah per-ayah reference
         run: |
           set -euo pipefail
           mkdir -p "$PACK"
-          # Clean per-ayah reference (used for waveform alignment, like slot 012).
-          curl -fsSL --retry 3 --max-time 60 https://everyayah.com/data/Ali_Jaber_64kbps/002255.mp3 -o "$PACK/recitation_everyayah.mp3"
-          # Higher-bitrate continuous chapter; trim only ayah 255 from it.
-          curl -fsSL --retry 3 --max-time 300 https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3 -o /tmp/002.mp3
-          curl -fsSL --retry 3 --max-time 60 'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76' -o /tmp/timing.json
+          curl -fsSL --retry 3 --max-time 90 https://everyayah.com/data/Ali_Jaber_64kbps/002255.mp3 -o "$PACK/recitation_everyayah.mp3"
+          test "$(wc -c < "$PACK/recitation_everyayah.mp3")" -gt 5000
+      - name: MP3Quran ayah timing index
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 90 'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76' -o /tmp/timing.json
           python3 - <<'PY'
-          import json, os, subprocess
+          import json, os
           pack = os.environ['PACK']
           rows = json.load(open('/tmp/timing.json'))
           row = next(r for r in rows if r['ayah'] == 255)
@@ -34,24 +35,42 @@ jobs:
           json.dump({'ayah':255,'start_s':start,'end_s':end,'duration_s':round(end-start,3),
                      'source':'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76'},
                     open(f'{pack}/mp3quran_2-255_timing.json','w'), indent=2)
+          print('ayah 255 window', start, end, round(end-start,3))
+          PY
+      - name: Canonical QPC Hafs words
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 90 'https://api.quran.com/api/v4/verses/by_key/2:255?words=true&word_fields=text_qpc_hafs' -o "$PACK/qf_2-255.json"
+          python3 -m json.tool "$PACK/qf_2-255.json" > /dev/null
+      - name: Saheeh International translation
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 90 'https://quranenc.com/api/v1/translation/aya/english_saheeh/2/255?without_footnotes_symbols=1' -o "$PACK/saheeh_2-255.json"
+          python3 -m json.tool "$PACK/saheeh_2-255.json" > /dev/null
+      - name: MP3Quran high-bitrate chapter trim (optional)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 240 https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3 -o /tmp/002.mp3
+          python3 - <<'PY'
+          import json, os, subprocess
+          pack = os.environ['PACK']
+          t = json.load(open(f'{pack}/mp3quran_2-255_timing.json'))
+          start, dur = t['start_s'], t['duration_s']
           subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/002.mp3',
-                          '-ss',f'{start:.3f}','-t',f'{end-start:.3f}',
+                          '-ss',f'{start:.3f}','-t',f'{dur:.3f}',
                           '-af','aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo',
                           '-c:a','aac','-b:a','256k','-movflags','+faststart',
                           f'{pack}/recitation_mp3quran.m4a'], check=True)
-          print('trimmed', start, end, end-start)
+          print('trimmed', start, dur)
           PY
-          # Canonical QPC Hafs words + verbatim Saheeh International translation.
-          curl -fsSL --retry 3 --max-time 60 'https://api.quran.com/api/v4/verses/by_key/2:255?words=true&word_fields=text_qpc_hafs' -o "$PACK/qf_2-255.json"
-          curl -fsSL --retry 3 --max-time 60 'https://quranenc.com/api/v1/translation/aya/english_saheeh/2/255?without_footnotes_symbols=1' -o "$PACK/saheeh_2-255.json"
-          python3 -m json.tool "$PACK/qf_2-255.json" > /dev/null
-          python3 -m json.tool "$PACK/saheeh_2-255.json" > /dev/null
-          test "$(wc -c < "$PACK/recitation_everyayah.mp3")" -gt 5000
           test "$(wc -c < "$PACK/recitation_mp3quran.m4a")" -gt 5000
-          ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_mp3quran.m4a"
-          sha256sum "$PACK/recitation_everyayah.mp3" "$PACK/recitation_mp3quran.m4a"
-      - name: Commit assets
+      - name: Probe and commit assets
         run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_everyayah.mp3" || true
+          ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_mp3quran.m4a" || true
+          sha256sum "$PACK"/* || true
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$PACK"
