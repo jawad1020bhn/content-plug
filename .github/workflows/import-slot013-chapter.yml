@@ -1,0 +1,28 @@
+name: Retrieve continuous Ali Jaber chapter excerpt for Slot 013
+on:
+  push:
+    branches: [arena/3bad8434-content-plug]
+    paths: [.github/triggers/import-slot013-chapter.trigger]
+permissions:
+  contents: write
+jobs:
+  chapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/quran/013_al-baqarah_2-45-46_ali-jaber
+      - run: |
+          set -euo pipefail
+          A=assets/quran/013_al-baqarah_2-45-46_ali-jaber
+          curl -fsSL --retry 1 --max-time 80 'https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3' -o /tmp/ali-jaber-002.mp3
+          python3 -m pip install --quiet imageio-ffmpeg
+          FFMPEG=$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          "$FFMPEG" -v error -i /tmp/ali-jaber-002.mp3 -ss 701 -t 25 -map 0:a:0 -c:a flac "$A/chapter_701-726.flac"
+          curl -fsSL --max-time 25 'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76' | jq '[.[] | select(.ayah >= 44 and .ayah <= 47)]' > "$A/mp3quran_timing_2-44-47.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$A/chapter_701-726.flac" "$A/mp3quran_timing_2-44-47.json"
+          git commit -m 'Import native-pace continuous Ali Jaber chapter excerpt'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
