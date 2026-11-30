@@ -5,7 +5,9 @@
   "scripts": {
     "prepare-atlas": "node prepare-atlas.mjs",
     "prepare-shams": "node prepare-shams.mjs",
+    "prepare-kursi": "node prepare-kursi.mjs",
     "render-shams": "node render.mjs --shams",
+    "render-kursi": "node render.mjs --kursi",
     "render-atlas": "node render.mjs --atlas",
     "prepare-media": "node prepare-media.mjs",
     "studio": "remotion studio src/index.tsx --host=0.0.0.0 --port=3100 --no-open",

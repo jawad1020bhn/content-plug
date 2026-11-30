@@ -8,7 +8,7 @@ const cues=json('cues.json');
 // Split the canonical QPC words into beats at the Mushaf waqf marks (ۚ ۖ ۗ).
 const words=verse.words.filter(w=>w.char_type_name==='word').map(w=>w.text_qpc_hafs);
 const beatsAr=[]; let cur=[];
-for(const w of words){ cur.push(w); if(/[ۚۖ]$/.test(w)){ beatsAr.push(cur.join(' ')); cur=[]; } }
+for(const w of words){ cur.push(w); if(/[\u06DA\u06D6\u06D7]$/.test(w)){ beatsAr.push(cur.join(' ')); cur=[]; } }
 if(cur.length) beatsAr.push(cur.join(' '));
 if(beatsAr.length!==9) throw Error(`Expected 9 waqf beats, got ${beatsAr.length}`);
 if(beatsAr.join(' ')!==words.join(' ')) throw Error('Arabic regrouping changed the text');

@@ -77,6 +77,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 011 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:4–5 | `assets/quran/011_…/093.mp3` | spent |
 | 011 v2 | Sheikh Saud Ash-Shuraim | 10 (Murattal) | 2:22 | `assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3` | spent |
 | 011 v4 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:22 | `assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3` | spent |
+| 013 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:255 | `assets/quran/013_al-baqarah_2-255_ali-jaber/recitation_everyayah.mp3` | spent |
 
 A recitation trim is spent for that verse+reciter pairing. Re-using the *same* audio for a *different*
 verse card with a different background is allowed only if the human asks for a re-cut (that becomes
@@ -88,7 +89,7 @@ verse card with a different background is allowed only if the human asks for a r
 
 | Edition | Version | Used in | Status |
 |---|---|---|---|
-| `english_saheeh` — Noor International Center | v1.1.2 | 001, 002, 004, 006, 007, 009, 011 | in use, credit it |
+| `english_saheeh` — Noor International Center | v1.1.2 | 001, 002, 004, 006, 007, 009, 011, 013 | in use, credit it |
 | `english_rwwad` — Rowwad Translation Center | v1.0.21 | 000, 003, 005, 008, 010 | in use, credit it |
 
 Rotating the edition between videos is a legitimate way to feel fresh; never mix two editions inside

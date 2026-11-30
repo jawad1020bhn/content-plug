@@ -1,0 +1,104 @@
+{
+  "fps": 30,
+  "frames": 1515,
+  "beats": [
+    {
+      "n": 1,
+      "frame": 13,
+      "arabic": [
+        "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ",
+        "ٱلۡحَيُّ ٱلۡقَيُّومُۚ"
+      ],
+      "english": [
+        "Allāh - there is no deity except Him,",
+        "the Ever-Living, the Self-Sustaining."
+      ]
+    },
+    {
+      "n": 2,
+      "frame": 206,
+      "arabic": [
+        "لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ"
+      ],
+      "english": [
+        "Neither drowsiness overtakes Him nor sleep."
+      ]
+    },
+    {
+      "n": 3,
+      "frame": 361,
+      "arabic": [
+        "لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ"
+      ],
+      "english": [
+        "To Him belongs whatever is in the heavens",
+        "and whatever is on the earth."
+      ]
+    },
+    {
+      "n": 4,
+      "frame": 512,
+      "arabic": [
+        "مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ"
+      ],
+      "english": [
+        "Who is it that can intercede with Him",
+        "except by His permission?"
+      ]
+    },
+    {
+      "n": 5,
+      "frame": 719,
+      "arabic": [
+        "يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ"
+      ],
+      "english": [
+        "He knows what is [presently] before them",
+        "and what will be after them,"
+      ]
+    },
+    {
+      "n": 6,
+      "frame": 884,
+      "arabic": [
+        "وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ",
+        "إِلَّا بِمَا شَآءَۚ"
+      ],
+      "english": [
+        "and they encompass not a thing of His knowledge",
+        "except for what He wills."
+      ]
+    },
+    {
+      "n": 7,
+      "frame": 1152,
+      "arabic": [
+        "وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ"
+      ],
+      "english": [
+        "His Kursī extends over the heavens",
+        "and the earth,"
+      ]
+    },
+    {
+      "n": 8,
+      "frame": 1218,
+      "arabic": [
+        "وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ"
+      ],
+      "english": [
+        "and their preservation tires Him not."
+      ]
+    },
+    {
+      "n": 9,
+      "frame": 1360,
+      "arabic": [
+        "وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ"
+      ],
+      "english": [
+        "And He is the Most High, the Most Great."
+      ]
+    }
+  ]
+}

@@ -57,7 +57,7 @@ def master(source, output, profile='night'):
                     f"detection=rms,") if p['ratio'] > 1 else ''
             graph = (
                 f"[0:a:0]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,"
-                f"highpass=f=68,{denoise}{eq}{comp}"
+                f"highpass=f=68,{denoise}{eq},{comp}"
                 f"adelay={lead_ms}|{lead_ms},apad=whole_dur={duration},asplit[dry][send];"
                 f"[send][1:a:0]afir=gtype=none,volume={p['wet']}[room];"
                 f"[dry][room]amix=inputs=2:normalize=0,volume={gain:.4f}dB,"

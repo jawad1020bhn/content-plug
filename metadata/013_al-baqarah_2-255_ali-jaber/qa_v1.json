@@ -1,0 +1,17 @@
+{
+  "file": "outputs/quran-013_al-baqarah_2-255_ali-jaber_en_1080x1920_v1.mp4",
+  "frames": 1515,
+  "duration_s": 50.5,
+  "bytes": 24982675,
+  "sha256": "73a35bcfbaa94d34ec055745abc5a3b74b884abf63dd51aa1c6d9dee90c4545d",
+  "audio": {
+    "lufs": -14.3,
+    "peak_dbtp": -2.51,
+    "lra": 2.5
+  },
+  "exact_master_aac_copy": true,
+  "canonical_beats": 9,
+  "min_caption_side_clearance_px": 193,
+  "lowest_caption_row_px": 1651,
+  "min_arabic_english_gap_px": 35
+}

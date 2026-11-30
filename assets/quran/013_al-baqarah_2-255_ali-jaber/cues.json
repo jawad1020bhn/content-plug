@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "frames": 1515,
+  "starts_s": [
+    0.42,
+    6.88,
+    12.03,
+    17.06,
+    23.95,
+    29.48,
+    38.4,
+    40.59,
+    45.34
+  ],
+  "method": "silence-run boundaries (major waqf pauses + final-movement minor breaths)"
+}

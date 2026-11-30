@@ -1,0 +1,9 @@
+Qur’an: Al-Baqarah 2:255 (Ayat al-Kursi) — https://quran.com/2/255
+Arabic: QPC Hafs, King Fahd Glorious Quran Printing Complex, via Quran Foundation.
+English: Saheeh International (Noor International Center), via QuranEnc.
+Voice: Sheikh Ali Abdullah Jaber, per-ayah recitation via EveryAyah (Ali_Jaber_64kbps); caption onsets verified against the waveform.
+Illustration: Original procedural SVG in Remotion (celestial atlas / astrolabe treatment).
+Motion references: Tazm Skills moves-200 (MIT), https://github.com/sli101/tazm-skills.
+Fonts: KFGQPC Uthmanic Hafs, Amiri and Cormorant Garamond (SIL OFL 1.1).
+Quran data provided by Quran Foundation.
+No external footage, music or sound effects.

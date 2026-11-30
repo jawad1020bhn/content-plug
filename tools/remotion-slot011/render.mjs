@@ -12,9 +12,10 @@ import {ff, v4} from './prepare-media.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
 const shams=process.argv.includes('--shams');
-const slug = shams ? '012_ash-shams_91-1-15_ali-jaber' : '011_al-baqarah_2-22_ali-jaber';
+const kursi=process.argv.includes('--kursi');
+const slug = kursi ? '013_al-baqarah_2-255_ali-jaber' : shams ? '012_ash-shams_91-1-15_ali-jaber' : '011_al-baqarah_2-22_ali-jaber';
 const atlas=process.argv.includes('--atlas');
-const version=shams?'v1':atlas?'v6':'v5';
+const version=kursi?'v1':shams?'v1':atlas?'v6':'v5';
 const job = join(root, 'jobs', `${slug}_${version}`);
 const meta = join(root, 'metadata', slug);
 mkdirSync(job, {recursive:true});
@@ -35,9 +36,9 @@ if (process.env.REMOTION_OFFLINE_CHROMIUM === '1') {
   browserExecutable = await chromium.executablePath();
 }
 const serveUrl = await bundle({entryPoint:join(here,'src/index.tsx'),publicDir:join(here,'public')});
-const composition = await selectComposition({serveUrl,id:shams?'Slot012Shams':atlas?'Slot011V6':'Slot011V5',browserExecutable});
-const reviewFrames = shams ? [60,210,360,580,650,763,1030,1185,1380,1399,1500,1660,1980,2290] : atlas ? [0,170,445,650,875,1031] : [0,132,450,620,870,1031];
-for (const frame of stillOnly ? reviewFrames : [shams ? 210 : atlas ? 650 : 132]) {
+const composition = await selectComposition({serveUrl,id:kursi?'Slot013Kursi':shams?'Slot012Shams':atlas?'Slot011V6':'Slot011V5',browserExecutable});
+const reviewFrames = kursi ? [20,180,380,560,760,940,1140,1260,1400,1500] : shams ? [60,210,360,580,650,763,1030,1185,1380,1399,1500,1660,1980,2290] : atlas ? [0,170,445,650,875,1031] : [0,132,450,620,870,1031];
+for (const frame of stillOnly ? reviewFrames : [kursi ? 1260 : shams ? 210 : atlas ? 650 : 132]) {
   const stillName = join(stillOnly ? job : meta, stillOnly ? `preview-${frame}.png` : `poster_${version}.png`);
   await renderStill({composition,serveUrl,browserExecutable,frame,output:stillName,imageFormat:'png',logLevel:'warn'});
   console.log(`Still: ${stillName}`);
@@ -50,7 +51,7 @@ if (!stillOnly) {
     onProgress:({progress})=>{const step=Math.floor(progress*10); if(step!==print){print=step;console.log(`${step*10}%`);}}});
   const output = join(root,'outputs',`quran-${slug}_en_1080x1920_${version}.mp4`);
   // The mastering chain owns the audio; do not re-encode it during picture mux.
-  const soundtrack=shams?join(here,'public','shams-master.m4a'):v4;
+  const soundtrack=kursi?join(here,'public','kursi-master.m4a'):shams?join(here,'public','shams-master.m4a'):v4;
   ff('-i',visual,'-i',soundtrack,'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',output);
   console.log(output);
 }

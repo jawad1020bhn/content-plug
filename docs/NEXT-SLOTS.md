@@ -31,7 +31,7 @@ For long cards, bring a fresh clip or check the current board for an unspent sou
 | Sheikh Ali Jaber | mp3quran `read=76` | 18:107–108 | 18.36 s | **spent — video 003** (Jannat al-Firdaws) |
 | Sheikh Ali Jaber | mp3quran `read=76` | 2:186 | 20.32 s | nearness/duʿāʾ — “When My servants ask you of Me…” (fits clip 001 at 1.19×) |
 | Sheikh Ali Jaber | mp3quran `read=76` | 2:285 | 29.82 s | īmān of the Prophet & believers — needs a new long clip |
-| Sheikh Ali Jaber | mp3quran `read=76` | 2:255 (Ayat al-Kursī) | 45.34 s | **too long** for the house card; only as a human-approved special format |
+| Sheikh Ali Jaber | mp3quran `read=76` / EveryAyah | 2:255 (Ayat al-Kursī) | 45.34 s (mp3quran) / 50.5 s program | **spent — video 013** (celestial atlas, EveryAyah take, nine waqf beats) |
 | Sheikh Ali Jaber | mp3quran `read=76` | 2:286 | 45.92 s | too long (same caveat) |
 | Yasser ad-Dussary | QF chapter-reciter `97` | any | per QF segments | proven voice of 001 |
 | Saud ash-Shuraim | QF chapter-reciter `10` | 2:186 | ~14.4 s | **spent — video 004** (nearness/duʿāʾ) |
@@ -54,7 +54,7 @@ Natural next series: mercy & nearness (2:186), then tawakkul/comfort verses.
 ## 3. Translation rotation
 
 `english_saheeh` v1.1.2 (Noor International) used in 001 **and** 002; rotated to
-`english_rwwad` v1.0.21 (Rowwad Center) for 003 and back to `english_saheeh` for 004. Keep rotating saheeh ↔ rwwad between videos (005 → rwwad, 006 → saheeh, 007 → saheeh break, 008 → rwwad spent, 009 → saheeh spent, 010 → rwwad spent, 011 → saheeh spent, 012 → rwwad) —
+`english_rwwad` v1.0.21 (Rowwad Center) for 003 and back to `english_saheeh` for 004. Keep rotating saheeh ↔ rwwad between videos (005 → rwwad, 006 → saheeh, 007 → saheeh break, 008 → rwwad spent, 009 → saheeh spent, 010 → rwwad spent, 011 → saheeh spent, 012 → rwwad, 013 → saheeh spent) —
 one edition per video, verbatim, credited. Never The Clear Quran (resource 131) or Tanzil.
 
 ## 4. Kickoff checklist for slot NNN

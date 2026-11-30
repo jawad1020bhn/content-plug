@@ -44,3 +44,23 @@ npm run render-atlas                            # full MP4 and cover
 
 Use `REMOTION_OFFLINE_CHROMIUM=1` for the Arena render as above. The v5 assets remain optional and can
 be staged separately with `prepare-media` when opening Slot011V5.
+
+## Slot 013: Ayat al-Kursi — Celestial Atlas
+
+`Slot013Kursi` is a 1080×1920, 30 fps composition for Al-Baqarah 2:255 with Sheikh Ali Abdullah
+Jaber. It uses no footage: `src/KursiArt.tsx` draws a procedural celestial atlas / astrolabe
+(graduated rings, counter-rotating rete, parallax star fields, an expanding knowledge network,
+an earth horizon and a closing seal ring) and `src/Kursi.tsx` lays out the header, the nine
+waqf caption beats, the progress rail and the credits-safe footer. A shared virtual camera moves
+through four movements and the living core reads the 30 fps recitation envelope.
+
+```sh
+npm run prepare-kursi        # trims silence, masters audio, exports envelope + cues + edit.json
+npm run studio               # select Slot013Kursi
+npm run check
+REMOTION_OFFLINE_CHROMIUM=1 npm run render-kursi -- --still   # review stills
+REMOTION_OFFLINE_CHROMIUM=1 npm run render-kursi              # full MP4 + cover
+```
+
+The picture mux copies the mastered AAC packets without re-encoding. QA:
+`.venv/bin/python tools/remotion-slot011/qa-kursi.py` from the repo root.

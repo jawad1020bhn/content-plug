@@ -1,0 +1,62 @@
+{
+  "series": "quran",
+  "slot": "013",
+  "slug": "013_al-baqarah_2-255_ali-jaber",
+  "version": "v1",
+  "status": "review-ready",
+  "file": "outputs/quran-013_al-baqarah_2-255_ali-jaber_en_1080x1920_v1.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 50.5,
+  "bytes": 24982675,
+  "sha256": "73a35bcfbaa94d34ec055745abc5a3b74b884abf63dd51aa1c6d9dee90c4545d",
+  "title": "Ayat al-Kursi | Al-Baqarah 2:255 | Ali Jaber",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "255",
+    "opening_basmalah": false
+  },
+  "reciter": {
+    "name": "Sheikh Ali Abdullah Jaber",
+    "style": "Hafs Murattal",
+    "source": "https://everyayah.com/data/Ali_Jaber_64kbps/002255.mp3"
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International (Noor International Center)",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "type": "original procedural celestial atlas / astrolabe",
+    "uses_external_footage": false,
+    "uses_generated_image_assets": false,
+    "composition": "Slot013Kursi"
+  },
+  "motion": {
+    "treatment": "Shared virtual camera through four movements (the Ever-Living, the Night Watch, Knowledge & Intercession, the Kursi & Preservation); living core reads the recitation envelope; closing seal ring.",
+    "chapters": ["THE EVER-LIVING", "THE NIGHT WATCH", "KNOWLEDGE & INTERCESSION", "THE KURSI & PRESERVATION"],
+    "beat_count": 9,
+    "beat_starts_s": [0.42, 6.88, 12.03, 17.06, 23.95, 29.48, 38.4, 40.59, 45.34],
+    "loop": "cinematic closing seal (not a seamless match-dissolve)",
+    "motion_references": "Tazm Skills moves-200 (MIT)"
+  },
+  "audio": {
+    "master": "night",
+    "lufs": -14.3,
+    "peak_dbtp": -2.51,
+    "lra": 2.5,
+    "pace_changed": false,
+    "pitch_changed": false,
+    "music": false,
+    "sound_effects": false,
+    "exact_master_aac_copy": true
+  },
+  "cover": "metadata/013_al-baqarah_2-255_ali-jaber/poster_v1.png",
+  "caption": "metadata/013_al-baqarah_2-255_ali-jaber/caption_v1.txt",
+  "credits": "metadata/013_al-baqarah_2-255_ali-jaber/credits_v1.txt",
+  "qa": "metadata/013_al-baqarah_2-255_ali-jaber/qa_v1.json",
+  "published": false,
+  "renderer": "Remotion 4.0.547"
+}
