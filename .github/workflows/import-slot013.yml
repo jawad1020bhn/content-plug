@@ -1,0 +1,35 @@
+name: Import requested Pinterest clip and Ali Jaber 2:45–46
+on:
+  push:
+    branches: [arena/3bad8434-content-plug]
+    paths: [.github/triggers/import-slot013.trigger]
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          A=assets/quran/013_al-baqarah_2-45-46_ali-jaber
+          mkdir -p "$A/pinterest"
+          python -m pip install -q yt-dlp
+          url='https://pin.it/37RKs4yp4'
+          resolved=$(curl -fsSL --retry 2 --max-time 25 -A 'Mozilla/5.0' -o /dev/null -w '%{url_effective}' "$url")
+          printf '%s\n' "$resolved" > "$A/pinterest/resolved_url.txt"
+          yt-dlp --no-playlist --no-progress --max-filesize 90M -f 'best[ext=mp4]/best' -o "$A/pinterest/requested.%(ext)s" "$resolved"
+          test -s "$A/pinterest/requested.mp4"
+          for n in 45 46; do
+            curl -fsSL --retry 2 --max-time 25 "https://everyayah.com/data/Ali_Jaber_64kbps/0020$n.mp3" -o "$A/0020$n.mp3"
+            curl -fsSL --retry 2 --max-time 25 "https://api.quran.com/api/v4/verses/by_key/2:$n?fields=text_qpc_hafs&translations=20" -o "$A/qf_2-$n.json"
+            test "$(jq -r '.verse.verse_key' "$A/qf_2-$n.json")" = "2:$n"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$A"
+          git commit -m 'Import exact Pinterest clip and Ali Jaber recitation for Slot 013'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
