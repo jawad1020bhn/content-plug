@@ -52,7 +52,7 @@ def icon(canvas, node, x, y, tone, u):
         draw_path(canvas,np.array(path)+[x,y],tone,progress(u,.11*i,1.),3)
 
 
-def motion(beats):
+def motion(beats, icon_draw=icon):
     outline = perimeter(92,152,988,1180,74)
     t0, end = beats[0]['start'], beats[-1]['end']
     nodes = [306,462,618,774]
@@ -87,13 +87,13 @@ def motion(beats):
             active=i==stage
             u=progress(t,draw_stage[i],draw_stage[i]+.65)
             # Inactive silhouettes keep the sequence readable before the corresponding sound arrives.
-            icon(canvas,i,x,y,tone(.24 if i>stage else .55,INK[i]),1.)
+            icon_draw(canvas,i,x,y,tone(.24 if i>stage else .55,INK[i]),1.)
             if active:
                 pulse=math.sin(math.pi*progress(dt,0,.75))
                 cv2.circle(canvas,(x,y),28,tone(.54+.18*voice),1,cv2.LINE_AA)
                 if pulse>.02:
                     cv2.circle(canvas,(x,y),28+round(14*u),tone(.38*pulse),1,cv2.LINE_AA)
-                icon(canvas,i,x,y,tone(.90),u)
+                icon_draw(canvas,i,x,y,tone(.90),u)
 
         # Time-weighted progress: a tick for every caption boundary, not just equal steps.
         left,width,ry=282,516,1762
