@@ -1,0 +1,59 @@
+name: Fetch Quran slot 013 audio
+on:
+  push:
+    branches: [arena/341732fb-content-plug]
+    paths: [.github/triggers/fetch-quran-slot013.trigger]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      PACK: assets/quran/013_al-baqarah_2-255_ali-jaber
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download Ali Jaber 2:255 sources, canonical text and timing
+        run: |
+          set -euo pipefail
+          mkdir -p "$PACK"
+          # Clean per-ayah reference (used for waveform alignment, like slot 012).
+          curl -fsSL --retry 3 --max-time 60 https://everyayah.com/data/Ali_Jaber_64kbps/002255.mp3 -o "$PACK/recitation_everyayah.mp3"
+          # Higher-bitrate continuous chapter; trim only ayah 255 from it.
+          curl -fsSL --retry 3 --max-time 300 https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3 -o /tmp/002.mp3
+          curl -fsSL --retry 3 --max-time 60 'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76' -o /tmp/timing.json
+          python3 - <<'PY'
+          import json, os, subprocess
+          pack = os.environ['PACK']
+          rows = json.load(open('/tmp/timing.json'))
+          row = next(r for r in rows if r['ayah'] == 255)
+          start, end = row['start_time']/1000.0, row['end_time']/1000.0
+          json.dump({'ayah':255,'start_s':start,'end_s':end,'duration_s':round(end-start,3),
+                     'source':'https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76'},
+                    open(f'{pack}/mp3quran_2-255_timing.json','w'), indent=2)
+          subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/002.mp3',
+                          '-ss',f'{start:.3f}','-t',f'{end-start:.3f}',
+                          '-af','aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo',
+                          '-c:a','aac','-b:a','256k','-movflags','+faststart',
+                          f'{pack}/recitation_mp3quran.m4a'], check=True)
+          print('trimmed', start, end, end-start)
+          PY
+          # Canonical QPC Hafs words + verbatim Saheeh International translation.
+          curl -fsSL --retry 3 --max-time 60 'https://api.quran.com/api/v4/verses/by_key/2:255?words=true&word_fields=text_qpc_hafs' -o "$PACK/qf_2-255.json"
+          curl -fsSL --retry 3 --max-time 60 'https://quranenc.com/api/v1/translation/aya/english_saheeh/2/255?without_footnotes_symbols=1' -o "$PACK/saheeh_2-255.json"
+          python3 -m json.tool "$PACK/qf_2-255.json" > /dev/null
+          python3 -m json.tool "$PACK/saheeh_2-255.json" > /dev/null
+          test "$(wc -c < "$PACK/recitation_everyayah.mp3")" -gt 5000
+          test "$(wc -c < "$PACK/recitation_mp3quran.m4a")" -gt 5000
+          ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_mp3quran.m4a"
+          sha256sum "$PACK/recitation_everyayah.mp3" "$PACK/recitation_mp3quran.m4a"
+      - name: Commit assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$PACK"
+          git diff --cached --quiet || git commit -m 'Import Ali Jaber 2:255 recitation, canonical text and timing for slot 013'
+          git push origin "HEAD:$GITHUB_REF_NAME"
