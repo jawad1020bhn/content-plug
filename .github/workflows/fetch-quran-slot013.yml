@@ -51,7 +51,9 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          curl -fsSL --retry 2 --max-time 240 https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3 -o /tmp/002.mp3
+          rm -f "$PACK/recitation_mp3quran.m4a"
+          curl -fsSL --retry 2 --max-time 600 https://server11.mp3quran.net/a_jbr/002.mp3 -o /tmp/002.mp3 \
+            || curl -fsSL --retry 2 --max-time 600 https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3 -o /tmp/002.mp3
           python3 - <<'PY'
           import json, os, subprocess
           pack = os.environ['PACK']
@@ -68,6 +70,7 @@ jobs:
       - name: Probe and commit assets
         run: |
           set -euo pipefail
+          [ -s "$PACK/recitation_mp3quran.m4a" ] || rm -f "$PACK/recitation_mp3quran.m4a"
           ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_everyayah.mp3" || true
           ffprobe -v error -show_entries format=duration -of default=nw=1 "$PACK/recitation_mp3quran.m4a" || true
           sha256sum "$PACK"/* || true
