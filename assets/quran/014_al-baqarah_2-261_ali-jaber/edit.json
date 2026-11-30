@@ -1,0 +1,69 @@
+{
+  "duration_s": 28.0,
+  "clip_window_s": [
+    0.65,
+    28.65
+  ],
+  "crop_center_y": 0.48,
+  "lead_s": 0.25,
+  "cover_time_s": 10.8,
+  "audio": {
+    "file": "002261.mp3",
+    "window_s": [
+      0.34,
+      27.6
+    ]
+  },
+  "beats": [
+    {
+      "ref": "2:261",
+      "start": 0.34,
+      "end": 6.1,
+      "stage": 0,
+      "arabic": "مَّثَلُ ٱلَّذِينَ يُنفِقُونَ أَمۡوَٰلَهُمۡ\\Nفِي سَبِيلِ ٱللَّهِ",
+      "english": "The example of those who spend\\Ntheir wealth in the way of Allāh",
+      "emphasis": "their wealth",
+      "emphasis_at": 3.23
+    },
+    {
+      "ref": "2:261",
+      "start": 6.1,
+      "end": 12.42,
+      "stage": 1,
+      "arabic": "كَمَثَلِ حَبَّةٍ أَنۢبَتَتۡ\\Nسَبۡعَ سَنَابِلَ",
+      "english": "is like a seed [of grain]\\Nwhich grows seven spikes;",
+      "emphasis": "seven spikes",
+      "emphasis_at": 8.53
+    },
+    {
+      "ref": "2:261",
+      "start": 12.42,
+      "end": 17.86,
+      "stage": 2,
+      "arabic": "فِي كُلِّ سُنۢبُلَةٖ مِّاْئَةُ حَبَّةٖۗ",
+      "english": "in each spike is a hundred grains.",
+      "emphasis": "a hundred grains",
+      "emphasis_at": 14.77
+    },
+    {
+      "ref": "2:261",
+      "start": 17.86,
+      "end": 23.67,
+      "stage": 3,
+      "arabic": "وَٱللَّهُ يُضَٰعِفُ لِمَن يَشَآءُۚ",
+      "english": "And Allāh multiplies [His reward]\\Nfor whom He wills.",
+      "emphasis": "multiplies",
+      "emphasis_at": 19.35
+    },
+    {
+      "ref": "2:261",
+      "start": 23.67,
+      "end": 27.41,
+      "stage": 3,
+      "arabic": "وَٱللَّهُ وَٰسِعٌ عَلِيمٌ",
+      "english": "And Allāh is all-Encompassing\\Nand Knowing.",
+      "emphasis": "all-Encompassing",
+      "emphasis_at": 24.65
+    }
+  ]
+}

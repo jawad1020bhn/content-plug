@@ -1,0 +1,19 @@
+{
+  "frames": 840,
+  "duration_s": 28.0,
+  "bytes": 14062002,
+  "sha256": "927e43637840640ec583902ad3e0a70ead6451c03565d223dabd53ad6cd57f8a",
+  "canonical_text_match": true,
+  "exact_master_aac_copy": true,
+  "dry_matches_continuous_source": true,
+  "max_measured_master_clock_offset_ms": 0.25,
+  "min_voice_correlation": 0.922,
+  "loop_luma_mae": 0.4999,
+  "min_caption_side_clearance_px": 233,
+  "min_arabic_english_gap_px": 46,
+  "audio": {
+    "lufs": -14.5,
+    "peak_dbtp": -2.36,
+    "lra": 3.7
+  }
+}
