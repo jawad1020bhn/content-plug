@@ -1,0 +1,19 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 736,
+            "height": 414
+        }
+    ],
+    "format": {
+        "duration": "12.000000",
+        "size": "1240906"
+    }
+}
