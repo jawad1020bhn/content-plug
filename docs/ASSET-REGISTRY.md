@@ -30,6 +30,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | `assets/quran/010_…` | 010 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936122501** (pin.it/7bsc63iXb) | `assets/quran/010_…` | 010 v2 | blue flower field, lone tree and cloud | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 v1–v5 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
+| `e1_AfqPShx76aUT1qQuwjeMtXVvpCUnQ2N0oqLTI4hF-lGNEFUx7BHLBg` (fresh board K scout) | `assets/quran/014_…` | 014 | windblown green grain field and storm clouds, 30.233 s | `assets/quran/014_al-baqarah_2-261_ali-jaber/SOURCE.md` |
 
 ### Available in the repo, never used
 
@@ -77,6 +78,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 011 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:4–5 | `assets/quran/011_…/093.mp3` | spent |
 | 011 v2 | Sheikh Saud Ash-Shuraim | 10 (Murattal) | 2:22 | `assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3` | spent |
 | 011 v4 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:22 | `assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3` | spent |
+| 014 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:261 | `assets/quran/014_al-baqarah_2-261_ali-jaber/002261.mp3` | spent |
 
 A recitation trim is spent for that verse+reciter pairing. Re-using the *same* audio for a *different*
 verse card with a different background is allowed only if the human asks for a re-cut (that becomes

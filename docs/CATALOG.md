@@ -50,6 +50,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 011 | `quran-011_al-baqarah_2-22_ali-jaber_en_1080x1920_v6.mp4` | Al-Baqarah 2:22 | Sheikh Ali Abdullah Jaber | en | 34.40 s | 29.3 MB | `87c747717eac` | **v6 review-ready** — Living Atlas: fully illustrated relief terrain, weather, water and growth |
 | 012 | `quran-012_ash-shams_91-1-15_ali-jaber_en_1080x1920_v1.mp4` | Ash-Shams 91:1–15 | Sheikh Ali Abdullah Jaber | en | 77.40 s | 28.4 MB | `111320eabc74` | **review-ready** — complete surah, original woodcut folio and deep recitation master |
 | 013 | `quran-013_al-baqarah_2-45-46_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:45–46 | Sheikh Ali Abdullah Jaber | en | 20.40 s | 8.3 MB | `f9eb626b1d64` | **review-ready** — ocean-sunset popup, Slot 011 v2 icon rail, enhanced continuous recitation |
+| 014 | `quran-014_al-baqarah_2-261_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:261 | Sheikh Ali Abdullah Jaber | en | 28.00 s | 14.1 MB | `927e43637840` | **review-ready** — windblown grain field from K, full ayah, five bilingual phrases |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -97,6 +98,7 @@ projections.
 | 011 v6 | original procedural relief map | no footage | — | Exact v4/v5 AAC | Remotion Living Atlas with a shared camera, engraved terrain, rainfall and botanical growth; loop luma MAE 0.132 |
 | 012 | original procedural woodcut and paper craft | no footage | 268 | Full chapter with calibrated denoise, EQ, compression and dark stereo room (−14.2 LUFS, −4.64 dBTP) | Four illustrated chapters, three paper folds, 15 frame-aligned QPC/Rowwad ayahs plus opening basmalah, original recitation clock |
 | 013 | user pin (pin.it/37RKs4yp4) | pin **1119214944936149221**, 0.10–11.90 s | 170 | Ali Jaber at native pace, EQ, moderate compression and short stereo room (−14.5 LUFS, −4.77 dBTP) | Slot 011 v2 layout, four Saheeh beats, continuous 2:45–46, loop luma MAE 0.701 |
+| 014 | Pinterest board K, fresh grain-field selection | one continuous 0.65–28.65 s shot | 170 | Ali Jaber, native pace, EQ, compression and short stereo room (−14.5 LUFS, −2.36 dBTP) | Rounded v2 window, giving-to-grain icon rail, five Saheeh caption beats, loop luma MAE 0.500 |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.

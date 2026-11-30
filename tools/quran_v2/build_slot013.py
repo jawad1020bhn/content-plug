@@ -46,17 +46,17 @@ def glyph(canvas, node, x, y, tone, amount):
         v2.draw_path(canvas,np.asarray(path)+[x,y],tone,progress(amount,i*.12,1),3)
 
 
-def prepare_audio(edit):
-    dry = JOB/'dry.wav'
-    ir = JOB/'hall.wav'
-    voice = JOB/'voice.m4a'
+def prepare_audio(edit, *, job=JOB, asset=ASSET):
+    dry = job/'dry.wav'
+    ir = job/'hall.wav'
+    voice = job/'voice.m4a'
     part=edit['audio']
     a,b=part['window_s']
     chain=(f"atrim=start={a}:end={b},asetpts=PTS-STARTPTS,aresample=44100,"
            f"aformat=channel_layouts=stereo,afade=t=in:d=0.018,"
            f"afade=t=out:st={b-a-.07:.3f}:d=0.07,adelay={round(edit['lead_s']*1000)}:all=1,"
            f"apad=whole_dur={edit['duration_s']}")
-    ffmpeg('-i',ASSET/part['file'],'-map','0:a:0','-af',chain,'-c:a','pcm_f32le',dry)
+    ffmpeg('-i',asset/part['file'],'-map','0:a:0','-af',chain,'-c:a','pcm_f32le',dry)
     build_hall_ir(ir,length_s=1.10,decay_s=.30,predelay_ms=39.,damping_hz=2700.)
     # Keep the direct voice sample-aligned, with a short low-level stereo room only on the send.
     gain=0.
