@@ -140,8 +140,9 @@ def artist(beats):
     return draw
 
 
-def render():
-    JOB.mkdir(parents=True,exist_ok=True)
+def render(*, job=JOB, video=VIDEO, poster=None, draw_factory=artist, caption_builder=captions,
+           source_window=(.72, 12.60), cover_time=5.98):
+    job.mkdir(parents=True,exist_ok=True)
     edit=json.loads((slot.ASSET/'edit.json').read_text())
     slot.validate(edit)
     length=edit['duration_s']
@@ -152,8 +153,8 @@ def render():
     rms=np.sqrt(np.mean(np.pad(samples[:total*300],(0,max(0,total*300-len(samples)))).reshape(total,300)**2,axis=1))
     rms=np.convolve(rms,np.ones(5)/5,mode='same')
     env=np.clip(rms/(np.percentile(rms,95) or 1),0,1)
-    ass=JOB/'captions.ass'
-    captions(edit['beats'],length,ass)
+    ass=job/'captions.ass'
+    caption_builder(edit['beats'],length,ass)
     overlay=f'ass=filename={card.ff_escape(ass)}:fontsdir={card.ff_escape(card.FONT_DIR)}:shaping=1'
     cv2.setNumThreads(2)
     cap=cv2.VideoCapture(str(slot.ASSET/'pinterest'/'requested.mp4'))
@@ -162,11 +163,11 @@ def render():
         raise RuntimeError('Unable to decode native pin')
     # Get to the landscape earlier, then play the single shot continuously.
     # Nearest real frame preserves textures without interpolated ghosting.
-    first,last=round(.72*fps),round(12.60*fps)
+    first,last=(round(t*fps) for t in source_window)
     cap.set(cv2.CAP_PROP_POS_FRAMES,first)
     decoded=first-1
-    draw=artist(edit['beats'])
-    temp=JOB/VIDEO.name
+    draw=draw_factory(edit['beats'])
+    temp=job/video.name
     cmd=[card.FFMPEG,'-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-video_size',f'{W}x{H}',
          '-framerate',str(FPS),'-i','pipe:0','-i',str(slot.VIDEO),'-map','0:v:0','-map','1:a:0',
          '-vf',overlay,'-c:v','libx264','-preset','medium','-crf','16','-pix_fmt','yuv420p',
@@ -192,9 +193,9 @@ def render():
                 raise RuntimeError('V2 encode failed')
     finally:
         cap.release()
-    temp.replace(VIDEO)
-    ffmpeg('-ss',5.98,'-i',VIDEO,'-frames:v',1,'-update',1,slot.META/'poster_v2.png')
-    print(VIDEO,flush=True)
+    temp.replace(video)
+    ffmpeg('-ss',cover_time,'-i',video,'-frames:v',1,'-update',1,poster or slot.META/'poster_v2.png')
+    print(video,flush=True)
 
 
 if __name__=='__main__':
