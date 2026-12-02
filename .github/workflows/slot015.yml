@@ -1,0 +1,50 @@
+name: Import Slot 015 source media
+on:
+  push:
+    branches: [arena/ab1deb25-content-plug]
+    paths: [.github/triggers/slot015]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/quran/015_al-baqarah_2-257_shuraim
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          A=assets/quran/015_al-baqarah_2-257_shuraim
+          mkdir -p "$A/pinterest"
+          python -m pip -q install yt-dlp imageio-ffmpeg
+          FFMPEG=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          ln -s "$FFMPEG" /tmp/ffmpeg
+          curl -fsSL --max-time 35 'https://api.quran.com/api/v4/verses/by_key/2:257?fields=text_qpc_hafs&translations=20' -o "$A/qf_2-257.json"
+          curl -fsSL --max-time 40 'https://api.quran.com/api/v4/chapter_recitations/10/2?segments=true' -o /tmp/qf.json
+          jq '.audio_file.timestamps[]|select(.verse_key=="2:257")' /tmp/qf.json > "$A/timing.json"
+          url=$(jq -r '.audio_file.audio_url' /tmp/qf.json); if [[ $url = //* ]]; then url="https:$url"; fi
+          printf '%s\n' "$url" > "$A/audio_url.txt"
+          start=$(jq '.timestamp_from/1000|floor-1' "$A/timing.json"); stop=$(jq '.timestamp_to/1000|ceil+1' "$A/timing.json")
+          curl -fsSL --retry 1 --max-time 55 "$url" -o /tmp/audio.mp3
+          "$FFMPEG" -v error -i /tmp/audio.mp3 -ss "$start" -t "$((stop-start))" -map 0:a:0 -c:a flac "$A/source.flac"
+          printf '%s\n' "$start" > "$A/offset.txt"
+          curl -fsSL --max-time 25 'https://audio.qurancdn.com/Shuraym/mp3/002257.mp3' -o "$A/002257.mp3" || true
+          short='https://pin.it/512iBlso2'
+          log="$A/pinterest/import.log"
+          curl -sS -D /tmp/headers -L --max-time 20 -A 'Mozilla/5.0' -o /tmp/pinhtml "$short" 2>> "$log" || true
+          id=$(grep -Eio 'pinterest\.[a-z.]+/pin/[0-9]+' /tmp/headers /tmp/pinhtml 2>/dev/null|head -1|grep -oE '[0-9]+$' || true)
+          if test -n "$id"; then target="https://www.pinterest.com/pin/$id/"; else target="$short"; fi
+          printf '%s\n' "$target" > "$A/pinterest/resolved_url.txt"
+          timeout 85 yt-dlp --ffmpeg-location /tmp/ffmpeg --no-progress --socket-timeout 14 --retries 1 --max-filesize 85M -f 'bv[ext=mp4]/bv*/best' --remux-video mp4 --write-info-json -o "$A/pinterest/requested.%(ext)s" "$target" >> "$log" 2>&1 || true
+          if test -s "$A/pinterest/requested.info.json"; then
+             jq '{id,title,uploader,width,height,fps,duration,format_id,formats:[.formats[]?|{format_id,width,height,fps,vcodec}]}' "$A/pinterest/requested.info.json" > "$A/pinterest/source.json"
+             rm "$A/pinterest/requested.info.json"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$A"
+          git commit -m 'Import requested Pinterest media and timed Ash-Shuraim recitation'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
