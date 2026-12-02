@@ -13,3 +13,15 @@ tools/slot015-framewright/render.sh final # full 1080×1920 render + unchanged v
 `render.sh layers` optionally renders a clean picture pass plus a transparent ProRes 4444 typography pass and a WAV voice stem to the ignored job folder. The final Instagram MP4 always uses the original AAC without re-encoding. The helper intentionally refuses to overwrite a private render; use a fresh job output directory or move the existing job output aside before repeating a pass.
 
 The default Linux x64 path uses a pinned Chromium from npm without a remote browser download. `MVD_CHROMIUM` may point to a different compatible local executable. MotionSmith probes real GPU availability before using its CPU path; no output dimensions, captions, or layers are dropped on that path.
+
+## v10.0 · Darkness / Light
+
+The `v10/` folder is a separate editorial scene, with a split-film-to-full-bleed transition and original picture and typography layers. Use `SLOT015_CUT=v10` to select it; omitting the variable still selects v4.
+
+```sh
+SLOT015_CUT=v10 tools/slot015-framewright/render.sh final
+SLOT015_CUT=v10 tools/slot015-framewright/render.sh verify-layers
+.venv/bin/python tools/slot015-framewright/v10/qa.py
+```
+
+`verify-layers` writes isolated picture and transparent typography stills for QA under the private job directory. Framewright refuses to overwrite the isolated sample directory; move the existing `check` directory aside when regenerating samples.
