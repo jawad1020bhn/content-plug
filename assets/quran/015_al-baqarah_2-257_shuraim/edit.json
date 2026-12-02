@@ -1,0 +1,70 @@
+{
+  "duration_s": 25.5,
+  "clip_window_s": [
+    0.14,
+    12.66
+  ],
+  "crop_center_y": 0.5,
+  "lead_s": 0.25,
+  "cover_time_s": 5.95,
+  "audio": {
+    "file": "002257.mp3",
+    "window_s": [
+      0,
+      24.51
+    ]
+  },
+  "master_profile": "deep",
+  "beats": [
+    {
+      "ref": "2:257",
+      "start": 0.31,
+      "end": 3.19,
+      "stage": 0,
+      "arabic": "ٱللَّهُ وَلِيُّ ٱلَّذِينَ ءَامَنُواْ",
+      "english": "Allāh is the Ally\\Nof those who believe.",
+      "emphasis": "the Ally",
+      "emphasis_at": 0.97
+    },
+    {
+      "ref": "2:257",
+      "start": 3.19,
+      "end": 7.45,
+      "stage": 1,
+      "arabic": "يُخۡرِجُهُم مِّنَ ٱلظُّلُمَٰتِ\\Nإِلَى ٱلنُّورِۖ",
+      "english": "He brings them out from darknesses\\Ninto the light.",
+      "emphasis": "the light",
+      "emphasis_at": 5.88
+    },
+    {
+      "ref": "2:257",
+      "start": 7.45,
+      "end": 12.24,
+      "stage": 2,
+      "arabic": "وَٱلَّذِينَ كَفَرُوٓاْ\\Nأَوۡلِيَآؤُهُمُ ٱلطَّٰغُوتُ",
+      "english": "And those who disbelieve -\\Ntheir allies are ṭāghūt.",
+      "emphasis": "ṭāghūt",
+      "emphasis_at": 11.26
+    },
+    {
+      "ref": "2:257",
+      "start": 12.24,
+      "end": 19.0,
+      "stage": 2,
+      "arabic": "يُخۡرِجُونَهُم مِّنَ ٱلنُّورِ\\Nإِلَى ٱلظُّلُمَٰتِۗ",
+      "english": "They take them out of the light\\Ninto darknesses.",
+      "emphasis": "darknesses",
+      "emphasis_at": 17.31
+    },
+    {
+      "ref": "2:257",
+      "start": 19.0,
+      "end": 24.85,
+      "stage": 3,
+      "arabic": "أُوْلَٰٓئِكَ أَصۡحَٰبُ ٱلنَّارِۖ\\Nهُمۡ فِيهَا خَٰلِدُونَ",
+      "english": "Those are the companions of the Fire;\\Nthey will abide eternally therein.",
+      "emphasis": "the Fire",
+      "emphasis_at": 20.86
+    }
+  ]
+}
