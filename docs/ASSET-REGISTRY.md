@@ -31,6 +31,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin **1119214944936122501** (pin.it/7bsc63iXb) | `assets/quran/010_…` | 010 v2 | blue flower field, lone tree and cloud | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 v1–v5 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShx76aUT1qQuwjeMtXVvpCUnQ2N0oqLTI4hF-lGNEFUx7BHLBg` (fresh board K scout) | `assets/quran/014_…` | 014 | windblown green grain field and storm clouds, 30.233 s | `assets/quran/014_al-baqarah_2-261_ali-jaber/SOURCE.md` |
+| user pin **1119214944936118859** (pin.it/512iBlso2) | `assets/quran/015_…` | 015 | train window looking out on green hills and a village | `assets/quran/015_al-baqarah_2-257_shuraim/SOURCE.md` |
 
 ### Available in the repo, never used
 
@@ -48,7 +49,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | 004 | 9.7 s | turquoise river, pine forest, cabins | **spent (deleted)** |
 | 005 | 37.4 s | Swiss alpine: waterfall-village → lake → sunlit ridge → town street | **spent (deleted)** |
 | 006 | 7.8 s | snow lake + prayer-rug POV, glacier wall | **spent — video 006** (first 5 s + ping-pong reverse, 0 cuts) |
-| 007 | 12.7 s | train-window view over green fields & clouds | unused (interior frame, not pure nature) |
+| 007 | 12.7 s | train-window view over green fields & clouds | **spent — video 015** (exact user pin) |
 | 008 | 247.4 s | cloud/mist-wrapped lush waterfall cliff, single drone shot | **spent — video 003** (89.0 s window) |
 | 009 | 10.1 s | storm surf close-up → coastal road, dark green sea | **spent (deleted)** |
 | 010 | 248.3 s | vertical multi-scene nature montage, 60 fps | **spent — video 010** (continuous waterfall gorge, 21.50–42.60 s) |

@@ -51,6 +51,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 012 | `quran-012_ash-shams_91-1-15_ali-jaber_en_1080x1920_v1.mp4` | Ash-Shams 91:1–15 | Sheikh Ali Abdullah Jaber | en | 77.40 s | 28.4 MB | `111320eabc74` | **review-ready** — complete surah, original woodcut folio and deep recitation master |
 | 013 | `quran-013_al-baqarah_2-45-46_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:45–46 | Sheikh Ali Abdullah Jaber | en | 20.40 s | 8.3 MB | `f9eb626b1d64` | **review-ready** — ocean-sunset popup, Slot 011 v2 icon rail, enhanced continuous recitation |
 | 014 | `quran-014_al-baqarah_2-261_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:261 | Sheikh Ali Abdullah Jaber | en | 28.00 s | 14.1 MB | `927e43637840` | **review-ready** — windblown grain field from K, full ayah, five bilingual phrases |
+| 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v1.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 11.6 MB | `8abfdb7c59e1` | **review-ready** — exact train-window pin at highest source quality, deep recitation master |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
