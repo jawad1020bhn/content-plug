@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage licensed helpers privately; copy only this project's authored scene modules."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -12,7 +13,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT/'tools/quran_v2'))
 import build_slot015 as slot
 
-JOB = ROOT/'jobs/slot015-v4'
+CUT = os.environ.get('SLOT015_CUT', 'v4')
+if CUT not in {'v4', 'v10'}:
+    raise ValueError('Expected Slot 015 cut v4 or v10')
+DESIGN = HERE/'v10' if CUT=='v10' else HERE
+JOB = ROOT/'jobs'/f'slot015-{CUT}'
 SRC = JOB/'src'
 ASSETS = JOB/'assets'
 
@@ -23,9 +28,10 @@ def main():
     with ZipFile(ROOT/'motionsmith-extract.zip') as z:
         for name in ('render.js','main.js','gpu.js','index.html'):
             (SRC/name).write_bytes(z.read('motionsmith-extract/engine/bundle/templates/render/'+name))
-    shutil.copy(HERE/'data.js',SRC/'data.js')
+    shutil.copy(DESIGN/'data.js',SRC/'data.js')
     for name in ('picture','captions','easing'):
-        shutil.copy(HERE/f'{name}.js',SRC/'scenes'/f'{name}.js')
+        src = HERE if name=='easing' else DESIGN
+        shutil.copy(src/f'{name}.js',SRC/'scenes'/f'{name}.js')
     for name in ('UthmanicHafs1Ver18.ttf','CormorantGaramond-wght.ttf','Amiri-Regular.ttf'):
         shutil.copy(slot.card.FONT_DIR/name,ASSETS/'fonts'/name)
     edit=json.loads((slot.ASSET/'edit.json').read_text()); slot.validate(edit)
