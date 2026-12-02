@@ -1,0 +1,32 @@
+{
+  "complete_decode": true,
+  "frames": 765,
+  "duration_s": 25.5,
+  "canvas": "1080x1920",
+  "fps": 30,
+  "bytes": 9055986,
+  "sha256": "165f89838d8483e64de3d26f6f4188cd81de01cd5199e9107db8771beceffe18",
+  "canonical_text_match": true,
+  "identical_v1_aac_payload_and_timestamps": true,
+  "aac_sha256": "46f3834a3c8eb284dd4fd623ee618a9988330e7520bcd2d60401f5442ce3bf27",
+  "audio": {
+    "lufs": -14.39,
+    "peak_dbtp": -2.24,
+    "lra": 4.6
+  },
+  "opening_title_frame": 0,
+  "captions_visible_by_s": 0.4,
+  "min_caption_side_clearance_px": 226,
+  "min_caption_gap_px": 31,
+  "loop_luma_mae": 0.3,
+  "qa_frames": [
+    0,
+    12,
+    53,
+    173,
+    305,
+    485,
+    671,
+    764
+  ]
+}
