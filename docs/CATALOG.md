@@ -53,6 +53,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 014 | `quran-014_al-baqarah_2-261_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:261 | Sheikh Ali Abdullah Jaber | en | 28.00 s | 14.1 MB | `927e43637840` | **review-ready** — windblown grain field from K, full ayah, five bilingual phrases |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v1.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 11.6 MB | `8abfdb7c59e1` | **review-ready** — exact train-window pin at highest source quality, deep recitation master |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v2.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `165f89838d84` | **review-ready** — Instagram cut with a first-frame title, recitation-timed edge motion, and identical v1 audio |
+| 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v3.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `749401e1281b` | **review-ready** — MotionSmith-inspired word scope and light reveal; identical audio |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 

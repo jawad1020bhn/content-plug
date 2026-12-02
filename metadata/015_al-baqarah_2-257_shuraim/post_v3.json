@@ -1,0 +1,97 @@
+{
+  "series": "quran",
+  "slot": "015",
+  "slug": "015_al-baqarah_2-257_shuraim",
+  "version": "v3",
+  "status": "review-ready",
+  "file": "outputs/quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v3.mp4",
+  "title": "Into the Light | Al-Baqarah 2:257 | Saud Ash-Shuraim",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 25.5,
+  "bytes": 9083021,
+  "sha256": "749401e1281b345be05394894f7b91fa30cab785ee346ea8dee0249ab742fc34",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "257"
+  },
+  "reciter": {
+    "name": "Sheikh Saud Ash-Shuraim",
+    "style": "Hafs Murattal",
+    "qf_id": 10
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_url": "https://pin.it/512iBlso2",
+    "pin_id": "1119214944936118859",
+    "source_resolution": "720x1280",
+    "source_window_s": [
+      0.72,
+      12.6
+    ],
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "audio": {
+    "source": "https://audio.qurancdn.com/Shuraym/mp3/002257.mp3",
+    "source_window_s": [
+      0,
+      24.51
+    ],
+    "profile": "deep",
+    "pitch_changed": false,
+    "pace_changed": false,
+    "music": false,
+    "lufs": -14.39,
+    "peak_dbtp": -2.24,
+    "lra": 4.6,
+    "identical_to_v1_aac": true,
+    "identical_to_v2_aac": true
+  },
+  "motion": {
+    "caption_beats": [
+      [
+        0.31,
+        3.19
+      ],
+      [
+        3.19,
+        7.45
+      ],
+      [
+        7.45,
+        12.24
+      ],
+      [
+        12.24,
+        19.0
+      ],
+      [
+        19.0,
+        24.85
+      ]
+    ],
+    "visual_loop_dissolve_s": 0.55,
+    "opening_title": "Into the light",
+    "opening_title_frame": 0,
+    "footage_motion": "front-loaded continuous retime, no additional zoom",
+    "renderer": "local OpenCV/libass",
+    "word_scope": "Original QF word timings and approved audio envelope",
+    "light_reveal_s": 5.88,
+    "return_to_cool_s": 17.31,
+    "reference": "MotionSmith extract: Word Scope, Gold Editorial, Director Rules"
+  },
+  "cover": "metadata/015_al-baqarah_2-257_shuraim/poster_v3.png",
+  "caption": "metadata/015_al-baqarah_2-257_shuraim/caption_v1.txt",
+  "credits": "metadata/015_al-baqarah_2-257_shuraim/credits_v1.txt",
+  "qa": "metadata/015_al-baqarah_2-257_shuraim/qa_v3.json",
+  "published": false,
+  "revision_notes": "metadata/015_al-baqarah_2-257_shuraim/REVISION-v3.md"
+}
