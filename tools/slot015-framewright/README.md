@@ -25,3 +25,13 @@ SLOT015_CUT=v10 tools/slot015-framewright/render.sh verify-layers
 ```
 
 `verify-layers` writes isolated picture and transparent typography stills for QA under the private job directory. Framewright refuses to overwrite the isolated sample directory; move the existing `check` directory aside when regenerating samples.
+
+## v11 · Full-bleed cinematic cut
+
+Select `SLOT015_CUT=v11`. This cut removes the print treatment completely. It keeps the original native portrait framing with a small camera move, moving light/shadow and a graded caption field. `v11/captions.js` checks that the reflowed English has exactly the original wording. Arabic is a smaller right-to-left single line in the KFGQPC Ḥafṣ font, with no letter-by-letter motion or altered Qur’anic marks.
+
+```sh
+SLOT015_CUT=v11 tools/slot015-framewright/render.sh final
+SLOT015_CUT=v11 tools/slot015-framewright/render.sh verify-layers
+.venv/bin/python tools/slot015-framewright/v11/qa.py
+```

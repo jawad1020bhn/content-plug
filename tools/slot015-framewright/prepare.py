@@ -14,9 +14,9 @@ sys.path.insert(0, str(ROOT/'tools/quran_v2'))
 import build_slot015 as slot
 
 CUT = os.environ.get('SLOT015_CUT', 'v4')
-if CUT not in {'v4', 'v10'}:
-    raise ValueError('Expected Slot 015 cut v4 or v10')
-DESIGN = HERE/'v10' if CUT=='v10' else HERE
+if CUT not in {'v4', 'v10', 'v11'}:
+    raise ValueError('Expected Slot 015 cut v4, v10 or v11')
+DESIGN = HERE if CUT=='v4' else HERE/CUT
 JOB = ROOT/'jobs'/f'slot015-{CUT}'
 SRC = JOB/'src'
 ASSETS = JOB/'assets'
