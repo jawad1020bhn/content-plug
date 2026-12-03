@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "$0")/../../.." && pwd)
-HERE="$ROOT/tools/renderers/slot015-v12"; JOB="$ROOT/jobs/slot015-v12"; TK="$JOB/toolkit"; FF="$ROOT/.venv/bin/ffmpeg"
+HERE="$ROOT/tools/renderers/slot015-v12"; JOB="$ROOT/jobs/slot015-v12"; TK="$ROOT/plug-ins/toolkit"; FF="$ROOT/.venv/bin/ffmpeg"
 MODE=${1:-final}
 case "$MODE" in graphics|check|final) ;; *) echo 'Usage: render.sh [graphics|check|final]' >&2; exit 2;; esac
 if [[ ! -x "$FF" ]]; then "$ROOT/setup.sh"; fi
-bash "$ROOT/plug-ins/install.sh"
-mkdir -p "$TK"
-if [[ ! -x "$TK/node_modules/.bin/hyperframes" || ! -d "$TK/node_modules/playwright" ]]; then
-  npm install --prefix "$TK" --no-audit --no-fund hyperframes@0.10.10 @sparticuz/chromium@158.0.0 playwright@1.61.1
+if [[ ! -x "$TK/node_modules/.bin/hyperframes" || ! -d "$TK/node_modules/playwright" || ! -d "$TK/node_modules/@sparticuz/chromium" ]]; then
+  bash "$ROOT/plug-ins/install.sh" --runtime
+else
+  bash "$ROOT/plug-ins/install.sh"
 fi
 export PATH="$ROOT/.venv/bin:$PATH" HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 MVD_TOOLKIT="$TK" MVD_FFMPEG="$FF"
 if [[ -z "${MVD_CHROMIUM:-}" && $(uname -sm) == 'Linux x86_64' ]]; then

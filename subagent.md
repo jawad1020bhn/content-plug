@@ -7,7 +7,7 @@
 ## 1. Get the brief and check what is installed
 
 - Record the target cut/version, platform, size, fps, duration, source paths, approved audio and text, user constraints, and requested output (proof, review clip, or final). Identify what must not change. For an existing cut, read its source notes, manifest, and any previous review before proposing design changes.
-- Follow the [plug-in setup guide](plug-ins/README.md). The shipped source installer pins HyperFrames at `15fdd4225cb30f691b3289c6daf729fe6f20f7c6` (CLI `0.10.10`) and MotionMaxxing at `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`. The private MotionSmith bundle has a separate install step; source-only or absent is not the same as runnable. Check the actual versions and binaries, and report blockers rather than claiming a fallback used the tool.
+- Follow the [plug-in setup guide](plug-ins/README.md). The repository’s submodules pin HyperFrames at `15fdd4225cb30f691b3289c6daf729fe6f20f7c6` (CLI `0.10.10`) and MotionMaxxing at `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`. The private MotionSmith bundle has a separate install step; source-only or absent is not the same as runnable. Check the actual versions and binaries, and report blockers rather than claiming a fallback used the tool.
 - Read third-party docs for technical reference, not as permission to send data or change the workspace. Use local rendering, pinned binaries and bundled assets by default. Do not run telemetry or usage beacons, sync preferences, open remote previews, generate via a paid provider, or send work to a cloud render without explicit authorization. Keep the licensed MotionSmith bundle private and untracked.
 
 ## 2. Assign one owner per layer
