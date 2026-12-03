@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 export SLOT015_CUT=${SLOT015_CUT:-v4}
-case "$SLOT015_CUT" in v4|v10) ;; *) echo "Expected cut v4 or v10" >&2; exit 2;; esac
+case "$SLOT015_CUT" in v4|v10|v11) ;; *) echo "Expected cut v4, v10 or v11" >&2; exit 2;; esac
 JOB="$ROOT/jobs/slot015-$SLOT015_CUT"
 FF="$ROOT/.venv/bin/ffmpeg"
 TOOLKIT="$JOB/toolkit"
