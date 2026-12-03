@@ -5,13 +5,20 @@ package in `metadata/<slot>/` can be pasted into each app without rewriting.
 
 Post package for slot `NNN` lives in `metadata/NNN_<slug>/`:
 
-| File | Purpose |
+`post.json` is the single manifest for the retained cut. It records `version` (`vN`), the
+repo-relative `file` under `outputs/`, `bytes`, `sha256`, and publication metadata. The
+`attachments` object lists filenames relative to the manifest's folder:
+
+| Key | Purpose |
 |---|---|
-| `caption.txt` | the description you paste (includes credits, human-readable) |
-| `credits.txt` | the plain credit block, for platforms that need it separately |
-| `post.json` | machine-readable: title, description, hashtags, credits, rights notes, platform limits |
-| `poster.png` | 1080×1920 cover frame (verified, no UI, no burned credits) |
-| `qa.png` | 6-frame contact sheet used for the human review |
+| `caption` | Description to paste, including credits |
+| `credits` | Plain credit block for platforms that need it separately |
+| `poster` | Reviewed 1080×1920 cover frame |
+| `qa_image` / `qa_report` | Review image and/or machine-readable QA report; at least one is required |
+| `qa_detail` / `revision_notes` | Optional review detail or revision notes |
+
+Sidecar filenames may include version suffixes. Use the manifest rather than guessing them.
+Run `python3 tools/check_repo.py` before publishing or pruning exports.
 
 Deliverable MP4s live **only** in `outputs/`.
 
@@ -126,7 +133,7 @@ no burned UI or credits. Nothing needs re-exporting per platform.
 
 ## Approval gate
 
-1. Show: MP4 path in `outputs/`, `caption.txt`, `credits.txt`, `poster.png`, `qa.png`.
+1. Show the retained MP4 plus the caption, credits, poster, and QA listed in `post.json`.
 2. State the rights caveats in one line.
 3. Wait for an explicit **"yes"**. Then, and only then, does the human post — the agent does not
    upload to any platform from this repo.

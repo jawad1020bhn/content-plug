@@ -1,6 +1,6 @@
 # Source assets — slot 003 · Al-Kahf 18:107–108 · Sheikh Ali Jaber
 
-Output: `outputs/quran-003_al-kahf_18-107-108_ali-jaber_en_1080x1920_v1.mp4`
+Retained output: `outputs/quran-003_al-kahf_18-107-108_ali-jaber_en_1080x1920_v2.mp4`. The original v1 is in Git history.
 Post package: `metadata/003_al-kahf_18-107-108_ali-jaber/`
 
 ## Recitation
@@ -35,5 +35,5 @@ Text: [QPC Hafs 18:107](https://api.quran.com/api/v4/verses/by_key/18:107?fields
 Rebuild after `./setup.sh`:
 
 ```sh
-.venv/bin/python tools/quran_v2/build_slot003_v2.py
+.venv/bin/python tools/renderers/quran_v2/build_slot003_v2.py
 ```

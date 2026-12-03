@@ -2,15 +2,15 @@
   "series": "quran",
   "slot": "010",
   "slug": "010_az-zumar_39-53_minshawi",
-  "version": "v1",
+  "version": "v2",
   "status": "review-ready",
-  "file": "outputs/quran-010_az-zumar_39-53_minshawi_en_1080x1920_v1.mp4",
+  "file": "outputs/quran-010_az-zumar_39-53_minshawi_en_1080x1920_v2.mp4",
   "language": "en",
   "canvas": "1080x1920",
   "fps": 30,
   "duration_s": 25.0,
-  "bytes": 21098157,
-  "sha256": "5dbcf38fe1fb38c37642155bc50143b35babaad44715843fd96727f7002aeb75",
+  "bytes": 12613737,
+  "sha256": "f4dd530c06033547821bf730829364c3429c549362c26860ce4b21cbc05caeb3",
   "title": "Do Not Despair of Allah’s Mercy | Az-Zumar 39:53 | Minshawi",
   "surah": {
     "name": "Az-Zumar",
@@ -29,14 +29,13 @@
     "note": "Footnote marker [15] omitted on screen"
   },
   "background": {
-    "board": "K",
-    "board_owner": "jawed1025t",
-    "candidate_index": 10,
-    "window_s": [
-      21.5,
-      42.6
-    ],
-    "scene": "continuous waterfall gorge",
+    "platform": "Pinterest",
+    "pin_id": "1119214944936122501",
+    "pin_url": "https://pin.it/7bsc63iXb",
+    "uploader": "Wander With Me",
+    "source_duration_s": 10.433333,
+    "scene": "blue flower field, lone tree and cloud",
+    "treatment": "Two passes, 0.4 s dissolve, source audio discarded; slightly top-biased crop.",
     "reuse_rights_verified": false
   },
   "visual_polish": {
@@ -64,19 +63,21 @@
         24.55
       ]
     ],
-    "cover_hook_only": true
+    "cover_hook_only": true,
+    "source_crop_center_y": 0.375
   },
   "audio_polish": {
     "treatment": "Lead silence trim and tail silence pad only; no gain, reverb, music, effects, or time stretch.",
     "voice_first_onset_s": 0.45,
     "measured_lufs": -15.14,
-    "true_peak_dbtp": -0.62
+    "true_peak_dbtp": -0.62,
+    "revision_note": "Identical AAC packet content and timestamps to v1."
   },
   "qa": {
     "video_frames": 750,
-    "loop_endpoints_luma_mae": 0.586,
-    "isolated_near_static_frame_pairs": 9,
-    "longest_near_static_run": 1,
+    "loop_endpoints_luma_mae": 0.513,
+    "isolated_near_static_frame_pairs": 0,
+    "longest_near_static_run": 0,
     "scene_jump_frames": [],
     "caption_gaps_sampled": [
       [
@@ -96,8 +97,15 @@
         34
       ]
     ],
-    "aac_packets_match_master": true,
     "human_reviewed": false,
-    "approved_for_posting": false
+    "approved_for_posting": false,
+    "aac_packets_match_v1": true
+  },
+  "based_on_archived_export": "outputs/quran-010_az-zumar_39-53_minshawi_en_1080x1920_v1.mp4",
+  "attachments": {
+    "caption": "caption_v2.txt",
+    "credits": "credits_v2.txt",
+    "poster": "poster_v2.png",
+    "qa_image": "qa_v2.png"
   }
 }

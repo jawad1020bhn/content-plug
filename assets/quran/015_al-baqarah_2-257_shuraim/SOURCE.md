@@ -8,6 +8,6 @@
 Rebuild from the repository root after `./setup.sh`:
 
 ```sh
-.venv/bin/python tools/quran_v2/build_slot015.py --audio-only  # compare both audio profiles
-.venv/bin/python tools/quran_v2/build_slot015.py
+.venv/bin/python tools/renderers/quran_v2/build_slot015.py --audio-only  # compare both audio profiles
+.venv/bin/python tools/renderers/quran_v2/build_slot015.py
 ```

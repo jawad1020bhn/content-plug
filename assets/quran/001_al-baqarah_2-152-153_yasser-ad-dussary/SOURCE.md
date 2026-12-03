@@ -40,9 +40,10 @@ burned into the video and no social upload is performed by this importer.
 - Public signed-out metadata names the board “K” by Jaqqd (jawed1025t).
 - Downloaded 12 candidate clips. The revision uses ONE clip only: candidate 012, a single
   continuous scene. Clips 04, 05 and 09 were deleted from the repo after review.
-- `selection.txt` records the single selection; the popup background is `background.mp4`,
-  derived from clip 012 alone (slowed 1.4453x to cover 26.2 s, no cuts, no crossfades).
-- `background.mp4`: 1080x1920, 30 fps, 26.200 s, H.264, no audio, SHA-256
+- `selection.txt` records the single selection. Run `bash tools/renderers/quran_v2/prepare_slot001_background.sh`
+  after `./setup.sh` to derive the popup background in `jobs/` from clip 012 (1.4453× slowdown,
+  26.2 s, no cuts or crossfades).
+- Historical tracked plate (now in Git history): 1080×1920, 30 fps, 26.200 s, H.264, no audio, SHA-256
   `a4a44d840786d78726c8545371296b5250515214694cec95d48e17cc81015c1c` (29,022,002 bytes).
 - Pin IDs, source URLs, durations, hashes and ffprobe data: `candidates.json`.
 - Visual contact sheet: `candidates_sheet.png`.

@@ -2,7 +2,7 @@
 
 Everything here was earned on `001 v2` and `002` and verified by eye on real Reels crops and
 QA sheets. **Do not re-derive these numbers**; copy the renderer templates from
-`tools/quran_v2/` and change only the per-slot constants listed in `tools/quran_v2/README.md`.
+`tools/renderers/quran_v2/` and change only the per-slot constants listed in `tools/renderers/quran_v2/README.md`.
 Legacy `quran_visual.py` numbers (slot 000/001 v1) remain in `RECIPE.md` §8 for history.
 
 ---
@@ -114,7 +114,7 @@ L/R correlation ≈ 0.6 (mono would read ≈1.0); overall L/R correlation ≈ 0.
   record `color_graded: true` in `post.json`.
 - Stretch factor ≤ **1.3×** via `setpts` (002: 32.6 s → 41.0 s = 1.257×); prefer candidates
   ≥ target/1.3 s long; portrait orientation preferred.
-- Clip 010 is a 16-scene montage — popup windows must sit inside verified-clean segments (`scan010/report010.json` cut list).
+- Clip 010 is a 16-scene montage — popup windows must sit inside verified-clean segments (`assets/quran/005_maryam_19-30-31_shuraim/provenance/clip010-cut-report.json` cut list).
 - No prominent people; anime backgrounds: no people, no animals.
 
 ## 9. QA gates (all visual — look, don't assume)

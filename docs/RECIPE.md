@@ -7,7 +7,7 @@ Commands assume repo root. Everything here was proven on videos 000 and 001 (see
 > `clip-desk/skills/quran-subtitles/SKILL.md` + its `references/quality-checklist.md`.
 
 > **House renderer (slots 001 v2 +):** new videos are built with the v2 card renderer —
-> templates in `tools/quran_v2/` (the `jobs/` originals are gitignored and vanish between
+> templates in `tools/renderers/quran_v2/` (the `jobs/` originals are gitignored and vanish between
 > sandboxes). Its look & sound spec lives in `docs/HOUSE-STYLE.md`, the planning queue in
 > `docs/NEXT-SLOTS.md`. Sections 4 and 8 below keep the legacy `quran_visual.py` chain for
 > reference; for a new slot follow **§4bis** instead.
@@ -71,13 +71,14 @@ curl -s 'https://quranenc.com/api/v1/translation/aya/english_saheeh/2/153?withou
 
 **Where the network lives.** The sandbox blocks these hosts; `api.quran.com` and `quranenc.com` work
 through the agent's `fetch_page` tool, and `download.quranicaudio.com` works from **GitHub Actions**
-(any `.github/workflows/*.yml` doing `curl`). So:
+(via an approved import workflow or a machine with access). So:
 
 - text + translations → `fetch_page`, paste into `jobs/.../verses.json` + `translation.json`
   (flat `{"<surah:ayah>": "<verbatim text>", "_meta": {...}}` — that is the shape
   `--translation-overrides` expects; the nested `{"verses": {...}}` shape is `verses.json`),
-- audio → a workflow run that writes `assets/quran/<slot>/recitation.m4a` (copy
-  `tools/fetch_quran_assets_v2.py`), then `git pull origin <branch> --ff-only`.
+- audio → run an importer such as `tools/imports/fetch_quran_assets_v2.py` on a machine with access,
+  then bring the verified trim into `assets/quran/<slot>/recitation.m4a`. Historical one-off
+  GitHub Actions import workflows and trigger files are in Git history.
 
 `jobs/.../timings.json` shape that `quran_subtitles.py` parses:
 
@@ -122,9 +123,10 @@ A=assets/quran/001_al-baqarah_2-152-153_yasser-ad-dussary
   --in $A/recitation.m4a --out $J/recitation_polished.m4a \
   --wet 0.15 --predelay 45 --target-lufs -14.5 --ceiling -1.5 --tail 0.4
 
-# 4b. visual base: black card + rounded popup + slow push-in
+# 4b. regenerate the ignored background plate from the retained Slot 001 pin, then render
+bash tools/renderers/quran_v2/prepare_slot001_background.sh
 .venv/bin/python clip-desk/scripts/quran_visual.py \
-  --background $A/background.mp4 --out $J/visual_base.mp4 \
+  --background $J/background.mp4 --out $J/visual_base.mp4 \
   --duration 26.2 --intro 0.8 --pop-duration 0.7 --fade-in 0.35 \
   --popup-top 340 --popup-width 1000 --popup-height 780 --radius 90 \
   --dim 0.10 --glow-strength 0.055 --border-strength 0.20 \
@@ -162,12 +164,12 @@ Always `--dry-run --strict` first (catches missing translations and duration ove
 
 The v2 renderer replaces 4b+4c: it draws the black card, narrowed Reels-safe popup, fake-scroll
 opener, halo/motes/filament and the ASS captions in one streaming pass, then muxes the mastered
-audio. Templates + per-slot edit points: `tools/quran_v2/README.md`. Spec: `HOUSE-STYLE.md`.
+audio. Templates + per-slot edit points: `tools/renderers/quran_v2/README.md`. Spec: `HOUSE-STYLE.md`.
 
 ```bash
 export PATH="$PWD/.venv/bin:$PATH"
-cp tools/quran_v2/build_audio_template.py jobs/<slot>/build_audio.py
-cp tools/quran_v2/build_video_template.py jobs/<slot>/build_video.py
+cp tools/renderers/quran_v2/build_audio_template.py jobs/<slot>/build_audio.py
+cp tools/renderers/quran_v2/build_video_template.py jobs/<slot>/build_video.py
 # edit SLOT constants: paths, DURATION_S, REC_START/END_S, BEATS, ayah_spans, header text,
 # and rewrite the scene-matched ambience bed in build_audio.py
 
@@ -200,12 +202,14 @@ Procedure:
 Single-clip background build (proven, no scene cuts):
 
 ```bash
-CLIP=assets/quran/<slot>/pinterest/<file>.mp4
+CLIP=assets/quran/SLOT/pinterest/CLIP.mp4
+JOB=jobs/SLOT
+mkdir -p "$JOB"
 # 26.2 s target from an 18.13 s clip -> setpts factor 1.4453, then scale/crop to 1080x1920
 .venv/bin/ffmpeg -y -i "$CLIP" \
   -vf "setpts=1.4453*PTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" \
   -an -t 26.2 -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart \
-  assets/quran/<slot>/background.mp4
+  "$JOB/background.mp4"
 ```
 
 Verify it is truly one scene: scene-detect must return **0** cuts:
@@ -313,8 +317,8 @@ for the per-platform fields. Credits never go into video pixels.
   to a variable first.
 - Never `GaussianBlur` full frames per frame (001 v2 hit the 600 s timeout); precompute
   sprites/masks, stream source frames with a ring buffer.
-- `gh workflow run` → HTTP 403 here; trigger Actions with a `.github/triggers/*.trigger` file + push.
-- `jobs/` is gitignored and vanishes between sandboxes — durable templates live in `tools/quran_v2/`.
+- If Actions dispatch is unavailable, use an import environment with access; old slot-specific triggers have been retired.
+- `jobs/` is gitignored and vanishes between sandboxes — durable templates live in `tools/renderers/quran_v2/`.
 - `-ss`/`-t` go **after** `-i` when trimming (slot 000 lost its intro otherwise).
 - Pinterest pin ids expire across sessions; board-K originals are re-imported from git commit
   `422b92c177ef5bd40a0761db318d1a7626a553f9`, not from Pinterest.

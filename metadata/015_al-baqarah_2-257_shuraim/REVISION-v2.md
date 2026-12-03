@@ -7,4 +7,4 @@
 - **Audio:** the approved v1 enhanced AAC is copied with identical payload and timestamps. No added sound effects or music.
 - **Production:** OpenCV/libass/FFmpeg. MotionSmith was not available in the session. No live Instagram metrics or posting.
 
-Rebuild with `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot015_v2.py`.
+Rebuild with `./setup.sh`, then `.venv/bin/python tools/renderers/quran_v2/build_slot015_v2.py`. The rebuild uses the retained v2 as its exact-audio donor, or masters the source recitation if no prior export is present.

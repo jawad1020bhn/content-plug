@@ -1,3 +1,2 @@
-pinterest/009_pin_1119214944936118877.mp4
-
-v2: pinterest/009_pin_1119214944936118886.mp4
+Retained v4 (same clip since v2): pinterest/009_pin_1119214944936118886.mp4
+Archived v1: pinterest/009_pin_1119214944936118877.mp4 (Git history)

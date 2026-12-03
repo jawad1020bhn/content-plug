@@ -1,7 +1,7 @@
 # NEXT-SLOTS.md — queue, pairings and kickoff for the next videos
 
 Planning memory so slot `003+` starts in minutes. Source of truth for spend remains
-`ASSET-REGISTRY.md`; look & sound remains `HOUSE-STYLE.md`; renderer templates `tools/quran_v2/`.
+`ASSET-REGISTRY.md`; look & sound remains `HOUSE-STYLE.md`; renderer templates `tools/renderers/quran_v2/`.
 
 ---
 
@@ -45,8 +45,8 @@ For long cards, bring a fresh clip or check the current board for an unspent sou
 
 mp3quran timing endpoint: `https://www.mp3quran.net/api/v3/ayat_timing?surah=<s>&read=<id>`;
 audio CDN pattern `https://cdn.mp3quran.net/audio/<slug>/r1/<surah padded>.mp3` (eg `ali-jaber/r1/002.mp3`).
-Audio import runs in GitHub Actions (`download.quranicaudio.com`/CDN egress lives there): add
-`.github/triggers/fetch-quran-slot0NN.trigger` + push — `gh workflow run` returns 403, never works.
+Run the audio importer from `tools/` in an environment with access to the audio host. The old
+slot-specific Actions workflows and trigger files are archived in Git history.
 
 Thematic series so far: **ṣabr diptych complete** (001: 2:152–153 → 002: 2:155–157).
 Natural next series: mercy & nearness (2:186), then tawakkul/comfort verses.
@@ -60,18 +60,18 @@ one edition per video, verbatim, credited. Never The Clear Quran (resource 131) 
 ## 4. Kickoff checklist for slot NNN
 
 1. `python tools/new_video.py --surah … --ayah … --reciter … --duration …` (scaffolds folders).
-2. Trigger the Actions audio import (trigger file + push), then `git pull --ff-only`;
-   verify the trim acoustically (silence ends ≈0.82–0.85 s, tail intact).
+2. Import the audio from an environment that can reach the source; verify the trim acoustically
+   (silence ends ≈0.82–0.85 s, tail intact).
 3. Fetch canonical QPC Hafs words + verbatim translation (`fetch_page`; hosts blocked in sandbox).
 4. Build the beat map: mp3quran/QF timings → RMS/ZCR + `silencedetect` verification → `BEATS` list
    (rules in `HOUSE-STYLE.md` §7).
-5. `cp tools/quran_v2/build_{audio,video}_template.py jobs/<slot>/build_{audio,video}.py`,
-   edit the slot constants (README in `tools/quran_v2/`), rewrite the ambience bed for the new scene.
+5. `cp tools/renderers/quran_v2/build_{audio,video}_template.py jobs/<slot>/build_{audio,video}.py`,
+   edit the slot constants (README in `tools/renderers/quran_v2/`), rewrite the ambience bed for the new scene.
 6. `build_audio.py` → check LUFS/TP + stereo-tail correlation; `build_video.py --test-preview` →
    inspect the 3 stills; full render.
-7. `metadata/<slot>/`: `post.json`, `caption.txt`, `credits.txt`, `poster.png`, 8-panel `qa.png`;
-   inspect by eye.
-8. `ASSET-REGISTRY.md` (clip + recitation spent, translation row) + `CATALOG.md` row, same commit.
+7. Write `metadata/<slot>/post.json` with the retained `version`, checksum and attachment filenames.
+   Inspect the caption, credits, poster and QA before delivery.
+8. Update `ASSET-REGISTRY.md` (clip, recitation and translation) and `CATALOG.md`, then run `python3 tools/check_repo.py`.
 9. Show human MP4 + caption + credits → wait for explicit “yes” → post/PR only then.
 
 ## 5. Standing traps (read before every build)
@@ -82,6 +82,6 @@ one edition per video, verbatim, credited. Never The Clear Quran (resource 131) 
   DejaVu Sans fallback).
 - Python 3.11 f-strings: no backslashes inside `{}` — assign `\N`/`\move` tag strings first.
 - Per-frame full-res blur = timeout; precompute sprites/masks (001 v2 lesson).
-- `jobs/` is gitignored: it vanishes between sandboxes — templates live in `tools/quran_v2/`.
+- `jobs/` is gitignored: it vanishes between sandboxes — templates live in `tools/renderers/quran_v2/`.
 - `-ss`/`-t` **after** `-i` when trimming (000 lost its intro the other way).
 - Pinterest pin ids expire; board-K originals come from git commit `422b92c`.
