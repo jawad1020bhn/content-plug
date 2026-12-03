@@ -1,0 +1,1 @@
+Local helper bundle. Instructions (SKILL.md, reference/) are served live through the MotionSmith MCP server.

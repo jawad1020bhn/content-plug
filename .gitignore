@@ -30,7 +30,6 @@ image-search/
 # Optional local drop for raw human-supplied inputs.
 /content-inputs/
 
-# Keep the privately licensed MotionSmith bundle out of Git.
-/plug-ins/motionsmith-extract/
+# Local plug-in staging and npm dependencies.
 /plug-ins/.install-*/
 /plug-ins/toolkit/node_modules/

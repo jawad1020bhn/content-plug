@@ -1,0 +1,1521 @@
+{
+ "reels": [
+  {
+   "reel": "r01",
+   "type": "creator kinetic edit (16:9 / 4:3), voice-led story with giant type",
+   "sub_look": "bold red + yellow + black poster world mixed with moody warm footage; red condensed caps that fly and bend",
+   "palette": [
+    {
+     "hex": "#0e0c13",
+     "share": 0.342
+    },
+    {
+     "hex": "#481f1d",
+     "share": 0.17
+    },
+    {
+     "hex": "#8c9590",
+     "share": 0.104
+    },
+    {
+     "hex": "#b4030a",
+     "share": 0.102
+    },
+    {
+     "hex": "#8d643b",
+     "share": 0.1
+    },
+    {
+     "hex": "#465e6a",
+     "share": 0.091
+    },
+    {
+     "hex": "#cfd1c8",
+     "share": 0.066
+    },
+    {
+     "hex": "#e3c243",
+     "share": 0.025
+    }
+   ],
+   "fonts": [
+    {
+     "role": "giant words",
+     "look": "heavy condensed caps red/white, often skewed or bent along a curve",
+     "lookalike": "Anton (OFL)"
+    },
+    {
+     "role": "small words",
+     "look": "grotesk regular white",
+     "lookalike": "Inter (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 24.0,
+    "duration_s": 32.62,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "Every caption is designed into the picture; none sits in a subtitle bar.",
+    "Flat colour silhouettes give a premium poster feel cheaply.",
+    "One palette (red, yellow, black, white) across all scenes holds it together.",
+    "Too many words on screen at once in the hook; trim."
+   ]
+  },
+  {
+   "reel": "r02",
+   "type": "cinematic creator monologue edit (4:3), dark and moody",
+   "sub_look": "low-key night studio, warm practicals, small white serif/grotesk words floating in the dark, a few red accents, grain",
+   "palette": [
+    {
+     "hex": "#090809",
+     "share": 0.557
+    },
+    {
+     "hex": "#1e191b",
+     "share": 0.176
+    },
+    {
+     "hex": "#3d3737",
+     "share": 0.071
+    },
+    {
+     "hex": "#918b83",
+     "share": 0.061
+    },
+    {
+     "hex": "#646460",
+     "share": 0.044
+    },
+    {
+     "hex": "#bab7af",
+     "share": 0.042
+    },
+    {
+     "hex": "#e5e4de",
+     "share": 0.03
+    },
+    {
+     "hex": "#8a4534",
+     "share": 0.019
+    }
+   ],
+   "fonts": [
+    {
+     "role": "words",
+     "look": "small grotesk white, sometimes bold caps, a few red words",
+     "lookalike": "Inter (OFL)"
+    },
+    {
+     "role": "hero words",
+     "look": "heavy condensed caps white on grey, letters hidden by the silhouette",
+     "lookalike": "Anton (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 25.0,
+    "duration_s": 39.08,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "One word at a time in the dark makes a monologue feel cinematic.",
+    "Keep words small; the darkness does the emphasis.",
+    "Flash cuts mark each new idea.",
+    "Grain and low key are the look; avoid bright UI."
+   ]
+  },
+  {
+   "reel": "r03",
+   "type": "creator kinetic edit with comic-panel graphics + screen demo (9:16 composed as 16:9)",
+   "sub_look": "orange studio with white radial sunburst behind the creator; yellow/black comic panels, gold-star grid transitions; dark UI demo with yellow keyword captions",
+   "palette": [
+    {
+     "hex": "#131211",
+     "share": 0.35
+    },
+    {
+     "hex": "#2b2622",
+     "share": 0.267
+    },
+    {
+     "hex": "#4f4136",
+     "share": 0.133
+    },
+    {
+     "hex": "#8b4d1a",
+     "share": 0.084
+    },
+    {
+     "hex": "#806c5d",
+     "share": 0.074
+    },
+    {
+     "hex": "#ad9e90",
+     "share": 0.045
+    },
+    {
+     "hex": "#eae3db",
+     "share": 0.034
+    },
+    {
+     "hex": "#dabe2f",
+     "share": 0.014
+    }
+   ],
+   "fonts": [
+    {
+     "role": "captions",
+     "look": "heavy rounded sans white with yellow keyword, slight tilt",
+     "lookalike": "Poppins Black (OFL)"
+    },
+    {
+     "role": "labels",
+     "look": "small black caps on yellow tags (RULE 1...)",
+     "lookalike": "Archivo Black (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 30.0,
+    "duration_s": 52.87,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "A reusable branded wipe (grid + star) makes a long edit feel designed.",
+    "Footage inside tilted cards adds depth to flat b-roll.",
+    "The 20 s screen demo drags; cut it to 5-8 s.",
+    "One yellow keyword per beat keeps captions scannable."
+   ]
+  },
+  {
+   "reel": "r04",
+   "type": "creator story edit with collage type and red graphic beats (4:3)",
+   "sub_look": "warm tungsten cafes and offices + deep red graphic stages; white/red heavy words that skew and wrap; ransom-note letters",
+   "palette": [
+    {
+     "hex": "#160c10",
+     "share": 0.32
+    },
+    {
+     "hex": "#621912",
+     "share": 0.194
+    },
+    {
+     "hex": "#413a47",
+     "share": 0.1
+    },
+    {
+     "hex": "#7b787a",
+     "share": 0.099
+    },
+    {
+     "hex": "#bbac94",
+     "share": 0.099
+    },
+    {
+     "hex": "#974324",
+     "share": 0.09
+    },
+    {
+     "hex": "#eae8dd",
+     "share": 0.06
+    },
+    {
+     "hex": "#c3893d",
+     "share": 0.037
+    }
+   ],
+   "fonts": [
+    {
+     "role": "words",
+     "look": "heavy grotesk white/red, skewed, perspective-warped",
+     "lookalike": "Inter Black (OFL)"
+    },
+    {
+     "role": "ransom",
+     "look": "cut-out letters on mixed paper tiles",
+     "lookalike": "mixed"
+    }
+   ],
+   "format": {
+    "w": 900,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 24.0,
+    "duration_s": 31.88,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "Type that sits on real surfaces is the signature of this genre.",
+    "Cycle a small set of graphic stages (red wall, red tiles, circle vignette).",
+    "Cuts ~1 per second keep a 30 s story tight.",
+    "Too many tricks at once; pick 4-5 per video."
+   ]
+  },
+  {
+   "reel": "r05",
+   "type": "creator manifesto edit, editorial poster style (4:3)",
+   "sub_look": "night city footage + editorial print pages: red cut-out silhouettes, comic BUT WHY?, white page with black condensed type, red/blue paper stars",
+   "palette": [
+    {
+     "hex": "#0c0b0b",
+     "share": 0.354
+    },
+    {
+     "hex": "#2d211e",
+     "share": 0.165
+    },
+    {
+     "hex": "#fbfafa",
+     "share": 0.124
+    },
+    {
+     "hex": "#574132",
+     "share": 0.106
+    },
+    {
+     "hex": "#736f65",
+     "share": 0.087
+    },
+    {
+     "hex": "#dad7c3",
+     "share": 0.069
+    },
+    {
+     "hex": "#a6a48d",
+     "share": 0.058
+    },
+    {
+     "hex": "#ac0a0b",
+     "share": 0.036
+    }
+   ],
+   "fonts": [
+    {
+     "role": "poster words",
+     "look": "heavy condensed/extended caps, red or black, overlapping the subject",
+     "lookalike": "Anton + Archivo Expanded (OFL)"
+    },
+    {
+     "role": "comic",
+     "look": "yellow comic bubble letters with black outline",
+     "lookalike": "Bangers (OFL)"
+    },
+    {
+     "role": "body",
+     "look": "small grotesk white",
+     "lookalike": "Inter (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 24.0,
+    "duration_s": 33.25,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "Editorial print pages give a talking edit a magazine identity.",
+    "Mix 3-4 worlds (night city, print page, comic, warm room) but keep red as the anchor.",
+    "Paper transitions tie the print look together.",
+    "Crowd shots risk showing bystanders; avoid or blur."
+   ]
+  },
+  {
+   "reel": "r06",
+   "type": "creator product edit with giant red words (4:3)",
+   "sub_look": "warm wood studio, red rug, green desk; huge red and white bold words that bend, overlap and wrap around the creator",
+   "palette": [
+    {
+     "hex": "#0d090d",
+     "share": 0.463
+    },
+    {
+     "hex": "#2b191c",
+     "share": 0.208
+    },
+    {
+     "hex": "#593124",
+     "share": 0.095
+    },
+    {
+     "hex": "#a8030d",
+     "share": 0.064
+    },
+    {
+     "hex": "#4a6564",
+     "share": 0.046
+    },
+    {
+     "hex": "#949f8e",
+     "share": 0.046
+    },
+    {
+     "hex": "#8e6340",
+     "share": 0.043
+    },
+    {
+     "hex": "#f0eeef",
+     "share": 0.036
+    }
+   ],
+   "fonts": [
+    {
+     "role": "words",
+     "look": "heavy rounded grotesk, red and white, warped/curved, overlapping",
+     "lookalike": "Inter Black (OFL)"
+    },
+    {
+     "role": "UI",
+     "look": "rounded pill button grotesk",
+     "lookalike": "Inter (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 24.0,
+    "duration_s": 26.7,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "Two colours (red, white) are enough for all type.",
+    "Putting words partly behind the subject needs a clean cut-out.",
+    "The hand-touch product beat works without showing much UI."
+   ]
+  },
+  {
+   "reel": "r07",
+   "type": "creator tool-launch edit with timeline graphics (4:3)",
+   "sub_look": "warm tungsten room at night + deep blue rooms; bending white/colour words; neon editor-timeline blocks (green, magenta, blue) as graphic beats",
+   "palette": [
+    {
+     "hex": "#050304",
+     "share": 0.34
+    },
+    {
+     "hex": "#18151a",
+     "share": 0.239
+    },
+    {
+     "hex": "#47251b",
+     "share": 0.143
+    },
+    {
+     "hex": "#6b5647",
+     "share": 0.073
+    },
+    {
+     "hex": "#9c4527",
+     "share": 0.068
+    },
+    {
+     "hex": "#a28d70",
+     "share": 0.06
+    },
+    {
+     "hex": "#cbc7c4",
+     "share": 0.047
+    },
+    {
+     "hex": "#1c7958",
+     "share": 0.031
+    }
+   ],
+   "fonts": [
+    {
+     "role": "words",
+     "look": "heavy grotesk white bending along arcs; multi-colour letters for EDITING",
+     "lookalike": "Inter Black (OFL)"
+    },
+    {
+     "role": "UI",
+     "look": "small grotesk",
+     "lookalike": "Inter (OFL)"
+    }
+   ],
+   "format": {
+    "w": 960,
+    "h": 720,
+    "aspect": "4:3",
+    "fps": 25.0,
+    "duration_s": 30.55,
+    "audio": true,
+    "music": "likely"
+   },
+   "lessons": [
+    "Use the product world (timeline blocks) as the graphic language.",
+    "Doodles add humour and keep the talker frames fresh.",
+    "Multi-colour letters only on THE product word.",
+    "Bending text must stay readable; keep arcs gentle."
+   ]
+  }
+ ],
+ "stats": {
+  "move_median_ms": {
+   "n": 7,
+   "p25": 42.0,
+   "median": 187.0,
+   "p75": 320.0,
+   "min": 40.0,
+   "max": 433.0
+  },
+  "still_ratio": {
+   "n": 7,
+   "p25": 0.055,
+   "median": 0.066,
+   "p75": 0.148,
+   "min": 0.009,
+   "max": 0.438
+  },
+  "hits_per_s": {
+   "n": 7,
+   "p25": 3.24,
+   "median": 3.3,
+   "p75": 3.46,
+   "min": 2.84,
+   "max": 3.98
+  },
+  "duration_s": {
+   "n": 7,
+   "p25": 30.4,
+   "median": 32.3,
+   "p75": 38.8,
+   "min": 26.7,
+   "max": 52.6
+  },
+  "shot_ms": {
+   "n": 111,
+   "p25": 1100.0,
+   "median": 1800.0,
+   "p75": 2600.0,
+   "min": 250.0,
+   "max": 20500.0
+  },
+  "shots_per_s": {
+   "n": 7,
+   "p25": 0.3865979381443299,
+   "median": 0.5263157894736842,
+   "p75": 0.599250936329588,
+   "min": 0.2091254752851711,
+   "max": 0.6606606606606608
+  },
+  "sig_active_ms": {
+   "n": 21,
+   "p25": 750.0,
+   "median": 958.0,
+   "p75": 1125.0,
+   "min": 542.0,
+   "max": 1560.0
+  }
+ },
+ "beats": [
+  [
+   "hook",
+   7
+  ],
+  [
+   "cta",
+   4
+  ],
+  [
+   "turn",
+   3
+  ],
+  [
+   "problem",
+   2
+  ],
+  [
+   "point",
+   2
+  ],
+  [
+   "demo",
+   2
+  ],
+  [
+   "story",
+   2
+  ],
+  [
+   "solution",
+   1
+  ],
+  [
+   "point 2",
+   1
+  ],
+  [
+   "climax",
+   1
+  ],
+  [
+   "close",
+   1
+  ],
+  [
+   "rule 1",
+   1
+  ],
+  [
+   "rules",
+   1
+  ],
+  [
+   "examples",
+   1
+  ],
+  [
+   "rebuild",
+   1
+  ],
+  [
+   "message",
+   1
+  ],
+  [
+   "question",
+   1
+  ],
+  [
+   "memory",
+   1
+  ],
+  [
+   "confession",
+   1
+  ],
+  [
+   "decision",
+   1
+  ],
+  [
+   "product",
+   1
+  ],
+  [
+   "how",
+   1
+  ],
+  [
+   "benefits",
+   1
+  ],
+  [
+   "opinion",
+   1
+  ],
+  [
+   "graphic",
+   1
+  ],
+  [
+   "reveal",
+   1
+  ]
+ ],
+ "techniques": [
+  {
+   "id": "giant-type-floor",
+   "reels": [
+    "r01"
+   ],
+   "names": [
+    "Giant type on the floor"
+   ],
+   "numbers": [
+    "3-5 lines, each 20-30% frame height, slam ~120 ms apart"
+   ],
+   "sfx": [
+    "impact per line"
+   ]
+  },
+  {
+   "id": "silhouette-poster",
+   "reels": [
+    "r01"
+   ],
+   "names": [
+    "Silhouette on flat colour"
+   ],
+   "numbers": [
+    "1 word per ~0.3 s; field switches colour on the turn"
+   ],
+   "sfx": [
+    "low hit per word"
+   ]
+  },
+  {
+   "id": "bent-words",
+   "reels": [
+    "r01"
+   ],
+   "names": [
+    "Bent and curved words"
+   ],
+   "numbers": [
+    "arc radius ~0.5-1.2x frame width"
+   ],
+   "sfx": [
+    "swoosh"
+   ]
+  },
+  {
+   "id": "floating-word",
+   "reels": [
+    "r02"
+   ],
+   "names": [
+    "Floating words in the dark"
+   ],
+   "numbers": [
+    "1 word per 0.3-0.5 s; text ~3-4% of frame height"
+   ],
+   "sfx": [
+    "none or soft tick"
+   ]
+  },
+  {
+   "id": "silhouette-occludes-word",
+   "reels": [
+    "r02"
+   ],
+   "names": [
+    "Silhouette hides a giant word"
+   ],
+   "numbers": [
+    "word 25-35% of frame height"
+   ],
+   "sfx": [
+    "low hit"
+   ]
+  },
+  {
+   "id": "white-flash-cut",
+   "reels": [
+    "r02"
+   ],
+   "names": [
+    "White flash cut"
+   ],
+   "numbers": [
+    "2 frames"
+   ],
+   "sfx": [
+    "camera click / flash"
+   ]
+  },
+  {
+   "id": "comic-panels",
+   "reels": [
+    "r03"
+   ],
+   "names": [
+    "Comic panel layout"
+   ],
+   "numbers": [
+    "2-5 panels, 6 px yellow strokes, slight perspective"
+   ],
+   "sfx": [
+    "pop per tag"
+   ]
+  },
+  {
+   "id": "sunburst-backdrop",
+   "reels": [
+    "r03"
+   ],
+   "names": [
+    "Sunburst behind the talker"
+   ],
+   "numbers": [
+    "rays 12-16, rotation ~10 deg/s"
+   ],
+   "sfx": [
+    "none"
+   ]
+  },
+  {
+   "id": "grid-star-wipe",
+   "reels": [
+    "r03"
+   ],
+   "names": [
+    "Branded grid wipe"
+   ],
+   "numbers": [
+    "~0.5 s"
+   ],
+   "sfx": [
+    "whoosh + sparkle"
+   ]
+  },
+  {
+   "id": "perspective-words",
+   "reels": [
+    "r04"
+   ],
+   "names": [
+    "Words lying on surfaces"
+   ],
+   "numbers": [
+    "corner-pin to the surface plane; 1-3 words"
+   ],
+   "sfx": [
+    "swoosh"
+   ]
+  },
+  {
+   "id": "ransom-letters",
+   "reels": [
+    "r04"
+   ],
+   "names": [
+    "Ransom-note letters"
+   ],
+   "numbers": [
+    "~60 ms per letter"
+   ],
+   "sfx": [
+    "paper tick per letter"
+   ]
+  },
+  {
+   "id": "word-per-beat-on-colour",
+   "reels": [
+    "r04"
+   ],
+   "names": [
+    "One word per beat on flat red"
+   ],
+   "numbers": [
+    "~0.25 s per word"
+   ],
+   "sfx": [
+    "hit per word"
+   ]
+  },
+  {
+   "id": "red-silhouette-cutout",
+   "reels": [
+    "r05"
+   ],
+   "names": [
+    "Solid red cut-out figure"
+   ],
+   "numbers": [
+    "1 figure, words 20-35% height"
+   ],
+   "sfx": [
+    "hit per word"
+   ]
+  },
+  {
+   "id": "editorial-page",
+   "reels": [
+    "r05"
+   ],
+   "names": [
+    "Editorial print page"
+   ],
+   "numbers": [
+    "portrait 50-60% height; giant type warps"
+   ],
+   "sfx": [
+    "paper rustle"
+   ]
+  },
+  {
+   "id": "torn-paper-transition",
+   "reels": [
+    "r05"
+   ],
+   "names": [
+    "Torn paper reveal"
+   ],
+   "numbers": [
+    "~0.5 s"
+   ],
+   "sfx": [
+    "paper tear"
+   ]
+  },
+  {
+   "id": "giant-word-stack",
+   "reels": [
+    "r06"
+   ],
+   "names": [
+    "Giant word stacks"
+   ],
+   "numbers": [
+    "words 15-30% of frame height, 2-4 per stack"
+   ],
+   "sfx": [
+    "slam per word"
+   ]
+  },
+  {
+   "id": "wrap-words",
+   "reels": [
+    "r06"
+   ],
+   "names": [
+    "Words wrapping around the talker"
+   ],
+   "numbers": [
+    "arc ~1.2x head width"
+   ],
+   "sfx": [
+    "swoosh"
+   ]
+  },
+  {
+   "id": "timeline-blocks",
+   "reels": [
+    "r07"
+   ],
+   "names": [
+    "Editor-timeline blocks as graphics"
+   ],
+   "numbers": [
+    "blocks 8-15% height; 3 colours"
+   ],
+   "sfx": [
+    "whoosh + clicks"
+   ]
+  },
+  {
+   "id": "doodle-overlay",
+   "reels": [
+    "r07"
+   ],
+   "names": [
+    "Doodles on the creator"
+   ],
+   "numbers": [
+    "draw-on ~0.3 s"
+   ],
+   "sfx": [
+    "marker squeak"
+   ]
+  }
+ ],
+ "sfx": {
+  "whoosh / swell": {
+   "top_files": [],
+   "lead_s": {
+    "n": 7,
+    "p25": 0.13,
+    "median": 0.13,
+    "p75": 0.13,
+    "min": 0.13,
+    "max": 0.13
+   },
+   "gain_db": {
+    "n": 7,
+    "p25": -12.0,
+    "median": -12.0,
+    "p75": -12.0,
+    "min": -12.0,
+    "max": -12.0
+   }
+  },
+  "click / tick / pop": {
+   "top_files": [],
+   "lead_s": {
+    "n": 6,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "gain_db": {
+    "n": 6,
+    "p25": -10.0,
+    "median": -10.0,
+    "p75": -10.0,
+    "min": -10.0,
+    "max": -10.0
+   }
+  },
+  "low impact / boom": {
+   "top_files": [],
+   "lead_s": {
+    "n": 1,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "gain_db": {
+    "n": 1,
+    "p25": -6.0,
+    "median": -6.0,
+    "p75": -6.0,
+    "min": -6.0,
+    "max": -6.0
+   }
+  }
+ },
+ "signature_moves": [
+  {
+   "name": "diagonal caps stack",
+   "t0": 0.4,
+   "t1": 1.6,
+   "mode": "wipe",
+   "active_ms": 1208,
+   "curve": [
+    0.0,
+    0.26,
+    0.37,
+    0.55,
+    0.92,
+    0.78,
+    0.72,
+    0.95,
+    0.99,
+    1.0,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "reveal_area: [0.09, 0.6]",
+   "notes": "fit rmse 0.071; curve shape only, read the strip",
+   "reel": "r01"
+  },
+  {
+   "name": "poster word stack",
+   "t0": 4.7,
+   "t1": 5.6,
+   "mode": "enter",
+   "active_ms": 917,
+   "curve": [
+    0.0,
+    0.5,
+    0.54,
+    0.54,
+    0.9,
+    1.01,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "width_pct: [47.91, 97.71]",
+   "notes": "fit rmse 0.076; curve shape only, read the strip",
+   "reel": "r01"
+  },
+  {
+   "name": "phone throw word",
+   "t0": 21.1,
+   "t1": 21.8,
+   "mode": "settle",
+   "active_ms": 750,
+   "curve": [
+    0.0,
+    -0.12,
+    -0.45,
+    -0.3,
+    0.24,
+    0.53,
+    0.62,
+    0.66,
+    0.71,
+    0.84,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "closeness_to_end: [-0.03, 0.94]",
+   "notes": "fit rmse 0.071; curve shape only, read the strip",
+   "reel": "r01"
+  },
+  {
+   "name": "floating word",
+   "t0": 4.0,
+   "t1": 4.6,
+   "mode": "settle",
+   "active_ms": 640,
+   "curve": [
+    0.0,
+    0.04,
+    0.1,
+    0.21,
+    0.31,
+    0.37,
+    0.46,
+    0.55,
+    0.63,
+    0.81,
+    1.0
+   ],
+   "bezier": [
+    1.0,
+    0.67,
+    0.85,
+    0.79
+   ],
+   "from_to": "closeness_to_end: [0.0, 0.96]",
+   "notes": "fit rmse 0.02",
+   "reel": "r02"
+  },
+  {
+   "name": "caps word hits",
+   "t0": 23.5,
+   "t1": 25.0,
+   "mode": "settle",
+   "active_ms": 1560,
+   "curve": [
+    0.0,
+    0.95,
+    0.93,
+    0.94,
+    0.95,
+    0.95,
+    0.95,
+    0.96,
+    0.96,
+    0.99,
+    1.0
+   ],
+   "bezier": [
+    0.0,
+    1.43,
+    0.08,
+    0.77
+   ],
+   "from_to": "closeness_to_end: [0.47, 1.0]",
+   "notes": "fit rmse 0.027",
+   "reel": "r02"
+  },
+  {
+   "name": "silhouette word",
+   "t0": 30.5,
+   "t1": 31.8,
+   "mode": "settle",
+   "active_ms": 1360,
+   "curve": [
+    0.0,
+    0.79,
+    0.82,
+    0.89,
+    0.9,
+    0.9,
+    0.87,
+    0.92,
+    0.94,
+    0.89,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "closeness_to_end: [-0.65, 0.91]",
+   "notes": "fit rmse 0.072; curve shape only, read the strip",
+   "reel": "r02"
+  },
+  {
+   "name": "grid star wipe",
+   "t0": 13.6,
+   "t1": 14.2,
+   "mode": "wipe",
+   "active_ms": 633,
+   "curve": [
+    0.0,
+    0.0,
+    0.18,
+    0.91,
+    0.99,
+    0.98,
+    0.99,
+    0.99,
+    0.99,
+    1.0,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "reveal_area: [0.0, 0.62]",
+   "notes": "fit rmse 0.087; curve shape only, read the strip",
+   "reel": "r03"
+  },
+  {
+   "name": "panel tags pop",
+   "t0": 12.0,
+   "t1": 13.0,
+   "mode": "enter",
+   "active_ms": 1033,
+   "curve": [
+    0.0,
+    0.39,
+    0.66,
+    0.89,
+    0.92,
+    0.96,
+    0.94,
+    0.92,
+    0.97,
+    1.0,
+    1.0
+   ],
+   "bezier": [
+    0.36,
+    1.34,
+    0.27,
+    0.79
+   ],
+   "from_to": "width_pct: [68.44, 91.46]",
+   "notes": "fit rmse 0.017",
+   "reel": "r03"
+  },
+  {
+   "name": "keyword swap",
+   "t0": 31.0,
+   "t1": 32.5,
+   "mode": "settle",
+   "active_ms": 1533,
+   "curve": [
+    0.0,
+    -0.6,
+    -0.61,
+    -0.65,
+    -0.7,
+    -0.73,
+    -0.6,
+    -0.16,
+    -0.15,
+    0.04,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "closeness_to_end: [-0.0, 0.74]",
+   "notes": "fit rmse 0.063; curve shape only, read the strip",
+   "reel": "r03"
+  },
+  {
+   "name": "ransom letters",
+   "t0": 0.9,
+   "t1": 1.4,
+   "mode": "enter",
+   "active_ms": 542,
+   "curve": [
+    -0.0,
+    -0.09,
+    -0.15,
+    -0.2,
+    -0.25,
+    -0.31,
+    -0.38,
+    -0.14,
+    0.61,
+    1.07,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "angle_deg: [48.16, -48.5]",
+   "notes": "fit rmse 0.07; curve shape only, read the strip",
+   "reel": "r04"
+  },
+  {
+   "name": "JUST LIKE THAT",
+   "t0": 14.2,
+   "t1": 15.0,
+   "mode": "settle",
+   "active_ms": 833,
+   "curve": [
+    0.0,
+    -0.53,
+    -0.52,
+    -0.37,
+    -0.27,
+    -0.16,
+    -0.17,
+    -0.37,
+    -0.33,
+    -0.25,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "closeness_to_end: [-0.0, 0.4]",
+   "notes": "fit rmse 0.118; curve shape only, read the strip",
+   "reel": "r04"
+  },
+  {
+   "name": "RESILIENT letters",
+   "t0": 30.5,
+   "t1": 31.6,
+   "mode": "enter",
+   "active_ms": 1125,
+   "curve": [
+    0.0,
+    0.47,
+    0.66,
+    0.79,
+    0.91,
+    0.96,
+    0.99,
+    0.99,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bezier": [
+    0.16,
+    1.34,
+    1.0,
+    0.93
+   ],
+   "from_to": "size_pct: [40.35, 64.09]",
+   "notes": "fit rmse 0.012",
+   "reel": "r04"
+  },
+  {
+   "name": "torn paper reveal",
+   "t0": 1.6,
+   "t1": 2.5,
+   "mode": "wipe",
+   "active_ms": 958,
+   "curve": [
+    0.0,
+    0.15,
+    0.21,
+    0.76,
+    0.88,
+    1.04,
+    1.06,
+    1.1,
+    1.07,
+    1.04,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "reveal_area: [0.03, 0.39]",
+   "notes": "fit rmse 0.049; curve shape only, read the strip",
+   "reel": "r05"
+  },
+  {
+   "name": "BUT WHY bounce",
+   "t0": 6.4,
+   "t1": 7.2,
+   "mode": "enter",
+   "active_ms": 833,
+   "curve": [
+    0.0,
+    0.02,
+    0.03,
+    0.05,
+    0.09,
+    0.12,
+    0.16,
+    0.23,
+    0.25,
+    0.3,
+    1.0
+   ],
+   "bezier": [
+    0.88,
+    0.2,
+    1.0,
+    0.2
+   ],
+   "from_to": "area_pct: [8.41, 49.74]",
+   "notes": "fit rmse 0.028",
+   "reel": "r05"
+  },
+  {
+   "name": "paper stars pop",
+   "t0": 31.3,
+   "t1": 32.3,
+   "mode": "enter",
+   "active_ms": 1042,
+   "curve": [
+    0.0,
+    0.87,
+    0.9,
+    0.93,
+    0.95,
+    0.97,
+    1.01,
+    1.02,
+    1.05,
+    1.07,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "area_pct: [27.88, 37.05]",
+   "notes": "fit rmse 0.039; curve shape only, read the strip",
+   "reel": "r05"
+  },
+  {
+   "name": "EXTEND letters",
+   "t0": 2.0,
+   "t1": 2.9,
+   "mode": "enter",
+   "active_ms": 958,
+   "curve": [
+    0.0,
+    0.01,
+    0.03,
+    0.05,
+    0.08,
+    0.09,
+    0.1,
+    0.12,
+    0.37,
+    0.46,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "area_pct: [3.54, 46.83]",
+   "notes": "fit rmse 0.096; curve shape only, read the strip",
+   "reel": "r06"
+  },
+  {
+   "name": "shot was perfect stack",
+   "t0": 3.2,
+   "t1": 3.9,
+   "mode": "enter",
+   "active_ms": 750,
+   "curve": [
+    0.0,
+    1.17,
+    1.25,
+    1.23,
+    1.21,
+    1.13,
+    1.14,
+    1.12,
+    1.03,
+    0.93,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "height_pct: [70.83, 83.75]",
+   "notes": "fit rmse 0.045; curve shape only, read the strip",
+   "reel": "r06"
+  },
+  {
+   "name": "30 seconds",
+   "t0": 14.7,
+   "t1": 15.4,
+   "mode": "enter",
+   "active_ms": 750,
+   "curve": [
+    0.0,
+    0.19,
+    0.38,
+    0.61,
+    0.74,
+    0.82,
+    0.89,
+    0.93,
+    0.96,
+    0.98,
+    1.0
+   ],
+   "bezier": [
+    0.36,
+    0.61,
+    0.22,
+    0.86
+   ],
+   "from_to": "height_pct: [63.89, 81.25]",
+   "notes": "fit rmse 0.008",
+   "reel": "r06"
+  },
+  {
+   "name": "EDITING letters drop",
+   "t0": 0.9,
+   "t1": 1.7,
+   "mode": "enter",
+   "active_ms": 880,
+   "curve": [
+    0.0,
+    0.27,
+    0.38,
+    0.46,
+    0.54,
+    0.62,
+    0.77,
+    0.8,
+    0.76,
+    0.8,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "size_pct: [24.85, 61.4]",
+   "notes": "fit rmse 0.041; curve shape only, read the strip",
+   "reel": "r07"
+  },
+  {
+   "name": "timeline blocks slide",
+   "t0": 8.75,
+   "t1": 9.75,
+   "mode": "enter",
+   "active_ms": 1040,
+   "curve": [
+    0.0,
+    0.29,
+    0.56,
+    0.65,
+    0.67,
+    0.61,
+    0.7,
+    0.84,
+    0.93,
+    0.99,
+    1.0
+   ],
+   "bezier": null,
+   "from_to": "area_pct: [15.43, 53.21]",
+   "notes": "fit rmse 0.045; curve shape only, read the strip",
+   "reel": "r07"
+  },
+  {
+   "name": "tunnel",
+   "t0": 15.25,
+   "t1": 16.5,
+   "mode": "camera",
+   "active_ms": 1320,
+   "curve": [
+    0.0,
+    0.15,
+    0.26,
+    0.31,
+    0.37,
+    0.43,
+    0.5,
+    0.58,
+    0.74,
+    0.88,
+    1.0
+   ],
+   "bezier": [
+    0.36,
+    0.6,
+    0.32,
+    0.01
+   ],
+   "from_to": "zoom: [1.06, 3.81]",
+   "notes": "fit rmse 0.015",
+   "reel": "r07"
+  }
+ ]
+}
