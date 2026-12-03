@@ -1,0 +1,97 @@
+{
+  "series": "quran",
+  "slot": "015",
+  "slug": "015_al-baqarah_2-257_shuraim",
+  "version": "v12",
+  "status": "review-ready",
+  "file": "outputs/quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v12.mp4",
+  "title": "The Shutters | Al-Baqarah 2:257 | Saud Ash-Shuraim",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 25.5,
+  "bytes": 8071054,
+  "sha256": "0f8cfd2388942a4f59fac71a0601ab111165d887ddcab5a79f6750b00af2a352",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "257"
+  },
+  "reciter": {
+    "name": "Sheikh Saud Ash-Shuraim",
+    "style": "Hafs Murattal",
+    "qf_id": 10
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_url": "https://pin.it/512iBlso2",
+    "pin_id": "1119214944936118859",
+    "source_resolution": "720x1280",
+    "source_window_s": [
+      0.7666666666666667,
+      12.6
+    ],
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "audio": {
+    "source": "https://audio.qurancdn.com/Shuraym/mp3/002257.mp3",
+    "source_window_s": [
+      0,
+      24.51
+    ],
+    "profile": "deep",
+    "pitch_changed": false,
+    "pace_changed": false,
+    "music": false,
+    "lufs": -14.39,
+    "peak_dbtp": -2.24,
+    "lra": 4.6,
+    "identical_to_v1_aac": true,
+    "identical_to_v2_aac": true,
+    "identical_to_v3_aac": true,
+    "identical_to_v4_aac": true,
+    "identical_to_v10_aac": true,
+    "identical_to_v11_aac": true
+  },
+  "motion": {
+    "renderers": [
+      "MotionSmith 3.8.0 Framewright",
+      "HyperFrames 0.10.10"
+    ],
+    "caption_choreography": "MotionMaxxing Motion.film / softLand",
+    "concept": "Projected optical shutters",
+    "graphic_passes_s": [
+      [
+        0,
+        1.4
+      ],
+      [
+        5,
+        7.033333333
+      ],
+      [
+        16.9,
+        19.4
+      ]
+    ],
+    "visual_loop_dissolve_s": 0.4666667
+  },
+  "cover": "metadata/015_al-baqarah_2-257_shuraim/poster_v12.png",
+  "caption": "metadata/015_al-baqarah_2-257_shuraim/caption_v1.txt",
+  "credits": "metadata/015_al-baqarah_2-257_shuraim/credits_v1.txt",
+  "qa": "metadata/015_al-baqarah_2-257_shuraim/qa_v12.json",
+  "published": false,
+  "revision_notes": "metadata/015_al-baqarah_2-257_shuraim/REVISION-v12.md",
+  "display_version": "12",
+  "typography": {
+    "primary": "English / Cormorant Garamond",
+    "secondary": "Arabic / King Fahd Complex Ḥafṣ Uthmanic Script",
+    "arabic_treatment": "Right-to-left, single phrase per line, unmodified QPC Hafs marks"
+  }
+}
