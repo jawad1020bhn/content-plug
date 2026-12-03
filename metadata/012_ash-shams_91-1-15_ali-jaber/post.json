@@ -1,0 +1,77 @@
+{
+  "series": "quran",
+  "slot": "012",
+  "slug": "012_ash-shams_91-1-15_ali-jaber",
+  "version": "v1",
+  "status": "review-ready",
+  "file": "outputs/quran-012_ash-shams_91-1-15_ali-jaber_en_1080x1920_v1.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 77.4,
+  "bytes": 28448223,
+  "sha256": "111320eabc747d8132f7e07107d0fc1bec3d2ffa84c1e44abc25bda66f245e24",
+  "title": "Ash-Shams | The Sun | Ali Jaber",
+  "surah": {
+    "name": "Ash-Shams",
+    "number": 91,
+    "ayah_range": "1-15",
+    "opening_basmalah": true
+  },
+  "reciter": {
+    "name": "Sheikh Ali Abdullah Jaber",
+    "style": "Hafs Murattal",
+    "source": "https://cdn.mp3quran.net/audio/ali-jaber/r1/091.mp3"
+  },
+  "translation": {
+    "edition": "english_rwwad",
+    "publisher": "Rowwad Translation Center"
+  },
+  "background": {
+    "type": "original procedural woodcut and paper craft",
+    "uses_external_footage": false,
+    "composition": "Slot012Shams"
+  },
+  "motion": {
+    "chapters": [
+      "The Celestial Oaths",
+      "The Sky and Earth",
+      "The Soul",
+      "Thamūd"
+    ],
+    "ayah_start_frames": [
+      165,
+      266,
+      379,
+      519,
+      642,
+      768,
+      871,
+      959,
+      1154,
+      1269,
+      1392,
+      1505,
+      1622,
+      1853,
+      2173
+    ]
+  },
+  "audio": {
+    "master": "deep",
+    "lufs": -14.2,
+    "peak_dbtp": -4.64,
+    "pace_changed": false,
+    "pitch_changed": false,
+    "music": false,
+    "sound_effects": false
+  },
+  "published": false,
+  "renderer": "Remotion 4.0.547",
+  "attachments": {
+    "caption": "caption_v1.txt",
+    "credits": "credits_v1.txt",
+    "poster": "poster_v1.png",
+    "qa_report": "qa_v1.json"
+  }
+}

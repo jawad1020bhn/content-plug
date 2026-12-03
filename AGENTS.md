@@ -26,10 +26,13 @@ This file is the harness-agnostic guide to running it here.
   filename grammar + post tracker), `ASSET-REGISTRY.md` (what is spent, what is left),
   `PUBLISHING.md` (per-platform captions/titles/credits), `HOUSE-STYLE.md` (proven look & sound
   spec of the v2 card), `NEXT-SLOTS.md` (background/reciter/translation queue + kickoff checklist).
-- `tools/quran_v2/` — durable copies of the proven v2 renderer (`build_audio_template.py`,
+- `tools/README.md` indexes importers, renderers, and `python3 tools/check_repo.py`. Keep new scouting
+  artifacts in `jobs/imports/` and durable reports in the associated source pack’s `provenance/`.
+- `tools/renderers/quran_v2/` — durable copies of the proven v2 renderer (`build_audio_template.py`,
   `build_video_template.py` from slot 002) + README of per-slot edit points. `jobs/` is ignored,
   so this is the copy that survives between sandboxes.
-- `content-inputs/` — the human's raw source video(s) for a delivery (tracked).
+- `content-inputs/` — optional local workspace for raw human-supplied videos (ignored; original
+  files must be backed up separately). Keep selected render sources and provenance under `assets/`.
 - The generic "page folder" (campaigns.md, facts.md, jobs/, media/, ...) can still be created by the
   `setup` skill in a subfolder named after the page; its scripts resolve paths from the cwd (or
   `CLIP_DESK_HOME`), so **run page-folder scripts with that folder as cwd**. The Quran pipeline above

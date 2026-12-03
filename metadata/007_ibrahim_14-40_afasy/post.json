@@ -63,7 +63,16 @@
     "english_font_size": 58,
     "color_grade": "none (raw original colors)",
     "beats": 2,
-    "beat_times": [[0.42, 7.8], [7.83, 13.5]],
+    "beat_times": [
+      [
+        0.42,
+        7.8
+      ],
+      [
+        7.83,
+        13.5
+      ]
+    ],
     "staggered_lyric_glide_ms": 100,
     "voice_reactive_halo": true,
     "top_lit_glass_border": true,
@@ -127,5 +136,11 @@
     ],
     "human_reviewed": false,
     "approved_for_posting": false
+  },
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_image": "qa.png"
   }
 }

@@ -26,6 +26,12 @@ image-search/
 
 # stray scratch video at the repo root (real sources live in content-inputs/)
 /*.mp4
-scan010/clip010_full.mp4
-scan010/strip_*.png
-scan010/still_wave_*.png
+
+# Optional local drop for raw human-supplied inputs.
+/content-inputs/
+
+# Installed plug-ins: keep the proprietary engine and large upstream trees out of Git.
+/plug-ins/motionsmith-extract/
+/plug-ins/hyperframes/
+/plug-ins/motionmaxxing/
+/plug-ins/.install-*/

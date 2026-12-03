@@ -25,9 +25,9 @@ reusing one. Update it in the *same commit* that selects a clip.
 | Pinterest board “K” candidates **004, 005, 009** | — | — | blue river/forest, Swiss alpine lake montage, stormy coastal road | **deleted from the repo** during the 001 revision (multi-clip cut was rejected). Their pin ids are in `assets/quran/001_…/candidates.json` — treat them as spent too, so a re-import cannot quietly reuse them. |
 | Pixabay **204756** “Sunset, Sunrise, Night” (`hsahmad472`) | `assets/quran/000_…` | 000 | sunset/sunrise sky | `assets/quran/000_…/SOURCE.md` |
 | user pin **1119214944936149443** (pin.it/TyccIFsfB, NOT board K) | `assets/quran/008_…` | 008 | open road through green valley under towering clouds (9.83 s) | `assets/quran/008_…/pinterest/008_pin_1119214944936149443.mp4`, looped ×5 with 0.4 s xfades |
-| user pin **1119214944936118877** (pin.it/69696p6RX) | `assets/quran/009_…` | 009 | hills, fields, clouds and wind turbines (14.57 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
+| user pin **1119214944936118877** (pin.it/69696p6RX) | Git history | 009 v1 | hills, fields, clouds and wind turbines (14.57 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936118886** (pin.it/7FdofUUxi) | `assets/quran/009_…` | 009 v2 | fields and clouds through a train window (8.20 s) | `assets/quran/009_…/selection.txt`, `SOURCE.md` |
-| `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | `assets/quran/010_…` | 010 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
+| `e1_AfqPShw8bwXQoW1ZpriWAQUldapMdZi7nE5QXT1Gb78O0tRAksu7kw` (candidate **010**) | Git history | 010 v1 | gorge waterfall, 21.50–42.60 s | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936122501** (pin.it/7bsc63iXb) | `assets/quran/010_…` | 010 v2 | blue flower field, lone tree and cloud | `assets/quran/010_…/selection.txt`, `SOURCE.md` |
 | user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 v1–v5 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShx76aUT1qQuwjeMtXVvpCUnQ2N0oqLTI4hF-lGNEFUx7BHLBg` (fresh board K scout) | `assets/quran/014_…` | 014 | windblown green grain field and storm clouds, 30.233 s | `assets/quran/014_al-baqarah_2-261_ali-jaber/SOURCE.md` |

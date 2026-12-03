@@ -14,14 +14,19 @@ research. Read in this order.
 
 | Path | Holds | Git |
 |---|---|---|
-| `assets/quran/<NNN>_<slug>/` | background, recitation, chosen clip, `SOURCE.md`, `selection.txt`, `candidates.json`, contact sheet | **tracked** |
+| `assets/quran/<NNN>_<slug>/` | background, recitation, chosen clip, `SOURCE.md`, selection notes, and durable `provenance/` | **tracked** |
 | `jobs/<NNN>_<slug>/` | verses, timings, translation overrides, ASS/SRT, polished audio, visual base, `build.sh` | ignored (regenerable) |
-| `metadata/<NNN>_<slug>/` | `post.json`, `caption.txt`, `credits.txt`, `poster.png`, `qa.png` | **tracked** |
+| `metadata/<NNN>_<slug>/` | one `post.json` with caption, credits, poster, and QA attachments | **tracked** |
 | `outputs/` | the delivered MP4s, nothing else | **tracked** |
-| `content-inputs/` | raw human-supplied videos | tracked |
+| `content-inputs/` | optional raw human-supplied videos (back up separately) | ignored |
 
 Rule of thumb: if losing it would cost a download or a 2-minute render, it goes in `jobs/`. If losing it
 would cost information, it goes in `assets/`, `metadata/`, `outputs/` or `docs/`.
+
+## Validate a delivery
+
+Run `python3 tools/check_repo.py` to check catalog rows, checksums, and posting attachments.
+See the [tool index](../tools/README.md) for render and import entry points.
 
 ## Two commands that save the most time
 

@@ -2,9 +2,9 @@
   "series": "quran",
   "slot": "009",
   "slug": "009_aal-e-imran_3-193-194_minshawi",
-  "version": "v1",
+  "version": "v4",
   "status": "review-ready",
-  "file": "outputs/quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v1.mp4",
+  "file": "outputs/quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v4.mp4",
   "title": "Our Lord, Forgive Us | Aal-e-Imran 3:193–194 | Minshawi",
   "language": "en",
   "canvas": "1080x1920",
@@ -15,8 +15,8 @@
   "video_codec": "h264",
   "audio_codec": "aac",
   "audio_sample_rate": 44100,
-  "bytes": 33680909,
-  "sha256": "70537f4fe3809df98d7457c8687461799032a1db02758250f1c68f215a23cd2d",
+  "bytes": 35913335,
+  "sha256": "45bb2853c9f7a2774992ef86b8a7c9c6fe9619c162779ccfb0142657e7547fb4",
   "credits_never_burned": true,
   "surah": {
     "name": "Aal-e-Imran",
@@ -36,15 +36,16 @@
   "duration_note": "The next complete ayah after 3:193 takes the cut past the ~35 s target to 48 s at the original recitation pace.",
   "background": {
     "platform": "Pinterest",
-    "pin_id": "1119214944936118877",
-    "pin_url": "https://pin.it/69696p6RX",
-    "source_duration_s": 14.566667,
-    "note": "Seven source shot cuts softened; repeated with 0.4 s crossfades. Ungraded and silent. Reuse rights unverified."
+    "pin_id": "1119214944936118886",
+    "pin_url": "https://pin.it/7FdofUUxi",
+    "uploader": "zuu_cop",
+    "source_duration_s": 8.2,
+    "note": "Train-window fields and clouds, six repeats with 0.4 s crossfades, original colors, source audio removed. Reuse rights unverified."
   },
   "visual_polish": {
     "popup_width": 860,
-    "popup_height": 1040,
-    "popup_y": 250,
+    "popup_height": 1086,
+    "popup_y": 144,
     "popup_x_margin": 110,
     "popup_radius": 64,
     "opener": "fake-scroll",
@@ -98,31 +99,49 @@
       "star dust",
       "subtle shooting-star streaks"
     ],
-    "true_loop_match_dissolve_s": 0.55
+    "true_loop_match_dissolve_s": 0.55,
+    "layout_shift_y_px": -80,
+    "popup_crop": "top-aligned aspect-fill",
+    "delta_from_v3": {
+      "popup_height_px": 30,
+      "popup_width_px": 0,
+      "layout_shift_y_px": -40,
+      "resize_growth_up_px": 26,
+      "resize_growth_down_px": 4
+    }
   },
   "audio_polish": {
     "profile": "RAW (src -15.65 LUFS natural, no processing)",
     "measured_lufs": -15.65,
     "true_peak_dbtp": -1.28,
     "lra": 10.1,
-    "treatment": "Boundary trims and spacing only, native pace; no gain or effects. AAC packets copied from the assembled master, except one trailing silence packet omitted at mux.",
+    "treatment": "Identical AAC packets and timestamps to v3.",
     "voice_first_onset_s": 0.47
   },
   "qa": {
     "checked": [
-      "canonical QPC words",
-      "Saheeh wording",
-      "RTL and verse references",
+      "same media duration and video frame count as v3",
+      "AAC data hashes and timestamps identical to v3",
+      "40 px upward shift verified on title, captions and progress line across all seven caption beats",
+      "same 860 px popup width and 30 px taller",
+      "title and caption clearance at all beat midpoints",
       "20:9 simulated crop",
-      "frame count and format",
-      "retained audio packet hashes and timestamps",
       "loop endpoint match",
-      "source cuts softened"
+      "no large post-opener visual jumps or static frames"
     ],
-    "loop_endpoints_luma_mae": 0.485,
+    "loop_endpoints_luma_mae": 0.458,
     "static_frames": 0,
     "post_opener_spikes_gt25": [],
     "human_reviewed": false,
-    "approved_for_posting": false
+    "approved_for_posting": false,
+    "minimum_sampled_popup_to_caption_gap_px": 8,
+    "minimum_sampled_popup_to_title_gap_px": 9
+  },
+  "based_on_archived_export": "outputs/quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v3.mp4",
+  "attachments": {
+    "caption": "caption_v2.txt",
+    "credits": "credits_v2.txt",
+    "poster": "poster_v4.png",
+    "qa_image": "qa_v4.png"
   }
 }

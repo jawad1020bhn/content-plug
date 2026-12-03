@@ -8,5 +8,5 @@
 Rebuild from repository root after `./setup.sh`:
 
 ```sh
-.venv/bin/python tools/quran_v2/build_slot013.py
+.venv/bin/python tools/renderers/quran_v2/build_slot013.py
 ```

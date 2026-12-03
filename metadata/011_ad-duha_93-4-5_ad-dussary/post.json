@@ -92,8 +92,11 @@
     "audio_packet_data_matches_native_pace_trim": true,
     "source_text_match": true
   },
-  "cover": "metadata/011_ad-duha_93-4-5_ad-dussary/poster.png",
-  "caption": "metadata/011_ad-duha_93-4-5_ad-dussary/caption.txt",
-  "credits": "metadata/011_ad-duha_93-4-5_ad-dussary/credits.txt",
-  "published": false
+  "published": false,
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_image": "qa.png"
+  }
 }

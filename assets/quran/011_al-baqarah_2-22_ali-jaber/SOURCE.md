@@ -6,7 +6,7 @@
 - **Footage:** Same [user pin 1119214944936119730](https://www.pinterest.com/pin/1119214944936119730/), shared by 𝚀𝚄𝚁'𝙰𝙽 -قرآن. One continuous 0.20–14.96 s source window retimed to fit the full recitation. Footage audio is muted; reuse rights were not independently verified.
 - **Motion:** Four large masked section titles, a time-weighted progress line directly underneath, and one wave of light across the lower image edge at each phrase entry. The Arabic and English captions stay anchored for readability. No morphing line or icon row.
 
-Rebuild: run `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v4.py`.
+Rebuild: run `./setup.sh`, then `.venv/bin/python tools/renderers/quran_v2/build_slot011_v4.py`.
 
 ## V5 — Remotion rebuild
 
@@ -14,7 +14,7 @@ Same 34.40 s revision length, Pinterest pin and complete Ali Jaber voice. The AA
 copied from v4 without re-encoding. Remotion drives the edge-to-edge scenery, opening pullback,
 phrase-timed reframes, bilingual line reveals, and fine progress line. The Arabic and English wording
 is identical to v4, with changed visual line breaks only. No added music or effects on the recitation.
-See `tools/remotion-slot011/README.md` for editable Studio and export instructions.
+See `tools/renderers/remotion/README.md` for editable Studio and export instructions.
 
 ## V6 — Living Atlas (fully illustrated)
 
@@ -23,4 +23,4 @@ signals, river flow, and botanical growth in one continuous virtual camera. Ther
 AI imagery, or external visual asset. The terrain is fictional, not a depiction of a geographic site.
 Arabic and English wording and the complete Ali Jaber voice are retained, with packet-identical
 v4/v5 AAC. Motion techniques draw on the MIT-licensed Tazm skill pack (see `.agents/references/tazm-skills/`).
-Build and preview instructions: `tools/remotion-slot011/README.md`.
+Build and preview instructions: `tools/renderers/remotion/README.md`.

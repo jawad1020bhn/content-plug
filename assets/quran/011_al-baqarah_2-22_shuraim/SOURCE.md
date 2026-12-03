@@ -7,7 +7,7 @@ V2 re-edits the same user-selected Pinterest footage with a different ayah. The 
 - **Footage:** Same [user pin 1119214944936119730](https://www.pinterest.com/pin/1119214944936119730/) as v1 ([short link](https://pin.it/38Pvxueio)), shared by 𝚀𝚄𝚁'𝙰𝙽 -قرآن. One continuous 0.20–14.96 s source window retimed for the longer edit; source colors retained and source audio omitted. Reuse rights not verified.
 - **Graphics:** A four-stage icon sequence ties earth and sky, rain, provision, and the closing reminder to the voice. An English phrase highlight follows the matching Arabic word's timing. Progress ticks mark actual caption transitions. The end match-dissolves visually to the opening in 0.57 s; audio is not looped or repeated.
 
-To rebuild: `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v2.py`.
+To rebuild: `./setup.sh`, then `.venv/bin/python tools/renderers/quran_v2/build_slot011_v2.py`.
 
 ## V3: voice remaster and minimal line animation
 
@@ -15,4 +15,4 @@ The same complete 2:22 source, footage, 23.90 s duration, and word timings are r
 
 A single ivory stroke morphs at the phrase boundaries from a landscape to a drop, a sprout, and a closing diamond. Four low-contrast segments track phrase progress; one highlight travels across the stroke at each aligned keyword. Captions stay anchored, sound and captions follow the same beat map, and V2's particles and opening sweep are disabled for this variant. Separate V3 output; V1 and V2 remain available.
 
-Rebuild V3: `./setup.sh`, then `.venv/bin/python tools/quran_v2/build_slot011_v3.py`.
+Rebuild V3: `./setup.sh`, then `.venv/bin/python tools/renderers/quran_v2/build_slot011_v3.py`.

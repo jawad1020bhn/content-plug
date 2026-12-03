@@ -8,7 +8,7 @@
 Rebuild from the repository root after `./setup.sh`:
 
 ```sh
-.venv/bin/python tools/quran_v2/build_slot010.py
+.venv/bin/python tools/renderers/quran_v2/build_slot010.py --version 1  # requires the archived v1 clip
 ```
 
 ## v2 — replacement popup
@@ -20,5 +20,5 @@ Rebuild from the repository root after `./setup.sh`:
 Rebuild from the repository root after `./setup.sh`:
 
 ```sh
-.venv/bin/python tools/quran_v2/build_slot010.py --version 2
+.venv/bin/python tools/renderers/quran_v2/build_slot010.py --version 2
 ```

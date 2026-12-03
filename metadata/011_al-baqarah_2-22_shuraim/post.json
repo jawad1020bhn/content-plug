@@ -1,0 +1,123 @@
+{
+  "series": "quran",
+  "slot": "011",
+  "slug": "011_al-baqarah_2-22_shuraim",
+  "version": "v3",
+  "status": "review-ready",
+  "file": "outputs/quran-011_al-baqarah_2-22_shuraim_en_1080x1920_v3.mp4",
+  "language": "en",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "duration_s": 23.9,
+  "bytes": 10860621,
+  "sha256": "8f39548da704dade054c507e275d322ad28787ae0d15163f84adf673dcb96137",
+  "title": "From Rain to Provision | Al-Baqarah 2:22 | Saud Ash-Shuraim",
+  "surah": {
+    "name": "Al-Baqarah",
+    "number": 2,
+    "ayah_range": "22"
+  },
+  "reciter": {
+    "name": "Sheikh Saud Ash-Shuraim",
+    "qf_id": 10,
+    "style": "Murattal"
+  },
+  "translation": {
+    "edition": "english_saheeh",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "platform": "Pinterest",
+    "pin_id": "1119214944936119730",
+    "pin_url": "https://pin.it/38Pvxueio",
+    "source_window_s": [
+      0.2,
+      14.96
+    ],
+    "source_audio_used": false,
+    "reuse_rights_verified": false
+  },
+  "motion": {
+    "stages": [
+      "earth and sky",
+      "rain",
+      "provision",
+      "closing reminder"
+    ],
+    "beat_times": [
+      [
+        0.301,
+        6.611
+      ],
+      [
+        6.611,
+        11.161
+      ],
+      [
+        11.161,
+        16.871
+      ],
+      [
+        16.871,
+        23.28
+      ]
+    ],
+    "highlight_onsets_s": [
+      3.411,
+      9.791,
+      14.371,
+      18.121
+    ],
+    "visual_loop_dissolve_s": 0.57,
+    "treatment": "One ivory stroke morphs at phrase starts; a keyword light travels along it; four quiet segments track phrase progress. Fixed caption baselines, no opening sweep or floating particles."
+  },
+  "audio": {
+    "treatment": "Native pitch and pace; warm EQ, gentle compression, low-level early room reflections and peak limiting.",
+    "source": "assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3"
+  },
+  "qa": {
+    "frames": 717,
+    "duration_s": 23.9,
+    "loudness_lufs": -15.1,
+    "true_peak_dbtp": -1.5,
+    "source_alignment_samples": [
+      [
+        0.0,
+        0.9847
+      ],
+      [
+        0.0,
+        0.9843
+      ],
+      [
+        0.0,
+        0.981
+      ],
+      [
+        0.0,
+        0.981
+      ],
+      [
+        0.0,
+        0.987
+      ],
+      [
+        0.0,
+        0.9749
+      ]
+    ],
+    "loop_luma_mae": 0.389,
+    "max_adjacent_luma_mae": 2.982,
+    "min_arabic_english_gap_px": 40,
+    "source_text_match": true,
+    "audio_packet_match_master": true
+  },
+  "published": false,
+  "attachments": {
+    "caption": "caption_v3.txt",
+    "credits": "credits_v3.txt",
+    "poster": "poster_v3.png",
+    "qa_image": "qa_v3.png"
+  }
+}

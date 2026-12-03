@@ -119,5 +119,11 @@
     ],
     "human_reviewed": false,
     "approved_for_posting": false
+  },
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_image": "qa.png"
   }
 }
