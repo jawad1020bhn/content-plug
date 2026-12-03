@@ -57,6 +57,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v4.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 7.8 MB | `bea6515bea06` | **review-ready** — actual MotionSmith Framewright render, motif-driven aperture and identical voice master |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v10.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `4c702c38c16c` | **review-ready** — v10.0 print editorial, strip-to-full-bleed reveal and unchanged recitation |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v11.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 13.2 MB | `6f04d32ee85b` | **review-ready** — full-bleed cinematic cut, English-first type, smaller Mushaf Arabic, unchanged audio |
+| 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v12.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 8.1 MB | `0f8cfd238894` | **review-ready** — actual Framewright graphic passes, HyperFrames delivery, MotionMaxxing typography |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
