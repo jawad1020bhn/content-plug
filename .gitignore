@@ -30,8 +30,7 @@ image-search/
 # Optional local drop for raw human-supplied inputs.
 /content-inputs/
 
-# Installed plug-ins: keep the proprietary engine and large upstream trees out of Git.
+# Keep the privately licensed MotionSmith bundle out of Git.
 /plug-ins/motionsmith-extract/
-/plug-ins/hyperframes/
-/plug-ins/motionmaxxing/
 /plug-ins/.install-*/
+/plug-ins/toolkit/node_modules/

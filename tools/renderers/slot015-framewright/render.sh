@@ -6,13 +6,12 @@ export SLOT015_CUT=${SLOT015_CUT:-v4}
 case "$SLOT015_CUT" in v4|v10|v11) ;; *) echo "Expected cut v4, v10 or v11" >&2; exit 2;; esac
 JOB="$ROOT/jobs/slot015-$SLOT015_CUT"
 FF="$ROOT/.venv/bin/ffmpeg"
-TOOLKIT="$JOB/toolkit"
+TOOLKIT="$ROOT/plug-ins/toolkit"
 MODE=${1:-final}
 case "$MODE" in final|proof|layers|verify-layers) ;; *) echo 'Usage: render.sh [proof|final|layers|verify-layers]' >&2; exit 2;; esac
 if [[ ! -x "$FF" ]]; then "$ROOT/setup.sh"; fi
-mkdir -p "$TOOLKIT"
 if [[ ! -d "$TOOLKIT/node_modules/playwright" || ! -d "$TOOLKIT/node_modules/@sparticuz/chromium" ]]; then
-  npm install --prefix "$TOOLKIT" --no-audit --no-fund playwright@1.61.1 @sparticuz/chromium@158.0.0
+  npm ci --prefix "$TOOLKIT" --no-audit --no-fund
 fi
 "$ROOT/.venv/bin/python" "$ROOT/tools/renderers/slot015-framewright/prepare.py"
 cd "$JOB"

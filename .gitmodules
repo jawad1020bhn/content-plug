@@ -1,0 +1,8 @@
+[submodule "plug-ins/hyperframes"]
+	path = plug-ins/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+	shallow = true
+[submodule "plug-ins/motionmaxxing"]
+	path = plug-ins/motionmaxxing
+	url = https://github.com/Tejashmakwana/motionmaxxing.git
+	shallow = true
