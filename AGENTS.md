@@ -125,11 +125,23 @@ reasonable (~128 MB cap): prune `jobs/` sources after a video is delivered (keep
 
 ## Motion direction subagent
 
-For a motion-led video, graphics or caption-motion revision, a visual review, or any request involving
-MotionSmith, HyperFrames, or MotionMaxxing, read [the Motion Director subagent](subagent.md) before
-choosing a renderer. Delegate the brief and review frames there when the harness supports it;
-otherwise follow the same playbook directly. Use the [plug-in setup guide](plug-ins/README.md) to
-verify local tools. Preserve the source, posting, and approval rules in this file.
+Start with the [Motion Director subagent](subagent.md) for a new motion-led video, graphics or
+caption-motion revision, visual review, or any request naming MotionSmith, MotionMaxxing, or
+HyperFrames. Delegate the brief and proof frames when the harness supports it; otherwise follow
+its playbook directly. The main agent keeps responsibility for scope, asset rights, approvals,
+and delivery. Do not use the motion pipeline for plain muxing or metadata work.
+
+- **Choose by role, not by habit.** MotionSmith/Framewright renders hero graphics and isolated
+  passes; MotionMaxxing directs pacing and provides frame-driven animation; HyperFrames owns
+  the composed picture timeline. If the user requires all three, verify a contribution from each.
+- **Check the actual local toolchain.** [Plug-in setup](plug-ins/README.md) covers the owner-supplied
+  MotionSmith tree, two pinned submodules, and the shared locked CLI/browser toolkit. A source tree
+  alone is not a working installation. Use the repository's local renderers; do not send upstream
+  telemetry, preferences, footage, or audio, and do not use cloud rendering without permission.
+- **Preserve the current deliverables.** Build proofs in ignored `jobs/`, review real frames before
+  the final, and do not recreate retired exports as smoke tests. Slot 015 v2 is the retained cut;
+  its later recipes are references. Keep approved Quran text and recitation intact, and run
+  `python3 tools/check_repo.py` when updating a delivery.
 
 ## Quran video workflow — read these first
 
