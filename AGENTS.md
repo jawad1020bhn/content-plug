@@ -123,6 +123,14 @@ reasonable (~128 MB cap): prune `jobs/` sources after a video is delivered (keep
 `candidates.json`/`transcript.json`), and delete unselected candidate clips from
 `assets/quran/<slot>/pinterest/` as soon as one is chosen.
 
+## Motion direction subagent
+
+For a motion-led video, graphics or caption-motion revision, a visual review, or any request involving
+MotionSmith, HyperFrames, or MotionMaxxing, read [the Motion Director subagent](subagent.md) before
+choosing a renderer. Delegate the brief and review frames there when the harness supports it;
+otherwise follow the same playbook directly. Use the [plug-in setup guide](plug-ins/README.md) to
+verify local tools. Preserve the source, posting, and approval rules in this file.
+
 ## Quran video workflow — read these first
 
 1. `docs/RECIPE.md` — the full build, with the proven numbers.
