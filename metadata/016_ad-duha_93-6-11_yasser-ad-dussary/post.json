@@ -1,0 +1,66 @@
+{
+  "series": "quran",
+  "slot": "016",
+  "slug": "016_ad-duha_93-6-11_yasser-ad-dussary",
+  "version": "v1",
+  "status": "review-ready",
+  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v1.mp4",
+  "title": "The Quiet Dawn | Ad-Duha 93:6–11 | Yasser Al-Dosari",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 33.7,
+  "bytes": 50449394,
+  "sha256": "e97f2e628204792954b2c761bdfb597016d3bdc0cd1a6eb79cbb537d892a6882",
+  "surah": {
+    "name": "Ad-Duha",
+    "number": 93,
+    "ayah_range": "6-11"
+  },
+  "reciter": {
+    "name": "Sheikh Yasser Al-Dosari (Yasser ad-Dussary)",
+    "style": "Hafs Murattal",
+    "qf_id": 97
+  },
+  "translation": {
+    "edition": "Saheeh International",
+    "publisher": "Saheeh International",
+    "qf_resource_id": 20
+  },
+  "background": {
+    "type": "original procedural motion graphics",
+    "footage_used": false,
+    "external_visual_assets": false,
+    "renderer": "MotionSmith Framewright + MotionMaxxing + HyperFrames"
+  },
+  "audio": {
+    "source": "https://download.quranicaudio.com/quran/yasser_ad-dussary//093.mp3",
+    "source_window_s": [15.62, 47.0],
+    "treatment": "0.8 s lead, 1.5 s tail, subtle hall send (wet 0.08, 50 ms pre-delay), loudness match; no pitch or pace change",
+    "lufs": -14.6,
+    "peak_dbtp": -3.8,
+    "music": false
+  },
+  "motion": {
+    "concept": "The Quiet Dawn — shelter, guidance and provision as a continuous night-to-sunrise world",
+    "caption_beats": [
+      [0.8, 5.32],
+      [5.45, 11.54],
+      [11.66, 17.73],
+      [17.87, 21.68],
+      [21.79, 26.67],
+      [26.82, 31.49]
+    ],
+    "match_cut_s": 26.833,
+    "end_hold_s": 1.3
+  },
+  "published": false,
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_report": "qa.json",
+    "qa_image": "qa.png",
+    "source_notes": "SOURCE.md"
+  }
+}
