@@ -77,6 +77,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 009 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 3:193–194 | `assets/quran/009_…/recitation_raw.m4a` | spent |
 | 010 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 39:53 | `assets/quran/010_…/039053.mp3` | spent |
 | 011 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:4–5 | `assets/quran/011_…/093.mp3` | spent |
+| 016 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:6–11 | `assets/quran/016_ad-duha_93-6-11_yasser-ad-dussary/recitation.m4a` (trimmed from the 011 chapter file) | spent |
 | 011 v2 | Sheikh Saud Ash-Shuraim | 10 (Murattal) | 2:22 | `assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3` | spent |
 | 011 v4 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:22 | `assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3` | spent |
 | 014 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:261 | `assets/quran/014_al-baqarah_2-261_ali-jaber/002261.mp3` | spent |
@@ -93,6 +94,7 @@ verse card with a different background is allowed only if the human asks for a r
 |---|---|---|---|
 | `english_saheeh` — Noor International Center | v1.1.2 | 001, 002, 004, 006, 007, 009, 011 | in use, credit it |
 | `english_rwwad` — Rowwad Translation Center | v1.0.21 | 000, 003, 005, 008, 010 | in use, credit it |
+| Saheeh International — Quran Foundation resource 20 | — | 009, 011, 015, 016 | in use, credit it |
 
 Rotating the edition between videos is a legitimate way to feel fresh; never mix two editions inside
 one video, and never edit the wording.

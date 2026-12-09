@@ -1,0 +1,37 @@
+{
+  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v1.mp4",
+  "measured": {
+    "duration_s": 33.7,
+    "frames": 1011,
+    "fps": 30,
+    "canvas": "1080x1920",
+    "video": "h264 / yuv420p",
+    "audio": "aac 44.1 kHz stereo, stream-copied from the mastered recitation",
+    "integrated_lufs": -14.6,
+    "true_peak_dbtp": -3.8,
+    "lra_lu": 2.6,
+    "lead_silence_s": 0.81,
+    "tail_silence_s": 1.53
+  },
+  "gates": {
+    "G0_render_exists": "PASS — decodes, picture moves, duration matches plan",
+    "G2_no_empty_frame": "PASS — no run of more than 3 flat frames",
+    "G3_end_hold": "PASS — 1.30 s resolved still hold",
+    "G3_final_shot_share": "Detector reports 27.33 s because its cut classifier misses the same-world match cut. Measured cut: frame 805 (26.833 s), mean luma delta 12.79; the final framed shot is 6.87 s (20.4%).",
+    "G5_no_page_chrome": "PASS — MotionMaxxing lint.mjs, 6 sampled times"
+  },
+  "captions": {
+    "english": "6/6 beats present, verbatim Saheeh International, no horizontal or vertical overflow (Playwright DOM check at 2.5, 8.0, 14.5, 20.0, 24.0, 29.2 s)",
+    "english_box": [80, 1228, 1000, 1418],
+    "arabic": "QPC Hafs via libass shaping=1; ink verified at every cue; 93:6 bbox x 393..682, y 446..512",
+    "reference": "libass [93:6]..[93:11], ink verified at y 1508..1526",
+    "raw_sources": "kept in ignored jobs/016_ad-duha_93-6-11_yasser-ad-dussary/"
+  },
+  "visuals": {
+    "footage_used": false,
+    "renderer": "MotionSmith Framewright (procedural picture) + MotionMaxxing (English softLand typography) + HyperFrames (master) + libass (Arabic/reference)",
+    "match_cut": "frame 805 / 26.833 s into the final verse, masked by a 0.88 s light bloom",
+    "end_hold_s": 1.3
+  },
+  "human_review_required": true
+}

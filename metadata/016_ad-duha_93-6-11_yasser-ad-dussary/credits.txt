@@ -1,0 +1,11 @@
+Post caption / description credit — DO NOT burn this into the video.
+
+Quran data provided by Quran Foundation.
+Arabic: QPC Hafs / UthmanicHafs1Ver18 — King Fahd Glorious Quran Printing Complex (KFGQPC).
+Translation: English Translation - Saheeh International (Saheeh International, Quran Foundation resource 20).
+Reciter: Sheikh Yasser Al-Dosari (Yasser ad-Dussary), Murattal.
+Timing: QF chapter_recitations/97/93?segments=true.
+Fonts: KFGQPC Uthmanic Hafs + Cormorant Garamond (SIL OFL 1.1).
+Source: https://api.quran.com/api/v4/chapter_recitations/97/93?segments=true
+
+Human review required before posting. Nothing is uploaded automatically.
