@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Slot 017 — Beyond Mercy? English Ukiyo-e reel, Az-Zumar 39:53.
-# Builds Arena VO + original procedural audio, checks non-subtitle text holds,
-# renders an original silent picture, masters audio, and muxes a draft MP4.
+# Uses the packaged PCM master by default. Set REBUILD_AUDIO=1 to rebuild from
+# local Arena cue WAVs in jobs/; checks text holds, renders, and muxes a draft.
 # This script never uploads, posts, publishes, or marks the package approved.
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -17,20 +17,18 @@ export PATH="$LEMO/.venv/bin:$PATH"
 export PLAYWRIGHT_CHROME="${PLAYWRIGHT_CHROME:-$LEMO/node_modules/.local-browser/chrome-headless-shell}"
 [[ -x "$PLAYWRIGHT_CHROME" ]] || { echo "Missing headless browser: $PLAYWRIGHT_CHROME" >&2; exit 3; }
 mkdir -p "$JOB" "$ROOT/outputs"
-"$PY" "$HERE/build_audio.py"
 
-# Text-read timing is checked at the final portrait viewport; captions are
-# governed by the generated SRT and are intentionally not counted here.
-node "$LEMO/core/render/readcheck.mjs" "$FILM" --size 1080x1920 --step 0.10 > "$JOB/readcheck.txt"
-
-# Dynamic EBU R128 normalization: this mix needs a higher internal I setpoint
-# under its true-peak constraint; -2.5 dBTP leaves margin for AAC reconstruction.
-"$FF" -y -hide_banner -nostats -i "$JOB/mix.wav" \
-  -af 'loudnorm=I=-10:TP=-2.5:LRA=5:print_format=json' \
-  -ar 48000 -ac 2 -c:a pcm_s24le "$FILM/audio/master.wav"
-# loudnorm's release tail leaves tiny residues inside the two intended ma
-# silences. Re-zero their exact sample ranges after mastering.
-"$PY" - "$FILM/audio/master.wav" "$FILM/audio/timing.json" <<'PY'
+if [[ "${REBUILD_AUDIO:-0}" == 1 ]]; then
+  # Requires the per-cue Arena WAVs in jobs/017_az-zumar-mercy/voice/.
+  "$PY" "$HERE/build_audio.py"
+  # Dynamic EBU R128 normalization: this mix needs a higher internal I setpoint
+  # under its true-peak constraint; -2.5 dBTP leaves margin for AAC reconstruction.
+  "$FF" -y -hide_banner -nostats -i "$JOB/mix.wav" \
+    -af 'loudnorm=I=-10:TP=-2.5:LRA=5:print_format=json' \
+    -ar 48000 -ac 2 -c:a pcm_s24le "$FILM/audio/master.wav"
+  # loudnorm's release tail leaves tiny residues inside the two intended ma
+  # silences. Re-zero their exact sample ranges after mastering.
+  "$PY" - "$FILM/audio/master.wav" "$FILM/audio/timing.json" <<'PY'
 import json, os, sys
 from pathlib import Path
 import soundfile as sf
@@ -52,8 +50,17 @@ for silence in timing["ma_silences"]:
     if check[a:b].any():
         raise SystemExit(f"ma silence not zero after mastering: {silence}")
 PY
+fi
+
+for asset in master.wav timing.json captions.srt voiceover.wav; do
+  [[ -s "$FILM/audio/$asset" ]] || { echo "Missing packaged audio asset: $FILM/audio/$asset" >&2; exit 3; }
+done
 "$FF" -hide_banner -nostats -i "$FILM/audio/master.wav" \
   -af 'ebur128=peak=true' -f null - > "$JOB/audio-master-qc.log" 2>&1
+
+# Text-read timing is checked at the final portrait viewport; English captions
+# are burned in and their exact strings/times are also packaged in captions.srt.
+node "$LEMO/core/render/readcheck.mjs" "$FILM" --size 1080x1920 --step 0.10 > "$JOB/readcheck.txt"
 
 # Lemo/Chromium single-page renderer avoids the pinned helper's second-browser
 # screenshot timeout in this 2-vCPU software-rendered sandbox. Reuse is opt-in

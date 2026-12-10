@@ -17,6 +17,7 @@
 - Regenerated `audio/timing.json` and `audio/captions.srt` from the assembled voice clips. All ten subtitle strings and SRT boundaries match the timing data. The post-cue-04 reading hold is 3.48 s; it is not a ma silence.
 - The two 0.35 s ma windows are exact zero samples in both the pre-master mix and the 48 kHz PCM-24 master. The mastering step explicitly restores those zero windows after loudnorm's release tail.
 - Final AAC measurement with EBU R128: **−14.4 LUFS integrated, 8.3 LU LRA, −1.8 dBTP**. The PCM master was normalized dynamically with headroom for AAC true-peak reconstruction.
+- The packaged `voiceover.wav` and `master.wav` are sufficient for a clean-checkout video render. Per-cue Arena source WAVs remain local under ignored `jobs/`; `REBUILD_AUDIO=1` requires those source clips and regenerates the audio assets.
 - Inspected a 16-point contact sheet extracted from the final MP4, spanning the hook, verse card, reading hold, gate transition, explanatory captions, pullback, and end card. No obvious text clipping or blank frame appeared in those inspected samples.
 - Rechecked the official Tanzil text-license page on 2026-12-03. It still states CC BY 3.0 and permits verbatim copies with notice, source credit, and link. This package relies on those current public terms—not the expired certificate mentioned in the pinned Risan snapshot—and includes the required notice in `TANZIL_NOTICE.txt`, `CREDITS`, the source comment, and the final MP4's `comment` metadata (not burned into the picture).
 
