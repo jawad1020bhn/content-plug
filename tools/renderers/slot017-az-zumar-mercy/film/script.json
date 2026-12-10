@@ -1,0 +1,17 @@
+{
+  "language": "en",
+  "voice_source": "Arena speech generation; one narrator selected by the user",
+  "translation_note": "Original concise English rendering of Qur'an 39:53; not a verbatim quotation from a named publisher.",
+  "lines": [
+    {"id": "01-hook", "voice_text": "Afraid your worst sin is beyond mercy?", "subtitle": "Afraid your worst sin is beyond mercy?"},
+    {"id": "02-address", "voice_text": "The Qur’an speaks to those who have wronged themselves.", "subtitle": "The Qur’an speaks to those who have wronged themselves."},
+    {"id": "03-mercy", "voice_text": "Don’t despair of Allah’s mercy.", "subtitle": "Don’t despair of Allah’s mercy."},
+    {"id": "04-forgiveness", "voice_text": "Allah forgives all sins. He is the Most Forgiving, the Most Merciful.", "subtitle": "Allah forgives all sins. He is the Most Forgiving, the Most Merciful."},
+    {"id": "05-guardrail", "voice_text": "Muslims hear hope, not permission to excuse harm.", "subtitle": "Muslims hear hope, not permission to excuse harm."},
+    {"id": "06-christian-grace", "voice_text": "Many Christians also trust forgiveness through Christ.", "subtitle": "Many Christians also trust forgiveness through Christ."},
+    {"id": "07-holy-spirit", "voice_text": "Some Christians connect this fear to Jesus’ warning about blasphemy against the Holy Spirit.", "subtitle": "Some Christians connect this fear to Jesus’ warning about blasphemy against the Holy Spirit."},
+    {"id": "08-interpretations", "voice_text": "Christian readings of that warning differ.", "subtitle": "Christian readings of that warning differ."},
+    {"id": "09-scope", "voice_text": "This is Islam’s answer—not a claim that our theologies are the same.", "subtitle": "This is Islam’s answer—not a claim that our theologies are the same."},
+    {"id": "10-reference", "voice_text": "Read Qur’an, chapter thirty-nine, verse fifty-three.", "subtitle": "Read Qur’an 39:53."}
+  ]
+}
