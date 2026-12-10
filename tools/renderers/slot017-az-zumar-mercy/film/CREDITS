@@ -1,0 +1,10 @@
+Visuals: original procedural Ukiyo-e-inspired Canvas2D art for this film. No external images, famous print composition, or Ukiyo-e demo story/assets/timeline are reused.
+Narration: synthetic English voice generated with Arena speech generation from script.json. No Qur’an recitation is present.
+Arabic text: Tanzil Uthmani, Az-Zumar 39:53, reproduced verbatim; only line layout changes. Tanzil Project copyright 2007–2021, CC BY 3.0. Source: https://tanzil.net. The required full notice is in TANZIL_NOTICE.txt and in src/main.js; keep this attribution and link with any distributed copy.
+Verification only: Quran Foundation QPC Hafs response and KFGQPC Hafs v18 were compared as independent text witnesses; the film does not display those editions or use their audio/timing data.
+English meaning: original concise rendering, not a verbatim named translation. Cross-checked against Pickthall (1930) and QuranEnc Rowwad Translation Center, english_rwwad v1.0.19. The Rowwad and Pickthall translation texts are not reproduced as blocks in the film.
+Music and foley: original procedural shamisen/koto score, rain, paper rub, scroll, and seal sounds. Score and sound synthesis use Lemo Opuscar pluck/sfx utilities (pinned commit 439b98af08b04400f8fd8a8dd19cd773c0c96532); no samples or borrowed melody.
+English type: Shippori Mincho Medium, SIL Open Font License 1.1; source and license copy in fonts/.
+Arabic type: Amiri Quran Regular, SIL Open Font License 1.1; source and license copy in fonts/.
+
+Status: awaiting approval. approved=false; published=false. No social posting or publication is authorized.

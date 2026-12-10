@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Beyond Mercy? — Ukiyo-e short film</title>
+  <style>
+    @font-face {
+      font-family: "Shippori Mincho";
+      src: url("./fonts/ShipporiMincho-Medium.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Amiri Quran";
+      src: url("./fonts/AmiriQuran-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+    }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #161a22; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="film" width="1080" height="1920" aria-label="Ukiyo-e short film frame"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

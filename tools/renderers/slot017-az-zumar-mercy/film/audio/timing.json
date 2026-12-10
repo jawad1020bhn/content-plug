@@ -1,0 +1,205 @@
+{
+  "duration_s": 53.333333,
+  "fps": 24,
+  "bpm": 72,
+  "bars": 16,
+  "bar_s": 3.333333,
+  "end_card_start": 48.3333,
+  "cues": [
+    {
+      "id": "01-hook",
+      "text": "Afraid your worst sin is beyond mercy?",
+      "voice_start": 0.18,
+      "voice_end": 3.4157,
+      "caption_start": 0.18,
+      "caption_end": 4.0157
+    },
+    {
+      "id": "02-address",
+      "text": "The Qur’an speaks to those who have wronged themselves.",
+      "voice_start": 4.0957,
+      "voice_end": 7.3173,
+      "caption_start": 4.0957,
+      "caption_end": 7.9173
+    },
+    {
+      "id": "03-mercy",
+      "text": "Don’t despair of Allah’s mercy.",
+      "voice_start": 8.3473,
+      "voice_end": 10.4274,
+      "caption_start": 8.3473,
+      "caption_end": 11.0274
+    },
+    {
+      "id": "04-forgiveness",
+      "text": "Allah forgives all sins. He is the Most Forgiving, the Most Merciful.",
+      "voice_start": 11.1074,
+      "voice_end": 16.4971,
+      "caption_start": 11.1074,
+      "caption_end": 17.0971
+    },
+    {
+      "id": "05-guardrail",
+      "text": "Muslims hear hope, not permission to excuse harm.",
+      "voice_start": 20.5771,
+      "voice_end": 23.9546,
+      "caption_start": 20.5771,
+      "caption_end": 24.5546
+    },
+    {
+      "id": "06-christian-grace",
+      "text": "Many Christians also trust forgiveness through Christ.",
+      "voice_start": 24.6346,
+      "voice_end": 27.8406,
+      "caption_start": 24.6346,
+      "caption_end": 28.4406
+    },
+    {
+      "id": "07-holy-spirit",
+      "text": "Some Christians connect this fear to Jesus’ warning about blasphemy against the Holy Spirit.",
+      "voice_start": 28.5206,
+      "voice_end": 33.928,
+      "caption_start": 28.5206,
+      "caption_end": 34.528
+    },
+    {
+      "id": "08-interpretations",
+      "text": "Christian readings of that warning differ.",
+      "voice_start": 34.608,
+      "voice_end": 36.8357,
+      "caption_start": 34.608,
+      "caption_end": 37.4357
+    },
+    {
+      "id": "09-scope",
+      "text": "This is Islam’s answer—not a claim that our theologies are the same.",
+      "voice_start": 37.8657,
+      "voice_end": 42.565,
+      "caption_start": 37.8657,
+      "caption_end": 43.165
+    },
+    {
+      "id": "10-reference",
+      "text": "Read Qur’an 39:53.",
+      "voice_start": 43.245,
+      "voice_end": 47.0149,
+      "caption_start": 43.245,
+      "caption_end": 47.6149
+    }
+  ],
+  "ma_silences": [
+    {
+      "start": 7.9973,
+      "end": 8.3473,
+      "after": "02-address"
+    },
+    {
+      "start": 37.5157,
+      "end": 37.8657,
+      "after": "08-interpretations"
+    }
+  ],
+  "reading_holds": [
+    {
+      "after": "04-forgiveness",
+      "start": 17.0971,
+      "end": 20.5771,
+      "duration_s": 3.48,
+      "audio_note": "score and ambience continue; not a ma silence"
+    }
+  ],
+  "voice_gain_report": [
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/01-hook.wav",
+      "sample_rate": 48000,
+      "duration_s": 3.2357,
+      "trimmed_rms_dbfs": -20.07,
+      "gain_db": -0.88,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/02-address.wav",
+      "sample_rate": 48000,
+      "duration_s": 3.2215,
+      "trimmed_rms_dbfs": -19.83,
+      "gain_db": -0.87,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/03-mercy.wav",
+      "sample_rate": 48000,
+      "duration_s": 2.0801,
+      "trimmed_rms_dbfs": -34.39,
+      "gain_db": 12.79,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/04-forgiveness.wav",
+      "sample_rate": 48000,
+      "duration_s": 5.3897,
+      "trimmed_rms_dbfs": -20.0,
+      "gain_db": -0.88,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/05-guardrail.wav",
+      "sample_rate": 48000,
+      "duration_s": 3.3775,
+      "trimmed_rms_dbfs": -19.51,
+      "gain_db": -0.73,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/06-christian-grace.wav",
+      "sample_rate": 48000,
+      "duration_s": 3.206,
+      "trimmed_rms_dbfs": -19.98,
+      "gain_db": -0.89,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/07-holy-spirit.wav",
+      "sample_rate": 48000,
+      "duration_s": 5.4074,
+      "trimmed_rms_dbfs": -19.75,
+      "gain_db": -0.89,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/08-interpretations.wav",
+      "sample_rate": 48000,
+      "duration_s": 2.2277,
+      "trimmed_rms_dbfs": -36.34,
+      "gain_db": 13.17,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/09-scope.wav",
+      "sample_rate": 48000,
+      "duration_s": 4.6993,
+      "trimmed_rms_dbfs": -19.5,
+      "gain_db": -0.89,
+      "peak_after_gain_dbfs": -2.38
+    },
+    {
+      "source": "jobs/017_az-zumar-mercy/voice/10-reference.wav",
+      "sample_rate": 48000,
+      "duration_s": 3.7699,
+      "trimmed_rms_dbfs": -20.41,
+      "gain_db": -0.88,
+      "peak_after_gain_dbfs": -2.38
+    }
+  ],
+  "mix_report": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "mix_peak_dbfs_before_loudnorm": -5.31,
+    "voice_peak_dbfs": -2.38,
+    "voice_rms_dbfs": -22.52,
+    "source_clips": 10,
+    "voice_track": "tools/renderers/slot017-az-zumar-mercy/film/audio/voiceover.wav",
+    "mixed_track": "jobs/017_az-zumar-mercy/mix.wav",
+    "music": "original physical-model shamisen and koto; no sampled or borrowed melody",
+    "foley": "procedural rain, baren, scroll slide, and soft wood/ink seal"
+  }
+}
