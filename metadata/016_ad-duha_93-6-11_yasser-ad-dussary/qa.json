@@ -1,27 +1,28 @@
 {
-  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v2.mp4",
-  "title": "A Page of Mercy",
-  "style": "Lemo Opuscar ipad-sketch / Tablet Sketch Explainer",
+  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4",
+  "title": "A Route of Care",
+  "style": "Lemo Opuscar Tabletop App Flythrough (desktop-flythrough)",
   "measured": {
     "duration_s": 33.7,
     "frames": 1011,
     "fps": 30.0,
     "canvas": "1080x1920",
+    "scene_render_size": "720x1280 (scaled to output canvas)",
     "video": "h264 / yuv420p",
     "audio": "aac 44100 Hz stereo, stream copy",
     "integrated_lufs": -14.6,
     "true_peak_dbtp": -3.8,
     "lra_lu": 2.6,
     "decoded_pcm_sha256": "df0f0c65f6bbd0de03b0b2908bc3c802e01eee0680d1704add6ff33bd3c0277e",
-    "min_frame_std": 0.307931125164032,
-    "mean_frame_std": 20.479419676120862,
-    "resolved_hold_s": 1.5333333333333334,
-    "longest_prehold_static_s": 0.23333333333333334
+    "min_frame_std": 17.49945640563965,
+    "mean_frame_std": 30.703483598522332,
+    "resolved_hold_s": 1.5,
+    "longest_prehold_static_s": 0.0
   },
   "gates": {
-    "G4_handwriting_readcheck": {
+    "G4_in_world_readcheck": {
       "pass": true,
-      "detail": "Lemo readcheck: 7/7 handwritten labels/title pass at 0.10 s sampling"
+      "detail": "Lemo text readcheck: 14/14 title, step and card-label blocks pass"
     },
     "G0_container": {
       "pass": true,
@@ -49,119 +50,161 @@
     },
     "G2_no_blank_frame": {
       "pass": true,
-      "detail": "1011 decoded; 0 blank; full-bleed colour-flood frame(s): [804]; minimum std 0.31"
+      "detail": "1011 decoded; 0 blank; minimum frame std 17.50"
     },
     "G2_no_unexpected_freeze": {
       "pass": true,
-      "detail": "longest pre-hold near-static run 0.23 s"
+      "detail": "longest pre-hold near-static run 0.00 s"
     },
     "G3_resolved_hold": {
       "pass": true,
-      "detail": "trailing static run 1.53 s (47 frames)"
+      "detail": "trailing near-static run 1.50 s (46 frames; <0.30 mean luma delta)"
     },
     "G4_caption_sources": {
       "pass": true,
-      "detail": "QPC Hafs words, Saheeh International and six QF timings match verbatim"
+      "detail": "QPC Hafs, Saheeh International and all six QF timings match verbatim"
     },
-    "G4_english_canvas": {
+    "G4_english_dom_layout": {
       "pass": true,
-      "detail": "6/6 verbatim lines, 1–2 lines each, no chip overflow; chips x≥70, right≤1010, bottom≤1740"
+      "detail": "6/6 verbatim one-line cues fit inside the portrait safe box with no clipping"
     },
     "G5_arabic_reference_ink": {
       "pass": true,
-      "detail": "all 6 cues have shaped Arabic and [93:x] ink in the reserved y=100–240 band"
+      "detail": "all six cues include shaped Arabic and [93:x] ink in y=100–240"
     }
   },
   "captions": {
-    "english_layout": [
+    "english_dom_layout": [
       {
         "verse": "93:6",
-        "lines": [
-          "Did He not find you an orphan",
-          "and give [you] refuge?"
-        ],
-        "chip": {
-          "x": 70,
-          "y": 1600,
-          "w": 532,
-          "h": 140
+        "text": "Did He not find you an orphan and give [you] refuge?",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 455.2,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       },
       {
         "verse": "93:7",
-        "lines": [
-          "And He found you lost",
-          "and guided [you],"
-        ],
-        "chip": {
-          "x": 70,
-          "y": 1600,
-          "w": 400,
-          "h": 140
+        "text": "And He found you lost and guided [you],",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 323.2,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       },
       {
         "verse": "93:8",
-        "lines": [
-          "And He found you poor",
-          "and made [you] self-sufficient."
-        ],
-        "chip": {
-          "x": 70,
-          "y": 1600,
-          "w": 523,
-          "h": 140
+        "text": "And He found you poor and made [you] self-sufficient.",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 446.8,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       },
       {
         "verse": "93:9",
-        "lines": [
-          "So as for the orphan,",
-          "do not oppress [him]."
-        ],
-        "chip": {
-          "x": 70,
-          "y": 1600,
-          "w": 399,
-          "h": 140
+        "text": "So as for the orphan, do not oppress [him].",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 322.0,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       },
       {
         "verse": "93:10",
-        "lines": [
-          "And as for the petitioner,",
-          "do not repel [him]."
-        ],
-        "chip": {
-          "x": 70,
-          "y": 1600,
-          "w": 458,
-          "h": 140
+        "text": "And as for the petitioner, do not repel [him].",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 381.3,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       },
       {
         "verse": "93:11",
-        "lines": [
-          "But as for the favor of your Lord,",
-          "report [it]."
-        ],
-        "chip": {
-          "x": 431,
-          "y": 1600,
-          "w": 579,
-          "h": 140
+        "text": "But as for the favor of your Lord, report [it].",
+        "box": {
+          "x": 32,
+          "y": 1753.1875,
+          "w": 1016,
+          "h": 70.8125
         },
-        "max_text_width": 502.0,
+        "line": {
+          "x": 48,
+          "y": 1769.1875,
+          "w": 984,
+          "h": 37.8125,
+          "clientWidth": 984,
+          "scrollWidth": 984,
+          "clientHeight": 38,
+          "scrollHeight": 38,
+          "font": "700 31px / 37.82px FilmSans, sans-serif"
+        },
         "pass": true
       }
     ],
@@ -175,8 +218,8 @@
           682,
           223
         ],
-        "arabic_pixels": 2314,
-        "reference_pixels": 145
+        "arabic_pixels": 2296,
+        "reference_pixels": 141
       },
       {
         "verse": "93:7",
@@ -187,8 +230,8 @@
           671,
           223
         ],
-        "arabic_pixels": 2103,
-        "reference_pixels": 155
+        "arabic_pixels": 2078,
+        "reference_pixels": 151
       },
       {
         "verse": "93:8",
@@ -196,11 +239,11 @@
         "ink_bbox": [
           396,
           116,
-          736,
-          222
+          674,
+          223
         ],
-        "arabic_pixels": 2292,
-        "reference_pixels": 140
+        "arabic_pixels": 2297,
+        "reference_pixels": 154
       },
       {
         "verse": "93:9",
@@ -211,8 +254,8 @@
           669,
           223
         ],
-        "arabic_pixels": 2250,
-        "reference_pixels": 159
+        "arabic_pixels": 2270,
+        "reference_pixels": 154
       },
       {
         "verse": "93:10",
@@ -223,8 +266,8 @@
           673,
           223
         ],
-        "arabic_pixels": 2259,
-        "reference_pixels": 177
+        "arabic_pixels": 2278,
+        "reference_pixels": 168
       },
       {
         "verse": "93:11",
@@ -235,16 +278,17 @@
           688,
           223
         ],
-        "arabic_pixels": 2367,
-        "reference_pixels": 174
+        "arabic_pixels": 2372,
+        "reference_pixels": 160
       }
     ],
-    "readcheck": "readcheck.txt"
+    "readcheck": "readcheck.txt",
+    "machine_translation_used": false
   },
   "visuals": {
     "footage_used": false,
     "external_image_assets": false,
-    "renderer": "Lemo Opuscar core/render + adapted ipad-sketch engine",
+    "renderer": "Lemo Opuscar core/render + original tabletop film implementation",
     "human_review_required": true,
     "posting_approved": false
   }

@@ -1,12 +1,14 @@
-Post caption / description credit — DO NOT burn this into the video.
+Post caption / description credits — DO NOT burn these into the video.
 
-Quran data provided by Quran Foundation.
+Quran data: Quran Foundation.
 Arabic: QPC Hafs / UthmanicHafs1Ver18 — King Fahd Glorious Quran Printing Complex (KFGQPC).
-Translation: English Translation - Saheeh International (Saheeh International, Quran Foundation resource 20).
-Reciter: Sheikh Yasser Al-Dosari (Yasser ad-Dussary), Murattal.
+Translation: English Translation - Saheeh International (Quran Foundation resource 20).
+Reciter: Sheikh Yasser Al-Dosari (Yasser ad-Dussary), Murattal; Quran Foundation reciter ID 97.
 Timing: QF chapter_recitations/97/93?segments=true.
-Fonts: KFGQPC Uthmanic Hafs; Cormorant Garamond (SIL OFL 1.1); Caveat (SIL OFL 1.1).
-Visual style: Lemo Opuscar “Tablet Sketch Explainer” (ipad-sketch), plug-in commit 439b98a.
+Arabic and reference typography: KFGQPC Uthmanic Hafs and Cormorant Garamond (SIL OFL 1.1).
+Paper-interface typography: bundled DejaVu Sans and DejaVu Sans Mono (Bitstream Vera license; see film/fonts/DejaVu-LICENSE.txt).
+Visual style: Lemo Opuscar “Tabletop App Flythrough” (desktop-flythrough), pinned plug-in commit 439b98a.
+
 Source: https://api.quran.com/api/v4/chapter_recitations/97/93?segments=true
 
-Human review required before posting. Nothing is uploaded automatically.
+The package remains awaiting approval. Nothing is uploaded; publication requires explicit user approval.

@@ -2,17 +2,17 @@
   "series": "quran",
   "slot": "016",
   "slug": "016_ad-duha_93-6-11_yasser-ad-dussary",
-  "version": "v2",
+  "version": "v3",
   "status": "awaiting-approval",
   "approved": false,
-  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v2.mp4",
-  "title": "A Page of Mercy | Ad-Duha 93:6–11 | Yasser Al-Dosari",
+  "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4",
+  "title": "A Route of Care | Ad-Duha 93:6–11 | Yasser Al-Dosari",
   "canvas": "1080x1920",
   "fps": 30,
   "language": "en",
   "duration_s": 33.7,
-  "bytes": 22392427,
-  "sha256": "a75fe7d0023b4234afbfde8cc6974c9910ab8ce7776540a0a7fca6c28b6501ee",
+  "bytes": 19793953,
+  "sha256": "dd72c7fde471b4c5c447bf22f8344313f614b523a825c376eb99b2278955f976",
   "surah": {
     "name": "Ad-Duha",
     "number": 93,
@@ -29,11 +29,12 @@
     "qf_resource_id": 20
   },
   "background": {
-    "type": "original tablet-sketch motion graphics",
+    "type": "original tabletop paper-interface motion graphics",
     "footage_used": false,
     "external_visual_assets": false,
-    "style": "Lemo Opuscar Tablet Sketch Explainer (ipad-sketch)",
-    "renderer": "Lemo Opuscar core/render + adapted ipad-sketch engine + libass"
+    "style": "Lemo Opuscar Tabletop App Flythrough (desktop-flythrough)",
+    "renderer": "Lemo Opuscar core/render + original Slot 016 v3 film + libass",
+    "scene_render_size": "720x1280 scaled to 1080x1920; HTML and libass text at output resolution"
   },
   "audio": {
     "source": "https://download.quranicaudio.com/quran/yasser_ad-dussary//093.mp3",
@@ -48,7 +49,7 @@
     "foley": false
   },
   "motion": {
-    "concept": "Six pencil-and-colour drawings on one page: shelter, guidance, provision, protection, welcome and gratitude",
+    "concept": "One abstract amber voxel seed follows a dotted route through six paper-interface cards: refuge, guidance, provision, care, welcome and gratitude",
     "caption_beats": [
       [
         0.8,
@@ -75,8 +76,7 @@
         31.49
       ]
     ],
-    "colour_flood_match_cut_s": 26.82,
-    "resolved_hold_s": 1.5333333333333334
+    "resolved_hold_s": 1.5
   },
   "qc": {
     "report": "qa.json",
@@ -88,9 +88,9 @@
     "english_verbatim": true
   },
   "previous_version": {
-    "version": "v1",
+    "version": "v2",
     "status": "rejected",
-    "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v1.mp4"
+    "file": "outputs/quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v2.mp4"
   },
   "published": false,
   "attachments": {

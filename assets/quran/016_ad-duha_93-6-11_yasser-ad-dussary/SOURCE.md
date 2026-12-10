@@ -1,26 +1,11 @@
-# Slot 016 sources — Ad-Duha 93:6–11
+# Slot 016 source notes — Ad-Duha 93:6–11
 
-- **Recitation:** Sheikh Yasser Al-Dosari (Yasser ad-Dussary), Hafs Murattal, Quran Foundation
-  chapter-reciter 97. The source chapter is the same QuranicAudio `093.mp3` retained at
-  `assets/quran/011_ad-duha_93-4-5_ad-dussary/093.mp3` (47.0545 s). This slot uses the unused
-  remainder: source 15.62–47.00 s, with 0.8 s lead and a 1.5 s tail. No other slot uses these ayat.
-- **Arabic:** QPC Hafs `text_qpc_hafs`, Quran Foundation `by_chapter/93`, paired with
-  `UthmanicHafs1Ver18.ttf` and rendered by libass with `shaping=1`. No ASR, no machine translation,
-  no wording edits.
-- **English:** Saheeh International, Quran Foundation resource 20, verbatim. The footnote marker in
-  93:10 was display markup only and is not part of the wording.
-- **Timing:** QF `chapter_recitations/97/93?segments=true`, valid for this exact chapter file.
-  Film time = 0.8 s lead + (source time − 15.62 s). Verse boundaries were checked against the
-  waveform (93:6 onset at 15.75 s after the 15.35–15.70 s pause; 93:11 decay to the noise floor).
-- **Audio treatment:** `quran_audio_polish.py --wet 0.08 --predelay 50 --target-lufs -14.5
-  --ceiling -1.5`. Final measured: −14.6 LUFS integrated, −3.8 dBTP, native pitch and pace.
-  No music, no scene sound.
-- **Visuals:** *A Page of Mercy*, original pencil-and-colour motion graphics; **no footage, no
-  external image or video asset**. Built in the Lemo Opuscar Tablet Sketch Explainer (`ipad-sketch`)
-  style: six drawings resolve on one cream page. Libass composites canonical Arabic and verse
-  references. The rejected *The Quiet Dawn* treatment is not reused. Rebuild recipe:
-  `tools/renderers/slot016-v2/render.sh`.
-- **Fonts:** KFGQPC HAFS Uthmanic Script and Cormorant Garamond (existing licensed assets); Caveat
-  Bold/Medium handwritten labels (SIL OFL 1.1).
+- **Recitation:** Sheikh Yasser Al-Dosari (Yasser ad-Dussary), Hafs Murattal, Quran Foundation chapter-reciter 97. The retained source chapter is QuranicAudio `093.mp3` at `assets/quran/011_ad-duha_93-4-5_ad-dussary/093.mp3` (47.0545 s). Slot 016 uses source 15.62–47.00 s; the mastered 33.68 s recitation is retained unchanged in v3. Picture leads by 0.80 s and the mux has a 0.02 s tail. No other slot uses these ayat.
+- **Arabic:** Quran Foundation QPC Hafs `text_qpc_hafs`, chapter 93, paired with `UthmanicHafs1Ver18.ttf` and composited with libass `shaping=1`. No ASR, retyping, machine translation or wording edits.
+- **English:** Saheeh International, Quran Foundation resource 20, verbatim. The footnote marker in 93:10 is display markup only and is not part of the wording.
+- **Timing:** Quran Foundation `chapter_recitations/97/93?segments=true`, valid for this exact chapter recitation. Film time = 0.8 s lead + (source time − 15.62 s). Verse boundaries were checked against the waveform (93:6 onset at 15.75 s after the 15.35–15.70 s pause; 93:11 decay to the noise floor). Cue intervals are 0.80–5.32, 5.45–11.54, 11.66–17.73, 17.87–21.68, 21.79–26.67 and 26.82–31.49 s.
+- **Audio treatment:** the existing mastered Slot 016 audio was prepared with `quran_audio_polish.py --wet 0.08 --predelay 50 --target-lufs -14.5 --ceiling -1.5`; measured −14.6 LUFS integrated and −3.8 dBTP at native pitch and pace. V3 stream-copies it; no music, foley, ambience or added programme sound.
+- **Visuals:** V3 is *A Route of Care*, an original abstract amber voxel seed traveling through six paper-interface cards, built with Lemo Opuscar **Tabletop App Flythrough** (`desktop-flythrough`, plug-in commit `439b98a`). No footage, people, depiction of Allah or the Prophet, external image or video assets, real app or brand. V3 rebuild recipe: `tools/renderers/slot016-v3/render.sh`. The disliked v2 treatment and rejected *The Quiet Dawn* treatment are not reused.
+- **Fonts:** KFGQPC HAFS Uthmanic Script and Cormorant Garamond (existing licensed assets); bundled DejaVu Sans and DejaVu Sans Mono for the interface (Bitstream Vera license included with the v3 renderer).
 
-Human review of the Arabic and translation is required before posting.
+Human review of the Arabic and translation is required. The posting package remains awaiting approval; nothing is uploaded or published without explicit user approval.
