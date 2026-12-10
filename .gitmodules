@@ -6,3 +6,6 @@
 	path = plug-ins/motionmaxxing
 	url = https://github.com/Tejashmakwana/motionmaxxing.git
 	shallow = true
+[submodule "plug-ins/lemo-opuscar"]
+	path = plug-ins/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git

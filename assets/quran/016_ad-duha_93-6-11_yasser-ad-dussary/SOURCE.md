@@ -15,10 +15,12 @@
 - **Audio treatment:** `quran_audio_polish.py --wet 0.08 --predelay 50 --target-lufs -14.5
   --ceiling -1.5`. Final measured: −14.6 LUFS integrated, −3.8 dBTP, native pitch and pace.
   No music, no scene sound.
-- **Visuals:** original procedural motion graphics; **no footage, no external image or video asset**.
-  MotionSmith Framewright draws the night-to-dawn world; MotionMaxxing animates the English caption
-  typography; HyperFrames owns the master timeline and the frame-805 match cut; libass burns the
-  canonical Arabic and verse references. Rebuild recipe: `tools/renderers/slot016/render.sh`.
-- **Fonts:** KFGQPC HAFS Uthmanic Script and Cormorant Garamond (SIL OFL 1.1).
+- **Visuals:** *A Page of Mercy*, original pencil-and-colour motion graphics; **no footage, no
+  external image or video asset**. Built in the Lemo Opuscar Tablet Sketch Explainer (`ipad-sketch`)
+  style: six drawings resolve on one cream page. Libass composites canonical Arabic and verse
+  references. The rejected *The Quiet Dawn* treatment is not reused. Rebuild recipe:
+  `tools/renderers/slot016-v2/render.sh`.
+- **Fonts:** KFGQPC HAFS Uthmanic Script and Cormorant Garamond (existing licensed assets); Caveat
+  Bold/Medium handwritten labels (SIL OFL 1.1).
 
 Human review of the Arabic and translation is required before posting.

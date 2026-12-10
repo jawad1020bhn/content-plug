@@ -16,7 +16,7 @@ Nothing is posted automatically — every video waits for an explicit human "yes
 | naming a file / finding the next slot | **[docs/CATALOG.md](docs/CATALOG.md)** — filename grammar + delivered list |
 | writing the caption/title/credits | **[docs/PUBLISHING.md](docs/PUBLISHING.md)** — per-platform text |
 | finding render/import commands or validating exports | [tools/README.md](tools/README.md) |
-| installing MotionSmith, HyperFrames, or MotionMaxxing | [plug-ins/README.md](plug-ins/README.md) |
+| installing MotionSmith, HyperFrames, MotionMaxxing, or Lemo Opuscar | [plug-ins/README.md](plug-ins/README.md) |
 | running tools or debugging the sandbox | [AGENTS.md](AGENTS.md) |
 | first-time setup in a fresh sandbox | `./setup.sh` — recreates `.venv` + static ffmpeg/ffprobe |
 
