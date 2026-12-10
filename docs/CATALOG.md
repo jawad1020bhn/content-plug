@@ -52,7 +52,7 @@ Superseded exports and their version-specific posting packages are available in 
 | 013 | `quran-013_al-baqarah_2-45-46_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:45–46 | Sheikh Ali Abdullah Jaber | en | 20.40 s | 8.3 MB | `f9eb626b1d64` | **review-ready** — ocean-sunset popup, Slot 011 v2 icon rail, enhanced continuous recitation |
 | 014 | `quran-014_al-baqarah_2-261_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:261 | Sheikh Ali Abdullah Jaber | en | 28.00 s | 14.1 MB | `927e43637840` | **review-ready** — windblown grain field from K, full ayah, five bilingual phrases |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v2.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `165f89838d84` | **review-ready** — Instagram cut with a first-frame title, recitation-timed edge motion, and identical v1 audio |
-| 016 | `quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v2.mp4` | Ad-Duha 93:6–11 | Sheikh Yasser Al-Dosari | en | 33.70 s | 22.4 MB | `a75fe7d0023b` | **awaiting approval** — “A Page of Mercy,” original Lemo Opuscar Tablet Sketch Explainer; no footage |
+| 016 | `quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4` | Ad-Duha 93:6–11 | Sheikh Yasser Al-Dosari | en | 33.70 s | 19.8 MB | `dd72c7fde471` | **awaiting approval** — “A Route of Care,” original Lemo Opuscar Tabletop App Flythrough; no footage |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -94,7 +94,7 @@ projections.
 | 013 | user pin (pin.it/37RKs4yp4) | pin **1119214944936149221**, 0.10–11.90 s | 170 | Ali Jaber at native pace, EQ, moderate compression and short stereo room (−14.5 LUFS, −4.77 dBTP) | Slot 011 v2 layout, four Saheeh beats, continuous 2:45–46, loop luma MAE 0.701 |
 | 014 | Pinterest board K, fresh grain-field selection | one continuous 0.65–28.65 s shot | 170 | Ali Jaber, native pace, EQ, compression and short stereo room (−14.5 LUFS, −2.36 dBTP) | Rounded v2 window, giving-to-grain icon rail, five Saheeh caption beats, loop luma MAE 0.500 |
 | 015 v2 | user pin (pin.it/512iBlso2) | pin **1119214944936118859**, train window with fixed crop and return loop | 303 | Ash-Shuraim, deep master (−14.39 LUFS / −2.24 dBTP) | first-frame title, five timed bilingual phrases |
-| 016 | original pencil-and-colour page, Lemo Opuscar Tablet Sketch Explainer | no footage | — | Yasser Al-Dosari at native pace; unchanged mastered recitation (−14.6 LUFS / −3.8 dBTP) | Six drawings on one page, handwritten English and canonical Arabic/reference cues; 33.7 s; awaiting approval |
+| 016 v3 | original tabletop paper-interface, Lemo Opuscar Tabletop App Flythrough | no footage | — | Yasser Al-Dosari at native pace; unchanged mastered recitation (−14.6 LUFS / −3.8 dBTP) | Six abstract amber-seed cards from refuge through guidance, provision, care, welcome and favor; 33.70 s; awaiting approval |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tabletop App Flythrough · A Route of Care</title>
+<style>
+@font-face{font-family:FilmSans;font-style:normal;font-weight:400;src:url(fonts/FilmSans-Regular.ttf) format('truetype')}
+@font-face{font-family:FilmSans;font-style:normal;font-weight:700;src:url(fonts/FilmSans-Bold.ttf) format('truetype')}
+@font-face{font-family:FilmMono;font-style:normal;font-weight:400;src:url(fonts/FilmMono-Regular.ttf) format('truetype')}
+@font-face{font-family:FilmMono;font-style:normal;font-weight:700;src:url(fonts/FilmMono-Bold.ttf) format('truetype')}
+:root{--paper:#e6ebf0;--ink:#18232d;--accent:#267a78}
+html,body{margin:0;background:#d8d8d4;overflow:hidden;width:1080px;height:1920px;font-synthesis:none;text-rendering:geometricPrecision}
+canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sub{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:none;width:calc(100vw - 64px);max-width:1016px;box-sizing:border-box;padding:16px 16px 17px;border-radius:18px;background:rgba(24,35,45,.78);box-shadow:0 10px 28px rgba(23,31,38,.18);pointer-events:none}
+#sub .en{font:700 31px/1.22 FilmSans,sans-serif;color:#fff;letter-spacing:.01em;text-align:center;white-space:nowrap}
+</style></head><body>
+<div id="sub"><div class="en"></div></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body></html>
