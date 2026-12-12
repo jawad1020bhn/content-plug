@@ -15,6 +15,9 @@
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css);
     shadow.adoptedStyleSheets = [sheet];
+    const scrim = document.createElement('div');
+    scrim.className = 'scrim';
+    scrim.hidden = true;
     const button = document.createElement('div');
     button.className = 'launcher';
     button.innerHTML = launcher;
@@ -24,7 +27,7 @@
     dialog.setAttribute('aria-label', 'Sift for X');
     dialog.dir = 'ltr';
     dialog.lang = 'en';
-    shadow.append(button, dialog);
+    shadow.append(scrim, button, dialog);
     document.documentElement.append(host);
     document.fonts.add(new FontFace('SiftGeist', `url(${asset('Geist.woff2')})`, { weight: '100 900' }));
 
@@ -34,6 +37,7 @@
       const on = Boolean(scope && scope.kind !== 'other' && !dialog.open && !settings.hideButton);
       button.hidden = !on;
       button.classList.toggle('dark', settings.dark ?? matchMedia('(prefers-color-scheme: dark)').matches);
+      scrim.hidden = dialog.open ? false : true;
     }
 
     function scan() {
@@ -53,14 +57,23 @@
     function toggle() {
       if (dialog.open) return dialog.close();
       reader ??= new Reader(dialog, settings, updateButton);
-      reader.build(route(new URL(location.href)));
+      scope = route(new URL(location.href));
+      reader.build(scope);
       dialog.show();
       updateButton();
       reader.focus();
     }
 
     button.addEventListener('click', () => toggle());
-    dialog.addEventListener('close', () => { updateButton(); });
+    dialog.addEventListener('close', () => {
+      if (reader?.popup?.open) reader.popup.close();
+      updateButton();
+    });
+    scrim.addEventListener('click', () => {
+      if (!dialog.open) return;
+      if (reader?.popup?.open) reader.popup.close();
+      else dialog.close();
+    });
     chrome.runtime.onMessage.addListener((message, sender, respond) => {
       if (sender.id === chrome.runtime.id && message.type === 'sift:toggle') {
         toggle();

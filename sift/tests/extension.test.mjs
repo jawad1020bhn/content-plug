@@ -18,6 +18,8 @@ test('the main popup is a parameter surface: search, windows, actions, saves', (
   assert.match(markup, /data-action="info"/);
   assert.match(markup, /<output class="preview"/);
   assert.match(markup, /class="searches"/);
+  assert.match(markup, /<header class="top">/);
+  assert.match(markup, /<div class="body">/);
   // Nothing from the old post reader is rendered here.
   assert.doesNotMatch(markup, /data-post|data-quick|data-sort|data-page|\.results|authors|post-cards/);
 });
@@ -43,10 +45,26 @@ test('shell on search/Home pages keeps the free-text query input', () => {
   assert.match(markup, /Most liked search parameters/);
 });
 
+test('the search box exposes a copy control and a slash keyboard hint', () => {
+  const markup = shell();
+  assert.match(markup, /data-action="copy-query"/);
+  assert.match(markup, /hint-slash/);
+  assert.match(markup, /preview-label/);
+  // The query output is still a single live region.
+  assert.equal((markup.match(/<output class="preview"/g) || []).length, 1);
+});
+
 test('the launcher is just a button that opens Sift', () => {
   assert.match(launcher, /class="launch-main"/);
   assert.doesNotMatch(launcher, /launch-count|launch-more|launch-options/);
   assert.doesNotMatch(launcher, /data-quick/);
+});
+
+test('saved search rows show the query in an ellipsis line', () => {
+  const row = library([{ id: 'abc', name: 'My search', query: 'design since:2026-01-01' }]);
+  assert.match(row, /library-query/);
+  assert.match(row, /since:2026-01-01/);
+  assert.match(row, /library-name/);
 });
 
 test('library rows link to run and edit saved searches', () => {

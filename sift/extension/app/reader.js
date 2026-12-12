@@ -102,6 +102,23 @@ export class Reader {
     chrome.storage.local.set({ settings: { hideButton: this.settings.hideButton ?? false, dark: this.settings.dark ?? null } }).catch(() => this.notify('Could not save preferences.'));
   }
 
+  async copyQuery() {
+    const query = this.currentQuery;
+    if (!query) return;
+    try {
+      await navigator.clipboard.writeText(query);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = query;
+      area.style.cssText = 'position:fixed;left:-9999px;top:-9999px;';
+      document.body.append(area);
+      area.select();
+      try { document.execCommand('copy'); } catch { this.notify('Could not copy the query.'); }
+      area.remove();
+    }
+    this.notify('Copied to clipboard');
+  }
+
   notify(message, undo) {
     const toast = this.$('.toast');
     if (!toast) return;
@@ -255,6 +272,7 @@ export class Reader {
       case 'clear-advanced': this.openAdvanced(''); break;
       case 'info': this.open(help(this.settings)); break;
       case 'save-search': this.openSave(); break;
+      case 'copy-query': this.copyQuery(); break;
       case 'delete-search': this.deleteSearch(button.form.dataset.id); break;
     }
   }

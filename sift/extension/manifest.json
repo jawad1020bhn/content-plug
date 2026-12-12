@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sift for X \u2014 X search builder",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Build X searches from filters and parameters. Results always stay on X \u2014 Sift never edits or re-renders posts.",
   "minimum_chrome_version": "111",
   "permissions": [

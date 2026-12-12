@@ -4,6 +4,6 @@ chrome.action.onClicked.addListener(async tab => {
     await chrome.tabs.sendMessage(tab.id, { type: 'sift:toggle' });
   } catch {
     // Outside X (or a tab that predates the installation), no receiver exists.
-    await chrome.tabs.create({ url: 'https://x.com/home#sift' });
+    await chrome.tabs.create({ url: 'https://x.com/home' });
   }
 });
