@@ -169,7 +169,7 @@
     toggle = shortcut => {
       if (dialog.open) return dialog.close();
       reader ??= new Reader(dialog, settings, scanMore, updateButton, entry?.[1]);
-      dialog.showModal();
+      dialog.show();
       collect(true);
       reader.focus();
       if (shortcut && scope.kind === 'search') reader.shortcut(shortcut);

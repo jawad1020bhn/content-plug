@@ -1,13 +1,13 @@
-# Sift for X · 2.0
+# Sift for X · 2.1
 
-A standalone Manifest V3 reader for desktop Chrome. No build, API key, subscription or server required.
+A standalone Manifest V3 add-on for desktop Chrome. It opens as a floating panel over the original X page — it never replaces the feed — and runs no build, API key, subscription or server.
 
 ## Install or update
 
 - **Updating an unpacked installation?** Extract [Sift-for-X.zip](Sift-for-X.zip) over the **same folder** you originally loaded. Keep the existing installation: removing it clears its data. In `chrome://extensions`, click **Reload** on Sift. Reload X tabs, too. V1 bookmarks and preferences use the same local storage keys.
 - **New installation:** extract the ZIP into a folder you can leave in place. In `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**. Select the folder containing `manifest.json` (or `sift/extension/` in a checkout). Reload open X tabs.
 
-Open Sift from the floating button on an X profile, search or Home, the extension toolbar action, or **Alt+Shift+S**. On a search page, the arrow next to the post count also opens shortcuts directly from X. **Esc** closes the current panel or returns to the original timeline.
+Sift opens as a side panel over the original X page — the page stays visible and interactive — from the floating button on an X profile, search or Home, the extension toolbar action, or **Alt+Shift+S**. On a search page, the arrow next to the post count also opens shortcuts directly from X. **Esc** closes the current drawer, then the panel. The original timeline, search results and X chrome are never replaced and never hidden — Sift ranks what X renders, on the side.
 
 ## Search X vs. filter loaded posts
 
@@ -17,7 +17,7 @@ Open Sift from the floating button on an X profile, search or Home, the extensio
 
 - **Not following** includes only authors confirmed as not followed by you. **Following** works the other way. Both exclude your own posts and unknown relationships. The counts next to these filters reflect other filters, before applying one post per author. Reload X after changing who you follow.
 - **Authors** groups matches by handle, in order of the best post for the chosen sort. Select **View posts** to focus on one account. **One post per author** keeps only each account's highest-ranked result in the posts view.
-- **Save search** keeps the query, Top/Latest source, filters and sort locally. Choose its name in the sidebar to reopen it. Use **…** to rename or delete it. A saved search stores the criteria, not a copy of its results.
+- **Save search** keeps the query, Top/Latest source, filters and sort locally. Choose its name in the navigation drawer to reopen it. Use **…** to rename or delete it. A saved search stores the criteria, not a copy of its results.
 - **Load more** scrolls X behind the reader for up to eight screens. **Stop** cancels it. Sift ranks up to 1,000 distinct posts rendered in the current timeline, not a complete archive. Scroll X manually and reopen Sift if you prefer.
 
 ### Quick views and ranking
@@ -45,7 +45,7 @@ These shortcuts replace other filters but retain keyword and mute preferences. S
 
 ## Reading and controls
 
-- Choose feed, compact or grid layout. Small windows expose navigation and filters in drawers.
+- Choose feed, compact or grid layout. Navigation and filters live in drawers inside the panel, on every screen size.
 - Click a post metric to rank by it. Use **…** to copy a post link, open a profile, show only that author or hide them in Sift. None of these actions mute or follow anyone on X.
 - Click a post for the original on X, including media, replies and full text. The bookmark button saves a **local** snapshot, separate from X bookmarks. Undo is available after removal.
 - `/` focuses search; `J` / `K` move between cards; `S` saves or removes the focused post. `?` opens Help & settings, including the option to hide the launcher.

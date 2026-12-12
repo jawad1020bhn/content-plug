@@ -12,6 +12,7 @@ const onSearch = (feed, search) => feed.kind === 'search' && !feed.restricted &&
 export class Reader {
   constructor(dialog, settings, loadMore, updateButton, presetId) {
     this.dialog = dialog;
+    this.host = dialog.getRootNode().host;
     this.settings = settings;
     this.loadMore = loadMore;
     this.updateButton = updateButton;
@@ -41,6 +42,23 @@ export class Reader {
       this.menu.close();
       this.popup.close();
       this.sheet.close();
+    });
+    // The reader is an add-on on the original X page, never a page of its own,
+    // so dismiss its modal-ish layers when the user clicks outside the panel.
+    // Events from inside the shadow root retarget to the host at the document level.
+    document.addEventListener('pointerdown', event => {
+      if (!this.host.contains(event.target)) {
+        if (this.menu.open) this.menu.close();
+        if (this.popup.open) this.popup.close();
+        if (this.sheet.open) this.sheet.close();
+      }
+    }, true);
+    // Escape on the X page itself should close the add-on (its own keydown
+    // chain only runs while focus is inside the panel).
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !this.dialog.open) return;
+      if (event.composedPath().some(node => node === this.dialog)) return;
+      this.dialog.close();
     });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
@@ -343,10 +361,13 @@ export class Reader {
 
   drawer(name) {
     const filters = name === 'filters';
+    const panel = filters ? this.panel : this.rail;
+    if (this.sheet.open && this.sheet.contains(panel)) return;
+    if (this.sheet.open) this.sheet.close();
     this.sheet.dataset.name = name;
     this.sheet.setAttribute('aria-label', filters ? 'Filters' : 'Navigation');
-    this.sheet.append(filters ? this.panel : this.rail);
-    this.sheet.showModal();
+    this.sheet.append(panel);
+    this.sheet.show();
   }
 
   restorePanels() {
@@ -360,7 +381,7 @@ export class Reader {
     const anchor = button.getBoundingClientRect();
     const panel = this.dialog.getBoundingClientRect();
     this.menu.innerHTML = postActions(post, this.tab !== 'profile');
-    this.menu.showModal();
+    this.menu.show();
     const { width, height } = this.menu.getBoundingClientRect();
     this.menu.style.left = `${Math.max(8, anchor.right - panel.left - width)}px`;
     const below = anchor.bottom - panel.top + 4;
@@ -370,7 +391,7 @@ export class Reader {
 
   open(markup) {
     this.popup.innerHTML = markup;
-    if (!this.popup.open) this.popup.showModal();
+    if (!this.popup.open) this.popup.show();
     this.popup.scrollTop = 0;
     this.popup.querySelector('form input')?.focus();
   }

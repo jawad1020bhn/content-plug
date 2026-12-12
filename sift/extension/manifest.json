@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sift for X — Sort & filter posts",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Discover posts and authors on X. Build and save searches, filter timelines and rank results by reach, views or engagement.",
   "minimum_chrome_version": "111",
   "permissions": ["storage"],
