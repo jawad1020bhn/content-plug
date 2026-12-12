@@ -42,6 +42,15 @@ export class Reader {
       this.popup.close();
       this.sheet.close();
     });
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      event.preventDefault();
+      if (this.menu.open) return this.menu.close();
+      if (this.popup.open) return this.popup.close();
+      if (this.sheet.open) return this.sheet.close();
+      this.dialog.close();
+    });
     this.sheet.addEventListener('close', () => this.restorePanels());
   }
 
@@ -155,7 +164,7 @@ export class Reader {
     const cards = people
       ? authors.slice(0, this.limit).map(a => authorCard(a, this.by, now))
       : results.slice(0, this.limit).map(p => postCard(p, this.by, this.library.posts.has(p.id), now, this.filters.include));
-    const markup = count ? cards.join('') : empty(this.tab, posts.length);
+    const markup = count ? cards.join('') : empty(this.tab, posts.length, this.feed.diagnostic);
     // Ignore unrelated X mutations without losing keyboard focus or reloading thumbnails.
     if (this.lastMarkup !== markup) {
       this.lastMarkup = markup;
@@ -235,15 +244,19 @@ export class Reader {
     if (!button) {
       if (event.target.closest('a')) this.menu.close();
       for (const modal of [this.menu, this.popup, this.sheet]) {
-        if (event.target !== modal) continue;
-        const box = modal.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
+        if (!modal.open) continue;
+        if (event.target === modal) { modal.close(); return; }
+        if (modal.contains(event.target)) continue;
+        modal.close();
       }
       return;
     }
-    const d = button.dataset;
-    if (this.menu.open) this.menu.close();
+    if (this.sheet.open && !this.sheet.contains(event.target)) this.sheet.close();
+    if (this.popup.open && !this.popup.contains(event.target)) { this.popup.close(); return; }
+    if (this.menu.open && !this.menu.contains(event.target)) this.menu.close();
     if (this.sheet.open && this.rail.contains(button)) this.sheet.close();
+    if (this.menu.contains(button)) this.menu.close();
+    const d = button.dataset;
     if (d.page) {
       if (d.page === 'saved' || d.page === this.feed.kind) {
         if (d.page !== this.tab) this.showTab(d.page);
@@ -293,6 +306,7 @@ export class Reader {
     }
     switch (d.action) {
       case 'close': this.dialog.close(); break;
+      case 'reload': location.reload(); break;
       case 'dismiss': this.popup.close(); break;
       case 'close-sheet': this.sheet.close(); break;
       case 'profile': this.open(profileDialog()); break;
@@ -342,11 +356,14 @@ export class Reader {
   openActions(button, post) {
     if (!post) return;
     const anchor = button.getBoundingClientRect();
+    const panel = this.dialog.getBoundingClientRect();
     this.menu.innerHTML = postActions(post, this.tab !== 'profile');
     this.menu.showModal();
     const { width, height } = this.menu.getBoundingClientRect();
-    this.menu.style.left = `${Math.max(8, anchor.right - width)}px`;
-    this.menu.style.top = `${anchor.bottom + height + 10 > innerHeight ? anchor.top - height - 4 : anchor.bottom + 4}px`;
+    this.menu.style.left = `${Math.max(8, anchor.right - panel.left - width)}px`;
+    const below = anchor.bottom - panel.top + 4;
+    const fits = below + height < panel.height - 10;
+    this.menu.style.top = `${fits ? below : Math.max(8, anchor.top - panel.top - height - 4)}px`;
   }
 
   open(markup) {

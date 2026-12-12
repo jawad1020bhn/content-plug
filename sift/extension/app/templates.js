@@ -229,13 +229,15 @@ export function postActions(p, isolate) {
     <button data-mute="${escape(p.handle)}">${icon('eye-off', 17)}Hide @${escape(p.handle)}</button>` : ''}`;
 }
 
-export function empty(tab, total) {
+export function empty(tab, total, diagnostic = '') {
   const [glyph, label, hint] = total ? ['search-x', 'No matching posts', 'Remove a filter or load more results.']
     : tab === 'saved' ? ['bookmark', 'Nothing saved yet', 'Use the bookmark on a post to keep it in this browser.']
     : tab === 'other' ? ['search', 'Where do you want to look?', 'Open a profile or start an X search.']
     : ['inbox', 'No posts loaded yet', 'Sift reads posts as they appear. Check that you’re signed in and viewing Posts, Replies, Top or Latest on X.'];
   return `<section class="card empty">${icon(glyph, 28)}<h2>${label}</h2><p>${hint}</p>
+    ${diagnostic ? `<p class="diagnostic">${escape(diagnostic)}</p>` : ''}
     ${total ? '<button data-action="reset" class="btn">Reset filters</button>' : ''}
     ${tab === 'other' ? '<button data-action="advanced" class="btn primary">Advanced search</button>' : ''}
+    ${!total && tab !== 'other' && tab !== 'saved' ? '<button data-action="reload" class="btn primary">Reload X</button>' : ''}
   </section>`;
 }

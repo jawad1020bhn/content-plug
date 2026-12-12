@@ -37,6 +37,10 @@ These shortcuts replace other filters but retain keyword and mute preferences. S
 - Click a post for the original on X, including media, replies and full text. The bookmark button saves a **local** snapshot, separate from X bookmarks. Undo is available after removal.
 - `/` focuses search; `J` / `K` move between cards; `S` saves or removes the focused post. `?` opens Help & settings, including the option to hide the launcher.
 
+## When nothing loads yet
+
+The empty state names the route Sift could read, the number of articles on the page and how many it managed to read (for example `X search: "query" · 0 articles on the page · 0 read`). It also offers **Reload X** when no posts are loaded — the most common cause is an X timeline that didn't finish rendering, not a bug in Sift. Empty results that have loaded are a different case: they show **Reset filters** and include the same totals only when some posts were read.
+
 ## Data and permissions
 
 The only Chrome API permission is `storage`. Site access is limited to the X/Twitter pages listed in the manifest. Sift reads rendered posts and observes matching timeline responses **already requested by X** for numeric counts, reply status and follow flags. It doesn't read credentials, make its own API calls, post, like or follow. Images load from X's image hosts. X can change its markup or omit fields, especially when signed out.

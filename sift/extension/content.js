@@ -81,10 +81,16 @@
         if (changedAccount) metrics.clear();
       }
       if (account) owner = account;
-      const root = document.querySelector('[data-testid="primaryColumn"]') || document.querySelector('main') || document.body;
+      const root = document.querySelector('[data-testid="primaryColumn"]') || document.querySelector('main')
+        || document.querySelector('[role="main"]') || document.body;
       let dirty = changed || force;
-      if (scope.kind !== 'other') {
-        for (const article of root.querySelectorAll('article[data-testid="tweet"]')) {
+      let found = 0;
+      if (!root || scope.kind === 'other') {
+        found = 0;
+      } else {
+        const articles = root.querySelectorAll('article[data-testid="tweet"], article, [data-testid="tweet"]');
+        found = articles.length;
+        for (const article of articles) {
           const post = readPost(article, scope, owner);
           if (!post) continue;
           // During a client-side navigation the old column can linger briefly.
@@ -99,6 +105,8 @@
           }
         }
       }
+      const routeLabel = scope.kind === 'search' ? `X search: "${(scope.query || '').slice(0, 80)}"`
+        : scope.kind === 'profile' ? `X profile: @${scope.handle}` : scope.kind === 'home' ? 'X home timeline' : 'X page';
       updateButton();
       if (!dialog.open || scan) return;
       if (scope.kind === 'profile') {
@@ -115,7 +123,8 @@
         const conflict = p.following != null && info?.following != null && p.following !== info.following;
         return { ...p, ...info, following: conflict ? null : (p.following ?? info?.following ?? null) };
       });
-      reader.update({ ...scope, posts: items, profile });
+      const diagnostic = `${routeLabel} · ${found} article${found === 1 ? '' : 's'} on the page · ${items.length} read`;
+      reader.update({ ...scope, posts: items, profile, diagnostic });
     }
 
     function schedule() {
