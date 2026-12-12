@@ -22,11 +22,24 @@ Open Sift from the floating button on an X profile, search or Home, the extensio
 
 ### Quick views and ranking
 
+Quick views are one click and replace other filters but keep keywords and mutes. All sorts below are available on search, home and profile pages.
+
 | Quick view | What it does |
 | --- | --- |
 | Rising now | Last 24 hours by average views per hour. Age is floored at one hour. |
 | New voices | One most-viewed post per author you don’t follow, excluding reposts. |
 | Hidden gems | One result per account with at most 10,000 followers, ranked by views divided by followers. This is a ratio, not a unique viewer count. |
+
+| Sort | What it does |
+| --- | --- |
+| Most liked · all time | Likes, no time limit |
+| Most liked this week | Likes within the last 7 days |
+| Most liked this month | Likes within the last 30 days |
+| Most liked this year | Likes within the last 12 months |
+| Most viewed / reposted / replies / bookmarked / engagement rate | The same metric, all time |
+| Views per hour / reach ratio / newest / oldest / original order | The remaining ranking modes |
+
+The summary strip under the heading shows total posts, views and likes for the current results (plus the top author on search and home, or the latest post on an account page). Totals are sums of the currently matched posts, not of the whole account.
 
 These shortcuts replace other filters but retain keyword and mute preferences. Select the active shortcut again to return to your previous settings. You can also sort by likes, views, replies, reposts, X bookmark count, age, original order or engagement rate: `(likes + replies + reposts) / views` as a percentage. Missing metrics display as a dash, sort last and do not satisfy a numeric threshold. Counts may be rounded.
 

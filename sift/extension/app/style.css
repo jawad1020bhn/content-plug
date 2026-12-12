@@ -123,7 +123,11 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 [data-action=save-search]:not([data-id=""]) svg { color: #df9e19; fill: #f6ba3c; }
 .primary[aria-busy=true] svg { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.applied { gap: 7px; margin: 17px 0 0; flex-wrap: wrap; }
+.summary { display: flex; gap: 8px; flex-wrap: wrap; padding: 13px 0 2px; }
+.chip-stat { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; color: var(--text); font-size: 12px; font-weight: 560; line-height: 17px; }
+.chip-stat svg { color: var(--muted); }
+.summary[hidden] { display: none; }
+.applied { gap: 7px; margin: 10px 0 0; flex-wrap: wrap; }
 .chip { max-width: 100%; border: 1px solid var(--tint-line); background: var(--tint); color: var(--accent); padding: 5px 8px 5px 10px; line-height: 16px; font-size: 12px; border-radius: 8px; gap: 6px; }
 .chip:hover { border-color: var(--accent); }
 .chip span { overflow: hidden; text-overflow: ellipsis; max-width: 195px; }

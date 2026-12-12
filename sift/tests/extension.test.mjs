@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-import { defaults, parseCount, rank, rate, route } from '../extension/app/core.js';
+import { defaults, metricOf, parseCount, rank, rate, route, sorts } from '../extension/app/core.js';
 import { acceptMetrics } from '../extension/app/timeline.js';
 import { postCard } from '../extension/app/templates.js';
 
@@ -44,6 +44,33 @@ test('ranking is stable and non-mutating, unknown values come last', () => {
   assert.equal(rate(posts[0]), 11);
   assert.equal(rate(post('0', { views: 0 })), null);
   assert.deepEqual(ids(posts, {}, 'original'), ['a','b','c']);
+});
+
+test('windowed likes sorts rank only posts inside the window, best likes first', () => {
+  const posts = [post('a', { likes: 100, date: now - 3 * 86400000 }),
+    post('b', { likes: 500, date: now - 20 * 86400000 }),
+    post('c', { likes: 900, date: now - 200 * 86400000 }),
+    post('d', { likes: 800, date: null })];
+  assert.deepEqual(ids(posts, {}, 'likes7'), ['a']);
+  assert.deepEqual(ids(posts, {}, 'likes30'), ['b','a']);
+  assert.deepEqual(ids(posts, {}, 'likes365'), ['c','b','a']);
+  assert.deepEqual(ids(posts, {}, 'likes'), ['c','d','b','a']);
+});
+
+test('windowed sorts map back to the likes metric for display', () => {
+  assert.equal(metricOf('likes7'), 'likes');
+  assert.equal(metricOf('likes30'), 'likes');
+  assert.equal(metricOf('likes365'), 'likes');
+  assert.equal(metricOf('views'), 'views');
+  assert.equal(metricOf('original'), 'original');
+});
+
+test('windowed sort dropdown entries exist with hints', () => {
+  for (const key of ['likes', 'likes7', 'likes30', 'likes365']) {
+    assert.ok(sorts[key], `missing ${key}`);
+    assert.ok(sorts[key][0].length > 5, `missing label for ${key}`);
+  }
+  assert.match(sorts.likes30[2], /last 30 days/i);
 });
 
 test('Not following requires a confirmed false, never a missing field or self', () => {

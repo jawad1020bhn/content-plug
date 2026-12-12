@@ -3,7 +3,7 @@ import { icon } from './icons.js';
 import { Library } from './library.js';
 import { buildQuery, languageName, quickOptions, quickViews, searchURL } from './search.js';
 import { advanced, chips, controls, filterTags, help, profileDialog, searchDetails } from './forms.js';
-import { authorCard, empty, heading, library, loadingLabel, postActions, postCard, postUrl, shell } from './templates.js';
+import { authorCard, empty, heading, library, loadingLabel, postActions, postCard, postUrl, shell, summaryStrip } from './templates.js';
 export { launcher } from './templates.js';
 
 const PAGE = 30;
@@ -139,6 +139,8 @@ export class Reader {
     const people = this.view === 'authors';
     const count = people ? authors.length : results.length;
     const tags = filterTags(this.filters);
+    this.$('.summary').innerHTML = summaryStrip(results, authors, this.tab);
+    this.$('.summary').hidden = !this.$('.summary').innerHTML;
     this.$('.applied').innerHTML = chips(tags);
     this.$('.filter-trigger b').textContent = tags.length || '';
     this.$('.apply-bar button').textContent = `Show ${count} ${people ? 'authors' : 'posts'}`;

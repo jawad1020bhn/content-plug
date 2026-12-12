@@ -1,4 +1,4 @@
-import { score, sorts } from './core.js';
+import { metricOf, score, sorts } from './core.js';
 import { icon } from './icons.js';
 import { quickViews } from './search.js';
 
@@ -83,6 +83,7 @@ export function shell() {
                 <button class="btn primary" data-action="more" title="Scroll X to load more posts"></button>
               </div>
             </div>
+            <div class="summary" aria-label="Result summary" hidden></div>
             <div class="applied"></div>
             <div class="tools">
               <div class="tabs" role="group" aria-label="Result type">
@@ -157,12 +158,13 @@ function statValue(key, value) {
 }
 
 function stats(p, sort, now) {
+  const metric = metricOf(sort);
   const keys = ['replies', 'reposts', 'likes', 'views'];
-  if (statLabels[sort] && !keys.includes(sort)) keys.push(sort);
+  if (statLabels[metric] && !keys.includes(metric)) keys.push(metric);
   return keys.map(key => {
     const value = score(p, key, now);
     const label = `${statLabels[key]}: ${value == null ? 'unavailable' : value.toLocaleString('en', { maximumFractionDigits: 2 })}`;
-    return `<button data-sort="${key}" class="stat ${key === sort ? 'selected' : ''}" title="${label} · ${sorts[key][0]}" aria-label="${label}. Sort by ${sorts[key][0]}">${icon(sorts[key][1], 16)}${statValue(key, value)}</button>`;
+    return `<button data-sort="${key}" class="stat ${key === metric ? 'selected' : ''}" title="${label} · ${sorts[key][0]}" aria-label="${label}. Sort by ${sorts[key][0]}">${icon(sorts[key][1], 16)}${statValue(key, value)}</button>`;
   }).join('');
 }
 
@@ -179,6 +181,32 @@ export function highlight(text, keywords) {
   if (!terms?.length) return escape(text);
   const patterns = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   return text.split(new RegExp(`(${patterns.join('|')})`, 'giu')).map((v, i) => i % 2 ? `<mark>${escape(v)}</mark>` : escape(v)).join('');
+}
+
+// Small totals row under the heading. Only shows what is known — totals are
+// sums of the currently matched posts, not total account metrics.
+export function summaryStrip(results, authors, tab) {
+  if (!results.length) return '';
+  const total = key => results.reduce((sum, post) => sum + (typeof post[key] === 'number' ? post[key] : 0), 0);
+  const views = total('views');
+  const likes = total('likes');
+  const chips = [`<span class="chip-stat" title="Posts in the current results">${icon('layers-2', 13)} ${results.length} post${results.length === 1 ? '' : 's'}</span>`];
+  if (views) chips.push(`<span class="chip-stat" title="Total views across these posts">${icon('chart-no-axes-column', 13)} ${compact.format(views)} views</span>`);
+  if (likes) chips.push(`<span class="chip-stat" title="Total likes across these posts">${icon('heart', 13)} ${compact.format(likes)} likes</span>`);
+  if (tab !== 'profile' && tab !== 'saved' && authors.length) {
+    const top = authors[0];
+    chips.push(`<span class="chip-stat" title="Top author by current rank">${icon('user-round', 13)} @${escape(top.best.handle)} · ${top.count} post${top.count === 1 ? '' : 's'}</span>`);
+  }
+  if (tab === 'profile') {
+    const dates = results.map(post => post.date).filter(date => date != null);
+    const latest = dates.length ? Math.max(...dates) : null;
+    if (latest != null) {
+      const minutes = Math.max(1, Math.floor((Date.now() - latest) / 60000));
+      const label = minutes < 60 ? `${minutes}m ago` : minutes < 1440 ? `${Math.floor(minutes / 60)}h ago` : date.format(latest);
+      chips.push(`<span class="chip-stat" title="Most recent post in these results">${icon('clock', 13)} Latest ${label}</span>`);
+    }
+  }
+  return chips.join('');
 }
 
 export const postUrl = p => `https://x.com/${encodeURIComponent(p.handle)}/status/${encodeURIComponent(p.id)}`;
@@ -209,7 +237,8 @@ export function postCard(p, by, saved, now = Date.now(), keywords = '') {
 }
 
 export function authorCard({ best, count }, by, now) {
-  const metric = statLabels[by] ? by : 'views';
+  const labels = metricOf(by);
+  const metric = statLabels[labels] ? labels : 'views';
   const info = [size(best.followers), `${count} matching post${count === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
   return `<article class="card author" tabindex="-1">
     <div class="post-top">${avatar(best)}<div class="identity">

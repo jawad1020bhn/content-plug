@@ -53,7 +53,10 @@ export const sorts = {
   views: ['Most viewed', 'chart-no-axes-column'],
   speed: ['Views per hour', 'trending-up', 'Average views per hour since publication. Posts under an hour old count as one hour.'],
   reach: ['Reach ratio', 'gem', 'Views divided by author followers. A ratio of 3× means three views per follower, not three unique viewers.'],
-  likes: ['Most liked', 'heart'],
+  likes: ['Most liked · all time', 'heart'],
+  likes7: ['Most liked this week', 'heart', 'Likes across the last 7 days.'],
+  likes30: ['Most liked this month', 'heart', 'Likes across the last 30 days.'],
+  likes365: ['Most liked this year', 'heart', 'Likes across the last 12 months.'],
   reposts: ['Most reposted', 'repeat-2'],
   replies: ['Most replies', 'message-circle'],
   bookmarks: ['Most bookmarked', 'bookmark'],
@@ -81,6 +84,11 @@ export function score(p, by, now = Date.now()) {
   return p[by];
 }
 
+// Windowed likes sorts rank the posts from a recent window by likes. The base
+// metric stays 'likes'; the window is applied as a hard date cutoff in rank().
+export const metricOf = by => ({ likes7: 'likes', likes30: 'likes', likes365: 'likes' }[by] || by);
+export const windowOf = { likes7: 7, likes30: 30, likes365: 365 };
+
 export const minimums = {
   minLikes: 'likes', minViews: 'views', minReplies: 'replies', minReposts: 'reposts',
   minBookmarks: 'bookmarks', minRate: 'rate'
@@ -97,6 +105,9 @@ function hasType(p, type) {
 }
 
 export function rank(posts, f, by, now = Date.now()) {
+  const window = windowOf[by];
+  const windowCutoff = window ? now - window * 86400000 : null;
+  const effectiveBy = metricOf(by);
   const include = f.include.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const exclude = f.exclude.toLowerCase().split(',').map(word => word.trim()).filter(Boolean);
   const author = f.author?.trim().replace(/^@/, '').toLowerCase();
@@ -105,6 +116,7 @@ export function rank(posts, f, by, now = Date.now()) {
   const audience = { all: 0, outside: 0, following: 0 };
   let unknown = 0, missingFollowers = 0;
   const matches = posts.filter(p => {
+    if (windowCutoff && (p.date == null || p.date < windowCutoff)) return false;
     if ((f.hideReplies && p.reply) || (f.hideReposts && p.repost) || (f.verified && !p.verified)) return false;
     if (f.days && (p.date == null || p.date < now - f.days * 86400000)) return false;
     if (!hasType(p, f.type) || (f.language && f.language !== p.language)) return false;
@@ -128,8 +140,8 @@ export function rank(posts, f, by, now = Date.now()) {
     audience[group]++;
     return f.audience === 'all' || f.audience === group;
   });
-  if (by !== 'original') {
-    matches.sort((a, b) => (score(b, by, now) ?? -Infinity) - (score(a, by, now) ?? -Infinity));
+  if (effectiveBy !== 'original') {
+    matches.sort((a, b) => (score(b, effectiveBy, now) ?? -Infinity) - (score(a, effectiveBy, now) ?? -Infinity));
   }
   // Always rank first. The author view and the diversity filter must agree on
   // which post wins, even when the author's best post was loaded last.
