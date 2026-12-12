@@ -1,9 +1,10 @@
 import { icon } from './icons.js';
 import { windows } from './search.js';
 
+const logo = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>';
+
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, c => entities[c]);
-const logo = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 export const launcher = `<button class="launch-main" aria-label="Open Sift">${logo}Sift</button>`;
 
@@ -25,20 +26,38 @@ export function library(searches) {
   </div>`).join('');
 }
 
-export function shell() {
-  return `<header class="top">
-    <div class="brand">${logo}Sift <small>for X</small></div>
-    <div class="top-actions">${action('theme', 'moon', 'Change theme', 'icon-btn theme-btn')}${action('close', 'x', 'Close Sift', 'icon-btn close-btn')}</div>
-  </header>
-  <form data-go="search" role="search" id="search-form">
+function searchForm() {
+  return `<form data-go="search" role="search" id="search-form">
     <div class="search-box">${icon('search', 19)}
       <input type="search" name="q" placeholder="Search X" autocomplete="off" aria-label="Search X" maxlength="500">
       <kbd>/</kbd>${modes('top')}<button class="submit" aria-label="Search X" title="Run search on X">${icon('arrow-right', 19)}</button>
     </div>
     <output class="preview" aria-live="polite"></output>
-  </form>
-  <section class="windows" aria-label="Most liked search parameters">
-    <h3>Most liked</h3>
+  </form>`;
+}
+
+// The account variant has its own features: the query is anchored to this
+// account — no free-text search box.
+function accountForm(account) {
+  const handle = escape(account);
+  return `<form data-go="search" role="search" id="search-form" class="account-form">
+    <div class="search-box account-box">${icon('at-sign', 19)}
+      <span class="account-handle">@${handle}</span>
+      <span class="account-sub">Posts from this account on X</span>
+      ${modes('top')}<button class="submit" aria-label="Search this account on X" title="Run search on X">${icon('arrow-right', 19)}</button>
+    </div>
+    <output class="preview" aria-live="polite"></output>
+  </form>`;
+}
+
+export function shell(account = null) {
+  return `<header class="top">
+    <div class="brand">${logo}Sift <small>for X</small></div>
+    <div class="top-actions">${action('theme', 'moon', 'Change theme', 'icon-btn theme-btn')}${action('close', 'x', 'Close Sift', 'icon-btn close-btn')}</div>
+  </header>
+  ${account ? accountForm(account) : searchForm()}
+  <section class="windows" aria-label="${account ? 'Most liked from this account' : 'Most liked search parameters'}">
+    <h3>${account ? 'Most liked from this account' : 'Most liked'}</h3>
     <div class="pill-row" role="group" aria-label="Time window">
       ${windows.map(([key, label]) => `<button type="button" class="pill" data-window="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('')}
     </div>

@@ -53,7 +53,9 @@
     function toggle() {
       if (dialog.open) return dialog.close();
       reader ??= new Reader(dialog, settings, updateButton);
+      reader.build(route(new URL(location.href)));
       dialog.show();
+      updateButton();
       reader.focus();
     }
 

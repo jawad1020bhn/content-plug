@@ -72,6 +72,10 @@ kbd { font: 500 12px/1.3 SiftGeist, sans-serif; border-radius: 5px; color: var(-
   background: var(--paper); border: 1px solid var(--border); border-radius: 13px; padding: 8px 8px 8px 13px; margin: 0 18px;
   box-shadow: var(--shadow);
 }
+.account-box { flex-wrap: wrap; padding: 10px 12px; row-gap: 6px; }
+.account-box .account-handle { font-weight: 660; font-size: 16px; }
+.account-box .account-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12.5px; }
+.account-box .mode { margin-left: auto; }
 .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint); }
 .search-box > svg { color: var(--muted); }
 .search-box input {
@@ -129,8 +133,9 @@ form { display: flex; flex-direction: column; gap: 12px; }
 .stack { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 570; color: var(--muted); }
 .stack input, .stack select, .field input, .field select { border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); outline: 0; }
 .stack input:focus, .stack select:focus, .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.two > *, .three > * { min-width: 0; }
 .constraints { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 13px; }
 .constraints label { display: inline-flex; align-items: center; gap: 7px; }
 .constraints input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--primary); }
@@ -160,6 +165,7 @@ form { display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 560px) {
   .reader { gap: 11px; }
   .top, .search-box, .windows, .actions-row, .library, .preview, .footer-note { margin-inline: 12px; padding-inline: 0; }
+  .account-box .account-sub { display: none; }
   .search-box { margin-right: 12px; }
   .search-box input { font-size: 16px; }
   .two, .three { grid-template-columns: 1fr; }

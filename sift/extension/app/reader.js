@@ -1,7 +1,6 @@
-import { isHandle } from './core.js';
 import { icon } from './icons.js';
 import { Library } from './library.js';
-import { buildQuery, unpackQuery, searchURL, windows, windowedLikes } from './search.js';
+import { buildQuery, searchURL, windowedLikes } from './search.js';
 import { advanced, help, searchDetails } from './forms.js';
 import { library, shell } from './templates.js';
 export { launcher } from './templates.js';
@@ -14,26 +13,19 @@ export class Reader {
     this.updateButton = updateButton;
     this.$ = selector => dialog.querySelector(selector);
     this.all = selector => dialog.querySelectorAll(selector);
-    dialog.innerHTML = shell();
-    this.popup = this.$('.popup');
-    this.form = this.$('[data-go="search"]');
-    this.formQuery = this.form.elements.q;
     this.mode = 'top';
     this.windowKey = 'all';
-    this.applyTheme();
     this.library = new Library(() => this.updateLibrary());
-    this.updateLibrary();
-
     dialog.addEventListener('click', e => this.click(e));
     dialog.addEventListener('input', e => this.input(e.target));
     dialog.addEventListener('submit', e => this.submit(e));
     dialog.addEventListener('keydown', e => this.keydown(e));
-    dialog.addEventListener('close', () => { this.popup.close(); });
+    dialog.addEventListener('close', () => { this.popup?.close(); });
     // The popup is a control surface over X, not a page — clicks on X should close
     // inner dialogs, never anything else. Events from the shadow root retarget.
     document.addEventListener('pointerdown', event => {
       if (this.host.contains(event.target)) return;
-      if (this.popup.open) this.popup.close();
+      if (this.popup?.open) this.popup.close();
     }, true);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !this.dialog.open) return;
@@ -44,16 +36,39 @@ export class Reader {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
       event.preventDefault();
-      if (this.popup.open) return this.popup.close();
+      if (this.popup?.open) return this.popup.close();
       this.dialog.close();
     });
+  }
+
+  // Re-render the popup for the current X page. Search/Home get a free-text
+  // query; profile pages get an account-anchored body with no query box.
+  build(scope) {
+    const account = scope?.kind === 'profile' ? scope.handle : null;
+    this.scope = scope;
+    this.account = account;
+    this.dialog.innerHTML = shell(account);
+    this.popup = this.$('.popup');
+    this.form = this.$('[data-go="search"]');
+    this.formQuery = this.account ? null : this.form.elements.q;
+    this.mode = 'top';
+    this.windowKey = 'all';
+    this.applyPills();
+    this.applyTheme();
+    this.updateLibrary();
     this.preview();
   }
 
+  currentQueryOrFallback() {
+    return this.account ? `from:${this.account}` : (this.formQuery?.value ?? '');
+  }
+
   preview() {
-    const query = windowedLikes(this.formQuery.value, this.windowKey, this.$('[name=minLikes]').value);
+    const query = windowedLikes(this.currentQueryOrFallback(), this.windowKey, this.$('[name=minLikes]').value);
     const output = this.$('.preview');
-    output.textContent = query || 'Add search terms, a window or a minimum likes floor.';
+    output.textContent = query || (this.account
+      ? 'Add a window or a minimum likes floor.'
+      : 'Add search terms, a window or a minimum likes floor.');
     output.classList.toggle('danger', !query);
     this.currentQuery = query;
     return query;
@@ -65,7 +80,7 @@ export class Reader {
 
   input(el) {
     const { name, checked } = el;
-    if (this.popup.open) {
+    if (this.popup?.open) {
       if (name === 'hideButton') {
         this.settings.hideButton = checked;
         this.updateButton();
@@ -89,6 +104,7 @@ export class Reader {
 
   notify(message, undo) {
     const toast = this.$('.toast');
+    if (!toast) return;
     toast.innerHTML = '';
     toast.append(document.createTextNode(message));
     toast.hidden = false;
@@ -105,7 +121,9 @@ export class Reader {
 
   updateLibrary() {
     const searches = [...this.library.searches.values()].sort((a, b) => b.savedAt - a.savedAt);
-    this.$('.searches').innerHTML = library(searches);
+    const slot = this.$('.searches');
+    if (!slot) return;
+    slot.innerHTML = library(searches);
   }
 
   openAdvanced(query = this.currentQuery ?? '') {
@@ -150,12 +168,16 @@ export class Reader {
     }
     // Main search form
     const query = this.preview();
-    if (!query) { this.notify('Add search terms, a window or a minimum likes floor.'); this.formQuery.focus(); return; }
+    if (!query) {
+      this.notify('Add a window or a minimum likes floor.');
+      (this.formQuery ?? this.$('.account-box .submit'))?.focus();
+      return;
+    }
     this.run({ query, mode: this.form.elements.mode.value });
   }
 
   run(search) {
-    this.popup.close();
+    this.popup?.close();
     location.assign(searchURL(search.query, search.mode).toString());
   }
 
@@ -191,12 +213,12 @@ export class Reader {
     } catch { this.notify('Could not remove this search.'); }
   }
 
-  focus() { this.formQuery.focus(); }
+  focus() { (this.formQuery ?? this.$('.account-box .submit'))?.focus(); }
 
   keydown(event) {
     if (event.key === '/' && !event.target.closest('input, select, textarea')) {
       event.preventDefault();
-      this.formQuery.focus();
+      (this.formQuery ?? this.$('.account-box .submit'))?.focus();
     }
   }
 
@@ -204,7 +226,7 @@ export class Reader {
     const button = event.target.closest('button');
     if (!button) {
       for (const modal of [this.popup]) {
-        if (!modal.open) continue;
+        if (!modal?.open) continue;
         if (event.target === modal) { modal.close(); return; }
         if (modal.contains(event.target)) continue;
         modal.close();
@@ -212,7 +234,7 @@ export class Reader {
       return;
     }
     // Clicks outside the inner popup while it is open only dismiss that popup.
-    if (this.popup.open && !this.popup.contains(button)) { this.popup.close(); return; }
+    if (this.popup?.open && !this.popup.contains(button)) { this.popup.close(); return; }
     const d = button.dataset;
     if (d.run) return this.run(this.library.searches.get(d.run));
     if (d.edit) return this.openSave(d.edit);
@@ -223,7 +245,7 @@ export class Reader {
     }
     switch (d.action) {
       case 'close': this.dialog.close(); break;
-      case 'dismiss': this.popup.close(); break;
+      case 'dismiss': this.popup?.close(); break;
       case 'theme':
         this.settings.dark = !this.dialog.classList.contains('dark');
         this.applyTheme();

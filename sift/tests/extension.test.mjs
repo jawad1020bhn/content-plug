@@ -22,6 +22,27 @@ test('the main popup is a parameter surface: search, windows, actions, saves', (
   assert.doesNotMatch(markup, /data-post|data-quick|data-sort|data-page|\.results|authors|post-cards/);
 });
 
+test('shell on profile pages is account-anchored, with no free-text search box', () => {
+  const markup = shell('someone');
+  assert.match(markup, /class="account-form"/);
+  assert.match(markup, /@someone/);
+  assert.match(markup, /account-handle/);
+  assert.doesNotMatch(markup, /name="q"/);
+  assert.match(markup, /data-go="search"/);
+  assert.match(markup, /Most liked from this account/);
+  // Same parameters still available
+  assert.match(markup, /data-window="week"/);
+  assert.match(markup, /name="minLikes"/);
+  assert.match(markup, /data-action="advanced"/);
+});
+
+test('shell on search/Home pages keeps the free-text query input', () => {
+  const markup = shell(null);
+  assert.match(markup, /name="q"/);
+  assert.doesNotMatch(markup, /account-form/);
+  assert.match(markup, /Most liked search parameters/);
+});
+
 test('the launcher is just a button that opens Sift', () => {
   assert.match(launcher, /class="launch-main"/);
   assert.doesNotMatch(launcher, /launch-count|launch-more|launch-options/);
