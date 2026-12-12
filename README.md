@@ -11,6 +11,7 @@ Nothing is posted automatically — every video waits for an explicit human "yes
 
 | If you are… | Read |
 |---|---|
+| installing the Chrome extension to sort and filter X posts | [Sift for X](sift/README.md) |
 | building the next video | **[docs/RECIPE.md](docs/RECIPE.md)** — the whole build, with proven numbers |
 | choosing a background clip | **[docs/ASSET-REGISTRY.md](docs/ASSET-REGISTRY.md)** — never reuse a spent clip |
 | naming a file / finding the next slot | **[docs/CATALOG.md](docs/CATALOG.md)** — filename grammar + delivered list |
