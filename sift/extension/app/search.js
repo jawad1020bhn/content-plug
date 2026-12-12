@@ -1,36 +1,9 @@
-import { defaults, isHandle } from './core.js';
-
-export const quickViews = {
-  rising: {
-    name: 'Rising now', icon: 'trending-up', by: 'speed',
-    hint: 'Posts in the last 24 hours ranked by views per hour',
-    filters: { days: 1 }
-  },
-  newVoices: {
-    name: 'New voices', icon: 'user-round-plus', by: 'views',
-    hint: 'One top post per author you don’t follow, without reposts',
-    filters: { audience: 'outside', unique: true, hideReposts: true }
-  },
-  gems: {
-    name: 'Hidden gems', icon: 'gem', by: 'reach',
-    hint: 'One post per account with up to 10K followers, ranked by views per follower',
-    filters: { maxFollowers: 10000, unique: true }
-  }
-};
-
-export function quickOptions(view, kind, current) {
-  const { include, exclude, muted } = current;
-  return {
-    by: view.by,
-    filters: { ...defaults(kind), include, exclude, muted, ...view.filters }
-  };
-}
+import { isHandle } from './core.js';
 
 export const languages = ['en', 'ar', 'fr', 'es', 'de', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'tr', 'zh'];
 const names = new Intl.DisplayNames('en', { type: 'language' });
 export const languageName = code => /^[a-z]{2,3}$/.test(code) ? names.of(code) : 'Unknown';
 
-// Advanced search runs on X. All other filters run on the results in memory.
 const operators = {
   from: 'from', language: 'lang', since: 'since', until: 'until',
   likes: 'min_faves', replies: 'min_replies', reposts: 'min_retweets', media: 'filter'
@@ -84,12 +57,34 @@ export function unpackQuery(query) {
   return { ...fields, terms: words.join(' ') };
 }
 
-// The URL contains only X's query, source and an optional opaque local ID.
-// Muted words, thresholds and other local preferences stay in extension storage.
-export function searchURL(query, mode, id = '') {
+// "Most liked" is a window + a floor on X's own likes count. Sift never sorts
+// posts — X ranks the results of the query it receives — so this only adds the
+// parameters X offers: a date window and a minimum likes threshold.
+export const windows = [
+  ['all', 'All time', 0],
+  ['week', 'This week', 7],
+  ['month', 'This month', 30],
+  ['year', 'This year', 365]
+];
+
+export function windowedLikes(base, windowKey, minLikes) {
+  const window = windows.find(([key]) => key === windowKey);
+  const terms = String(base ?? '').trim();
+  const parts = [terms];
+  const days = window?.[2] ?? 0;
+  if (days && !/\bsince:/.test(terms)) {
+    const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+    parts.push(`since:${since}`);
+  }
+  const likes = Math.floor(Number(minLikes));
+  if (likes > 0 && !/\bmin_faves:/.test(terms)) parts.push(`min_faves:${likes}`);
+  return parts.filter(Boolean).join(' ');
+}
+
+// The URL contains only X's own query and source. Nothing local is needed.
+export function searchURL(query, mode) {
   const url = new URL('https://x.com/search');
   url.searchParams.set('q', query);
   if (mode === 'live') url.searchParams.set('f', 'live');
-  url.hash = id ? `sift/${id}` : 'sift';
   return url;
 }

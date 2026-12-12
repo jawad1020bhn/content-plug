@@ -1,19 +1,15 @@
-// Explicit saves have separate keys so two X tabs can save concurrently.
-// Keep the original saved: namespace so v1 bookmarks remain available.
-const POST = 'saved:';
+// A saved search is just a query + source. It stores no results, no posts —
+// running it always loads fresh results from X.
 const SEARCH = 'search:';
 
 export class Library {
-  posts = new Map();
   searches = new Map();
 
   constructor(changed) {
     const update = (key, item) => {
-      const prefix = key.startsWith(POST) ? POST : key.startsWith(SEARCH) ? SEARCH : null;
-      if (!prefix) return false;
-      const map = prefix === POST ? this.posts : this.searches;
-      if (item) map.set(item.id, item);
-      else map.delete(key.slice(prefix.length));
+      if (!key.startsWith(SEARCH)) return false;
+      if (item) this.searches.set(item.id, item);
+      else this.searches.delete(key.slice(SEARCH.length));
       return true;
     };
     chrome.storage.onChanged.addListener((changes, area) => {
@@ -30,13 +26,6 @@ export class Library {
     });
   }
 
-  savePost(post) {
-    return chrome.storage.local.set({
-      [POST + post.id]: { ...post, following: null, self: false, savedAt: Date.now() }
-    });
-  }
-
-  removePost(id) { return chrome.storage.local.remove(POST + id); }
   saveSearch(search) { return chrome.storage.local.set({ [SEARCH + search.id]: search }); }
   removeSearch(id) { return chrome.storage.local.remove(SEARCH + id); }
 }
