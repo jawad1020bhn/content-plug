@@ -1,0 +1,10 @@
+Slot 018 working selection
+
+Ayah: Aal-e-Imran 3:195
+Reciter: Mohamed Siddiq El-Minshawi (Minshawi), Murattal, Quran Foundation ID 9
+Translation: English Translation - Rowwad Translation Center (QuranEnc english_rwwad)
+Background: Pinterest board “K” candidate 003, pin/media ID e1_AfqPShwjWVSKSDgINJT68beHzigf6avEykFzAENj4DueWsoVLy8ncw
+
+Candidate 003 was selected for a simple Slot 009 v4-style rounded scenic popup. It is the grassy-hill-and-clouds landscape clip. The 6.506507 s source will run forward and reverse in ping-pong cycles to avoid ghosting at loop joins; its soundtrack is discarded. Target duration is the complete native recitation, about 64.45 s (roughly one minute), without cutting the ayah or long recitation pause.
+
+This is a human-review draft only. The user previously stated no licence issue for the supplied Pinterest board; that does not establish an independent public/commercial license. No post is approved or published.
