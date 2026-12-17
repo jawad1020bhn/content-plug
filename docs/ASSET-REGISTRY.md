@@ -22,6 +22,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | `e1_AfqPShx2sVLYlij3Z3y3YUURLZUKGojmRCUechmKqAJpT6VFjVHWVw` (candidate **008**, 89.0–108.16 s window) | `assets/quran/003_…` | 003 | cloud/mist-wrapped lush waterfall cliff, single 247.4 s drone shot | `assets/quran/003_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShzEtwAnD7ThMX5sHbgIPsLcRUnHp5Gze2TSoZqKuuDXknyc-g` (candidate **011**) | `assets/quran/002_…` | 002 | serene alpine emerald lake and mountainside chalets (32.6 s continuous) | `assets/quran/002_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShzBTTkHiKVQ5KOZPwXEUEyc8-0fQ8Dq9klY2aAfT2n2ADz_MQ` (candidate **012**) | `assets/quran/001_…` | 001 | riverside village, stone bridge, mist on green hills | `assets/quran/001_…/selection.txt`, `SOURCE.md` |
+| `e1_AfqPShwjWVSKSDgINJT68beHzigf6avEykFzAENj4DueWsoVLy8ncw` (candidate **003**) | `assets/quran/018_…` | 018 | grassy hill and large clouds, small person; landscape clip in rounded popup | `assets/quran/018_aal-e-imran_3-195_minshawi/SOURCE.md`, `selection.txt` |
 | Pinterest board “K” candidates **004, 005, 009** | — | — | blue river/forest, Swiss alpine lake montage, stormy coastal road | **deleted from the repo** during the 001 revision (multi-clip cut was rejected). Their pin ids are in `assets/quran/001_…/candidates.json` — treat them as spent too, so a re-import cannot quietly reuse them. |
 | Pixabay **204756** “Sunset, Sunrise, Night” (`hsahmad472`) | `assets/quran/000_…` | 000 | sunset/sunrise sky | `assets/quran/000_…/SOURCE.md` |
 | user pin **1119214944936149443** (pin.it/TyccIFsfB, NOT board K) | `assets/quran/008_…` | 008 | open road through green valley under towering clouds (9.83 s) | `assets/quran/008_…/pinterest/008_pin_1119214944936149443.mp4`, looped ×5 with 0.4 s xfades |
@@ -37,7 +38,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 
 | Clip | Path | Length | Note |
 |---|---|---|---|
-| Pinterest **candidate 01 / 02 / 03 / 06 / 07 / 10** | *not in repo* — pruned for size, pin ids and thumbnails recorded in `assets/quran/001_…/candidates.json` | 6.5–248 s | Re-import from git blob at commit `422b92c` (path `assets/al-baqarah-2-152-153/pinterest_candidates/`) — **not** from Pinterest (pin ids expire); check this table first. |
+| Pinterest **candidate 01 / 02 / 06 / 07 / 10** | *not in repo* — pruned for size, pin ids and thumbnails recorded in `assets/quran/001_…/candidates.json` | 6.5–248 s | Re-import from git blob at commit `422b92c` (path `assets/al-baqarah-2-152-153/pinterest_candidates/`) — **not** from Pinterest (pin ids expire); check this table first. |
 
 ### Board “K” — full candidate inventory (from `candidates.json`)
 
@@ -45,7 +46,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 |---|---|---|---|
 | 001 | 17.1 s | winding dark river, forest, stormy sky | **spent — video 004** (full clip at 0.9254×) |
 | 002 | 11.1 s | man bending over water, river by houses | **spent — video 007** (whole clip at 0.803×, 0 cuts) |
-| 003 | 6.5 s | forest river, landscape 736×414 | unused (landscape, needs heavy crop) |
+| 003 | 6.5 s | grassy hill and large clouds with a small person, landscape 736×414 | **spent — video 018** (center-cropped popup, forward/reverse ping-pong loop) |
 | 004 | 9.7 s | turquoise river, pine forest, cabins | **spent (deleted)** |
 | 005 | 37.4 s | Swiss alpine: waterfall-village → lake → sunlit ridge → town street | **spent (deleted)** |
 | 006 | 7.8 s | snow lake + prayer-rug POV, glacier wall | **spent — video 006** (first 5 s + ping-pong reverse, 0 cuts) |
@@ -78,6 +79,7 @@ Exact durations/resolutions/hashes: `assets/quran/001_al-baqarah_2-152-153_yasse
 | 010 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 39:53 | `assets/quran/010_…/039053.mp3` | spent |
 | 011 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:4–5 | `assets/quran/011_…/093.mp3` | spent |
 | 016 | Sheikh Yasser Al-Dosari | 97 (chapter reciter, Murattal) | 93:6–11 | `assets/quran/016_ad-duha_93-6-11_yasser-ad-dussary/recitation.m4a` (trimmed from the 011 chapter file) | spent |
+| 018 | Mohamed Siddiq El-Minshawi | 9 (Murattal) | 3:195 | `assets/quran/018_aal-e-imran_3-195_minshawi/recitation_source.mp3` | spent |
 | 011 v2 | Sheikh Saud Ash-Shuraim | 10 (Murattal) | 2:22 | `assets/quran/011_al-baqarah_2-22_shuraim/recitation_source.mp3` | spent |
 | 011 v4 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:22 | `assets/quran/011_al-baqarah_2-22_ali-jaber/recitation_source.mp3` | spent |
 | 014 | Sheikh Ali Abdullah Jaber | EveryAyah `Ali_Jaber_64kbps` | 2:261 | `assets/quran/014_al-baqarah_2-261_ali-jaber/002261.mp3` | spent |
@@ -94,6 +96,7 @@ verse card with a different background is allowed only if the human asks for a r
 |---|---|---|---|
 | `english_saheeh` — Noor International Center | v1.1.2 | 001, 002, 004, 006, 007, 009, 011 | in use, credit it |
 | `english_rwwad` — Rowwad Translation Center | v1.0.21 | 000, 003, 005, 008, 010 | in use, credit it |
+| `english_rwwad` — Rowwad Translation Center | v1.0.22 | 018 | in use, credit it |
 | Saheeh International — Quran Foundation resource 20 | — | 009, 011, 015, 016 | in use, credit it |
 
 Rotating the edition between videos is a legitimate way to feel fresh; never mix two editions inside

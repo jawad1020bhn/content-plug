@@ -1,0 +1,129 @@
+{
+  "series": "quran",
+  "slot": "018",
+  "slug": "018_aal-e-imran_3-195_minshawi",
+  "version": "v1",
+  "status": "awaiting-approval",
+  "approved": false,
+  "published": false,
+  "file": "outputs/quran-018_aal-e-imran_3-195_minshawi_en_1080x1920_v1.mp4",
+  "title": "No Deed Is Lost | Surah Aal-e-Imran 3:195 | Minshawi",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 64.466667,
+  "audio_duration_s": 64.452063,
+  "video_frames": 1934,
+  "video_duration_s": 64.466667,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 44100,
+  "audio_channels": 2,
+  "bytes": 26166224,
+  "sha256": "8ebb53bf55e653890aee44a0561d85b25eebe01d646690ff4cca27b04632b8e2",
+  "credits_never_burned": true,
+  "surah": {
+    "name": "Aal-e-Imran",
+    "number": 3,
+    "ayah_range": "195"
+  },
+  "reciter": {
+    "name": "Mohamed Siddiq El-Minshawi",
+    "short_name": "Minshawi",
+    "qf_id": 9,
+    "style": "Murattal"
+  },
+  "translation": {
+    "edition": "English Translation - Rowwad Translation Center",
+    "edition_id": "english_rwwad",
+    "publisher": "QuranEnc.com",
+    "version": "V1.0.22",
+    "footnote_in_caption": "[1] Men and women are of one another and are equal in the reward of their deeds.",
+    "source": "https://quranenc.com/en/browse/english_rwwad/3/195"
+  },
+  "background": {
+    "platform": "Pinterest",
+    "board": "https://www.pinterest.com/jawed1025t/k/",
+    "board_name": "K by Jaqqd / jawed1025t",
+    "candidate": 3,
+    "pin_id": "e1_AfqPShwjWVSKSDgINJT68beHzigf6avEykFzAENj4DueWsoVLy8ncw",
+    "pin_url": "https://www.pinterest.com/pin/e1_AfqPShwjWVSKSDgINJT68beHzigf6avEykFzAENj4DueWsoVLy8ncw/",
+    "source_duration_s": 6.506507,
+    "source_resolution": "736x414",
+    "source_fps": "2997/100",
+    "sha256": "11a9cd15b4bab817a5ba449108a677babb2ae5f975b8ae48ced9d129617d6263",
+    "source_audio_used": false,
+    "color_graded": false,
+    "loop_treatment": "Five forward/reverse ping-pong cycles; exact endpoint returns, no crossfade ghosting",
+    "reuse_rights_verified": false,
+    "rights_basis": "User-supplied board; user previously stated no licence issue for board clips. Original creator and pin-specific reuse terms remain unverified."
+  },
+  "audio": {
+    "source": "https://audio.qurancdn.com/Minshawi/Murattal/mp3/003195.mp3",
+    "source_window_s": [
+      0.0,
+      64.452063
+    ],
+    "source_sha256": "3c1b10a6272fb107e217a991d6b515e987f3a5f8b8edff5a03d089f8a3e29bbc",
+    "source_lufs": -16.2,
+    "source_lra": 8.7,
+    "source_true_peak_dbtp": -0.3,
+    "treatment": "Two-pass EBU R128 dynamic loudness mastering; native pace/pitch, no reverb, music, or added effects",
+    "lufs": -14.5,
+    "lra": 6.5,
+    "peak_dbtp": -1.4,
+    "music": false,
+    "foley": false
+  },
+  "motion": {
+    "style_reference": "outputs/quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v4.mp4",
+    "concept": "Simple black card with a rounded hill-and-cloud popup, restrained serif header, Arabic and Rowwad English phrase captions, verse reference, and thin progress filament",
+    "caption_beats": [
+      [0.85, 3.91],
+      [3.91, 12.04],
+      [12.04, 21.4],
+      [21.4, 27.34],
+      [27.34, 32.62],
+      [32.62, 44.39],
+      [44.39, 53.11],
+      [53.11, 63.81]
+    ],
+    "ayah_spans": [
+      ["3:195", 0.85, 63.81]
+    ],
+    "qf_word_markers": 43,
+    "retained_natural_pause_s": [
+      [20.2, 21.4],
+      [38.15, 44.39]
+    ],
+    "loop_match_dissolve_s": 0.55,
+    "popup": {
+      "width": 860,
+      "height": 1086,
+      "x": 110,
+      "y": 144,
+      "corner_radius": 64
+    }
+  },
+  "qa": {
+    "report": "qa.json",
+    "image": "qa.png",
+    "all_gates_pass": false,
+    "machine_checks_pass": true,
+    "human_reviewed": false,
+    "approved_for_posting": false,
+    "loop_endpoint_luma_mae": 0.5178,
+    "translation_verbatim": true,
+    "arabic_qpc_word_forms": true,
+    "rights_clearance_complete": false
+  },
+  "duration_note": "The complete native-pace ayah is 64.45 s (about one minute); the 30 fps picture is one frame longer. The long natural pause in the recitation is retained.",
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_report": "qa.json",
+    "qa_image": "qa.png",
+    "source_notes": "SOURCE.md"
+  }
+}

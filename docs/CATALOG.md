@@ -53,6 +53,7 @@ Superseded exports and their version-specific posting packages are available in 
 | 014 | `quran-014_al-baqarah_2-261_ali-jaber_en_1080x1920_v1.mp4` | Al-Baqarah 2:261 | Sheikh Ali Abdullah Jaber | en | 28.00 s | 14.1 MB | `927e43637840` | **review-ready** — windblown grain field from K, full ayah, five bilingual phrases |
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v2.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `165f89838d84` | **review-ready** — Instagram cut with a first-frame title, recitation-timed edge motion, and identical v1 audio |
 | 016 | `quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4` | Ad-Duha 93:6–11 | Sheikh Yasser Al-Dosari | en | 33.70 s | 19.8 MB | `dd72c7fde471` | **awaiting approval** — “A Route of Care,” original Lemo Opuscar Tabletop App Flythrough; no footage |
+| 018 | `quran-018_aal-e-imran_3-195_minshawi_en_1080x1920_v1.mp4` | Aal-e-Imran 3:195 | Mohamed Siddiq El-Minshawi | en | 64.47 s | 26.2 MB | `8ebb53bf55e6` | **awaiting human review** — simple Slot 009 v4 card; Rowwad translation; not approved or posted |
 
 Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
 
@@ -95,6 +96,7 @@ projections.
 | 014 | Pinterest board K, fresh grain-field selection | one continuous 0.65–28.65 s shot | 170 | Ali Jaber, native pace, EQ, compression and short stereo room (−14.5 LUFS, −2.36 dBTP) | Rounded v2 window, giving-to-grain icon rail, five Saheeh caption beats, loop luma MAE 0.500 |
 | 015 v2 | user pin (pin.it/512iBlso2) | pin **1119214944936118859**, train window with fixed crop and return loop | 303 | Ash-Shuraim, deep master (−14.39 LUFS / −2.24 dBTP) | first-frame title, five timed bilingual phrases |
 | 016 v3 | original tabletop paper-interface, Lemo Opuscar Tabletop App Flythrough | no footage | — | Yasser Al-Dosari at native pace; unchanged mastered recitation (−14.6 LUFS / −3.8 dBTP) | Six abstract amber-seed cards from refuge through guidance, provision, care, welcome and favor; 33.70 s; awaiting approval |
+| 018 v1 | Pinterest board “K” (`jawed1025t`) | candidate 003, 6.51 s hill/cloud clip, forward/reverse ping-pong loop; original color, no source audio | 144 | Minshawi Murattal, two-pass loudness master (−14.5 LUFS / −1.4 dBTP) | 860×1086 rounded popup, eight QF-timed Rowwad beats, full 3:195 at native pace; human review pending |
 
 Anything not listed here is recoverable from `assets/quran/<slot>/SOURCE.md` and
 `metadata/<slot>/post.json`.
