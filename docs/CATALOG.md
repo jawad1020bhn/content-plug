@@ -29,8 +29,7 @@ verse, reciter, language or canvas gets a **new slot number**, never a new suffi
 
 ## Delivered
 
-One retained export per distinct cut, selected by highest numeric version, except **Slot 015 (v2 only)**.
-Superseded exports and their version-specific posting packages are available in Git history.
+One catalog row per distinct cut, selected by highest numeric version, except **Slot 015 (v2 only)**. An earlier export may remain beside a newer review draft; each retained version must have a matching checksum manifest. Superseded exports and packages remain available in Git history when not kept in the working tree.
 
 | Slot | File | Surah / ayat | Reciter | Lang | Length | Size | SHA-256 (first 12) | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +42,7 @@ Superseded exports and their version-specific posting packages are available in 
 | 006 | `quran-006_ash-sharh_94-5-6_minshawi_en_1080x1920_v1.mp4` | Ash-Sharh 94:5–6 | Mohamed Siddiq El-Minshawi | en | 11.63 s | 15.3 MB | `5a85156e0bca` | **review-ready** |
 | 007 | `quran-007_ibrahim_14-40_afasy_en_1080x1920_v1.mp4` | Ibrahim 14:40 | Mishari al-Afasy | en | 13.81 s | 12.0 MB | `9fd705844b24` | **review-ready** |
 | 008 | `quran-008_ta-ha_20-13_ghaith-samreen_en_1080x1920_v1.mp4` | Ta-Ha 20:13–17 | Ghaith Samreen | en | 38.30 s | 23.3 MB | `aedd9ed20d51` | **review-ready** |
-| 009 | `quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v4.mp4` | Aal-e-Imran 3:193–194 | Mohamed Siddiq El-Minshawi | en | 48.02 s | 35.9 MB | `45bb2853c9f7` | **v4** — 30 px taller at the same width; layout another 40 px higher |
+| 009 | `quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v5.mp4` | Aal-e-Imran 3:193–194 | Mohamed Siddiq El-Minshawi | en | 48.02 s | 17.7 MB | `4dd490b7c87d` | **awaiting human review** — original AI-generated miniature-style green valley and stream rendered with Lemo Opuscar; v4 card, captions and AAC recitation retained; not approved or posted |
 | 010 | `quran-010_az-zumar_39-53_minshawi_en_1080x1920_v2.mp4` | Az-Zumar 39:53 | Mohamed Siddiq El-Minshawi | en | 25.00 s | 12.6 MB | `f4dd530c0603` | **v2 review-ready** — user pin with flowers, tree and cloud; same recitation and subtitle timing |
 | 011 | `quran-011_ad-duha_93-4-5_ad-dussary_en_1080x1920_v1.mp4` | Ad-Duha 93:4–5 | Sheikh Yasser Al-Dosari | en | 8.90 s | 4.2 MB | `545c5a88e253` | **review-ready** — user pin, animated verse reveal and matching loop |
 | 011 | `quran-011_al-baqarah_2-22_shuraim_en_1080x1920_v3.mp4` | Al-Baqarah 2:22 | Sheikh Saud Ash-Shuraim | en | 23.90 s | 10.9 MB | `8f39548da704` | **v3** — warmer voice master, minimalist single-stroke morphs and fixed captions |
@@ -55,7 +54,7 @@ Superseded exports and their version-specific posting packages are available in 
 | 016 | `quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4` | Ad-Duha 93:6–11 | Sheikh Yasser Al-Dosari | en | 33.70 s | 19.8 MB | `dd72c7fde471` | **awaiting approval** — “A Route of Care,” original Lemo Opuscar Tabletop App Flythrough; no footage |
 | 018 | `quran-018_aal-e-imran_3-195_minshawi_en_1080x1920_v1.mp4` | Aal-e-Imran 3:195 | Mohamed Siddiq El-Minshawi | en | 64.47 s | 26.2 MB | `8ebb53bf55e6` | **awaiting human review** — simple Slot 009 v4 card; Rowwad translation; not approved or posted |
 
-Also present: `metadata/<slot>/` with `caption.txt`, `credits.txt`, `post.json`, `poster.png`, `qa.png`.
+Also present: `metadata/<slot>/` with caption, credit, post, poster, and QA files. Versioned revisions may use `caption_vN.txt`, `credits_vN.txt`, `post_vN.json`, `poster_vN.png`, and `qa_vN.png` so earlier approval records remain intact.
 
 `000` was made before the revision rules existed (multi-clip background, 40 px English, no audio
 polish). Treat `001` as the template; `000` is kept as history, not for posting.
@@ -87,6 +86,7 @@ projections.
 | 007 | Pinterest board “K” (`jawed1025t`) | candidate **002**, whole 11.08 s wudu→prayer arc at 0.803× (0 cuts), raw ungraded colors | 280 | RAW voice, zero processing (−13.95 LUFS natural), PCM-verified bit-transparent | 2 beats (14:40 split at waqf), Saheeh translation (rotation break, rwwad ungrammatical), Afasy, Mushaf Arabic 80, voice-first 0.42 s, 896×940 popup, loop MAE 0.83, 13.81 s |
 | 008 | user pin (pin.it/TyccIFsfB, NOT board K) | pin **1119214944936149443**, 9.83 s road/valley/clouds ×5 with 0.4 s xfades (1427 f, seamless), mapped 0.805×, raw ungraded colors | 280 | RAW+gain: trim + static +5.5 dB only (−15.01 LUFS / −1.3 dBTP), no dynamics/EQ/reverb | 11 beats (20:13–17), Rowwad translation, Ghaith Samreen, Mushaf Arabic 80, voice-first 0.40 s, 916×940 popup (82 px black margins), loop MAE 0.87, 38.30 s |
 | 009 v4 | user pin (pin.it/7FdofUUxi) | pin **1119214944936118886**, 8.20 s train-window view looped with crossfades | 144 | Minshawi at native pace (−15.65 LUFS / −1.28 dBTP) | 860×1086 popup, seven QF-timed beats |
+| 009 v5 | original AI-generated miniature-style green valley and stream (`tools/renderers/slot009-v5-plugin/film/assets/quiet-current.png`) | no sourced footage; animated locally with Lemo Opuscar | 144 | v4 AAC stream copied bit-for-bit (−15.65 LUFS / −1.28 dBTP) | same 860×1086 card and seven beats; 48.02 s; awaiting human review; not approved or posted |
 | 010 v2 | user pin (pin.it/7bsc63iXb) | pin **1119214944936122501**, 10.43 s flower field and cloud, two passes with dissolve | 121 | Minshawi at native pace (−15.14 LUFS / −0.62 dBTP) | 860×1106 popup, four Rowwad beats, crop biased upward |
 | 011 | user pin (pin.it/38Pvxueio) | pin **1119214944936119730**, prayer rug and alpine window pan, 0.20–9.10 s | 160 | Al-Dosari Murattal, original pace, trim and silent pad only (−12.0 LUFS, −0.5 dBTP) | 3 Saheeh beats, 860×1090 popup, kinetic edging and verse progress, loop luma MAE 0.400 |
 | 011 v3 · Ash-Shuraim | pin **1119214944936119730** | continuous 0.20–14.96 s window at ~0.62× | 170 | Ash-Shuraim at native pace, warm EQ and light compression (−15.1 LUFS / −1.5 dBTP) | ivory line, four phrase-timed morphs, loop luma MAE 0.389 |

@@ -37,3 +37,11 @@ Rebuild after `./setup.sh`, using the tracked v3 MP4 as the audio input:
 ```sh
 .venv/bin/python tools/renderers/quran_v2/build_slot009_v2.py --version 4 assets/quran/009_aal-e-imran_3-193-194_minshawi/pinterest/009_pin_1119214944936118886.mp4
 ```
+
+## v5 — “A Quiet Current” background replacement
+
+- **Visual:** the v4 Pinterest clip is not used. Its replacement is the original AI-generated miniature-style green valley and stream at `tools/renderers/slot009-v5-plugin/film/assets/quiet-current.png` (SHA-256 `ed72b0e34800056fc4434172c202cfb3f17cb222e923bc34c493df3987208c75`). The final image-to-image prompt is archived beside it as `quiet-current.prompt.txt`; the image tool did not provide model metadata. The image is animated with restrained camera drift, moving mist and faint current marks in a local Lemo Opuscar-rendered Canvas page. No external footage is included.
+- **Retained:** v4's black card, title, rounded 860×1086 popup, Arabic verse, Saheeh International English translation, all seven QF-timed caption beats and the Minshawi recitation. The final AAC stream SHA-256 is `04e9c8e2e7a263e3ddf978088575d683a70652d99fbc6b7c159193ec8a34be01`, identical to v4; no audio processing was applied.
+- **Output:** `outputs/quran-009_aal-e-imran_3-193-194_minshawi_en_1080x1920_v5.mp4`; 48.018866 s container / 48.0 s picture, 30 fps, 1,440 frames, 17,725,112 bytes; SHA-256 `4dd490b7c87d8ddfb8825a6e4e299f8f7e36c88a45463fbe422c3f8694df2ab0`.
+- **QA:** full 1,440-frame decode; zero repeated frames; no black intervals; opening/final grayscale MAE 0.6082. `metadata/009_aal-e-imran_3-193-194_minshawi/poster_v5.png` and `qa_v5.png` are generated from the final export. Human review is pending; it is not approved or posted.
+- **Rebuild:** after `bash setup.sh` and `bash plug-ins/install.sh --runtime`, run `bash tools/renderers/slot009-v5-plugin/build.sh`. This renders the silent picture through the pinned local Lemo Opuscar runtime, then composites the existing Slot 009 v4 AAC stream. The script never uploads or publishes.

@@ -33,6 +33,7 @@ reusing one. Update it in the *same commit* that selects a clip.
 | user pin **1119214944936119730** (pin.it/38Pvxueio) | `assets/quran/011_…` | 011 v1–v5 | prayer rug and alpine window pan | `assets/quran/011_…/selection.txt`, `SOURCE.md` |
 | `e1_AfqPShx76aUT1qQuwjeMtXVvpCUnQ2N0oqLTI4hF-lGNEFUx7BHLBg` (fresh board K scout) | `assets/quran/014_…` | 014 | windblown green grain field and storm clouds, 30.233 s | `assets/quran/014_al-baqarah_2-261_ali-jaber/SOURCE.md` |
 | user pin **1119214944936118859** (pin.it/512iBlso2) | `assets/quran/015_…` | 015 | train window looking out on green hills and a village | `assets/quran/015_al-baqarah_2-257_shuraim/SOURCE.md` |
+| generated plate `quiet-current.png` (SHA-256 `ed72b0e34800`) | `tools/renderers/slot009-v5-plugin/film/assets/` | 009 v5 | miniature-style green valley and stream; original AI-generated plate with Lemo-rendered slow motion | `film/CREDITS`, `film/assets/quiet-current.prompt.txt`, `metadata/009_…/post_v5.json` — reserved for Slot 009 v5; do not reuse as stock |
 
 ### Available in the repo, never used
 

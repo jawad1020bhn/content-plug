@@ -1,0 +1,7 @@
+Post description credits — not burned into the video.
+
+Visual: original AI-generated miniature-style green valley and stream, created for Slot 009 v5 with Arena's image-generation tool. The final prompt is archived at tools/renderers/slot009-v5-plugin/film/assets/quiet-current.prompt.txt. The generated image is animated with original Canvas code and rendered locally through Lemo Opuscar.
+Arabic and word timing: Quran Foundation QPC Hafs / reciter-9 data. English meaning: Saheeh International, Quran Foundation resource 20.
+Recitation: Mohamed Siddiq El-Minshawi, Murattal / Quran Foundation reciter 9. The AAC stream is copied bit-for-bit from v4. Quran Foundation terms apply; do not re-host or redistribute the recitation without permission.
+
+Human approval required before posting.
