@@ -1,0 +1,7 @@
+Visual artwork: original AI-generated miniature-style green valley and stream, created for Slot 009 v5 with Arena's image-generation tool. The final plate is an image-to-image refinement of an earlier generated iteration made for this reel. The final prompt is archived in `assets/quiet-current.prompt.txt`; the image tool did not provide model metadata. The image is locally animated and composited with original Canvas code in `src/main.js`.
+Rendering framework: Lemo Opuscar, pinned commit `439b98af08b04400f8fd8a8dd19cd773c0c96532`, used locally for headless Canvas-page rendering. No Lemo demo footage, story, timeline, image, music, or code is included in the film.
+Audio: the AAC recitation stream is copied bit-for-bit from Slot 009 v4, Mohamed Siddiq El-Minshawi, Murattal / Quran Foundation reciter 9; see `assets/quran/009_aal-e-imran_3-193-194_minshawi/SOURCE.md` and the Quran Foundation developer terms. Do not re-host or redistribute the recitation without the required permissions.
+Arabic verse text and word timing: Quran Foundation QPC Hafs / reciter-9 data already used by Slot 009 v4. English translation: Saheeh International (Quran Foundation resource 20), unchanged from v4. Existing attribution and rights notes remain in the Slot 009 source records.
+English and Arabic fonts, card animation, subtitles, layout and title: preserved from Slot 009 v4; the v5 change is only the rounded-popup background picture.
+
+Status: local review draft only. Not approved, uploaded, or published.
