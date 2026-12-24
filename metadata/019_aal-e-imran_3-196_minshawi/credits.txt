@@ -1,0 +1,9 @@
+POST-DESCRIPTION CREDIT — DRAFT; DO NOT POST UNTIL APPROVED
+
+Quran data/text and word-segment timing: Quran Foundation.
+Reciter: Mohamed Siddiq El-Minshawi (Murattal), source file at https://audio.qurancdn.com/Minshawi/Murattal/mp3/003196.mp3.
+Working English text: Saheeh International via QuranEnc english_saheeh. Exact edition/version/publisher attribution and reuse rights remain unverified.
+Arabic type: KFGQPC Uthmanic Hafs; external-use terms and required attribution pending review.
+English type: Cormorant Garamond (SIL OFL 1.1).
+
+Human text/audio review and all source-license checks remain required before posting or commercial use. Credits are not burned into the video.

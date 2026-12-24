@@ -1,6 +1,6 @@
 # Provenance — Slot 019: Aal-e-Imran 3:196
 
-**Status:** private local review draft. Attribution and reuse rights are not release-cleared. No MP4 has been rendered or uploaded.
+**Status:** repository-hosted review draft at `outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v1.mp4`; not approved for social posting. Attribution and reuse rights remain unverified. No social upload or post has occurred.
 
 ## Recitation
 

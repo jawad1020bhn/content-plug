@@ -1,0 +1,75 @@
+{
+  "status": "awaiting-human-review",
+  "approved_for_posting": false,
+  "human_reviewed": false,
+  "rights_clearance_complete": false,
+  "render": {
+    "tool": "HyperFrames",
+    "version": "0.10.10",
+    "quality": "looks / CRF 16",
+    "capture": "software browser GPU, screenshot capture",
+    "duration_s": 8.733333,
+    "fps": 30,
+    "frames": 262,
+    "resolution": "1080x1920",
+    "output": "outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v1.mp4",
+    "bytes": 1481089,
+    "sha256": "a31f5fb20fe0185441ba3134b8da1d8c7494cf36716691f50e64fae02fe558eb"
+  },
+  "checks": {
+    "subtitle_generation_strict": {
+      "passed": true,
+      "cue_count": 1,
+      "range": "3:196",
+      "start_s": 1.1,
+      "end_s": 8.11,
+      "cps": 12.3,
+      "arabic_source": "text_qpc_hafs"
+    },
+    "hyperframes_targeted": {
+      "passed": true,
+      "times_s": [0.3, 1.5, 4.5, 8.2],
+      "lint": true,
+      "runtime": true,
+      "layout": true,
+      "contrast": true,
+      "audio_source": true,
+      "craft_pass_enabled": false
+    },
+    "hyperframes_full_prior": {
+      "passed": true,
+      "warning": "line_unread heuristic treats the intentional 1.10-second opening hook as a short closing line"
+    },
+    "media_probe": {
+      "passed": true,
+      "video": "H.264, 1080x1920, 30/1 fps, 262 frames, 8.733333 s",
+      "audio": "AAC, 48 kHz, stereo, 8.733333 s"
+    },
+    "full_decode": true,
+    "output_volume_detect": {
+      "mean_dbfs": -20.0,
+      "sample_peak_dbfs": -1.2,
+      "human_listening": false
+    }
+  },
+  "human_review": {
+    "arabic_text": false,
+    "translation": false,
+    "audio_listening": false,
+    "timing_alignment": false,
+    "visual_motion": false
+  },
+  "rights": {
+    "audio": "unverified",
+    "translation_edition_and_reuse": "unverified",
+    "kfgqpc_font_external_use": "unverified"
+  },
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_report": "qa.json",
+    "qa_image": "qa.png",
+    "source_notes": "SOURCE.md"
+  }
+}

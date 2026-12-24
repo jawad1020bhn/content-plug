@@ -136,5 +136,5 @@ PY
   -vf "setpts=PTS+4.5/TB,ass=filename='$ASS_FILE':fontsdir='$FONT_DIR':shaping=1:alpha=1,format=rgba" \
   -frames:v 1 -update 1 "$CAPTION_LAYER"
 
-printf 'Private review assets prepared locally:\n  audio: %s\n  caption layer: %s\n  ASS source (ignored job): %s\n' "$AUDIO_LOCAL" "$CAPTION_LAYER" "$ASS_FILE"
+printf 'Local review inputs prepared:\n  audio: %s\n  caption layer: %s\n  ASS source (ignored job): %s\n' "$AUDIO_LOCAL" "$CAPTION_LAYER" "$ASS_FILE"
 printf 'No MP4 was rendered.\n'

@@ -1,6 +1,6 @@
 # SPEC — Slot 019: Aal-e-Imran 3:196
 
-**STATUS:** private local review draft; composition and storyboard not approved. No MP4 render or upload.
+**STATUS:** review MP4 is included in the repository under `outputs/`; composition/storyboard remain unapproved for posting. No social upload.
 
 **GOAL:** Let the viewer read the verse while an original, gently moving relief is revealed by a warm traveling light. This is a metaphor, not a literal scene or a claim about a real place.
 
