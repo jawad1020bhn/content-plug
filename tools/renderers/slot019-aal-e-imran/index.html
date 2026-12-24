@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Slot 019 — Aal-e-Imran 3:196 (private review)</title>
+    <!-- Motion.hero3d imports this same local ESM module. The direct import is declarative for the composition checker. -->
+    <script type="module">
+      import * as THREE from "./runtime/hero3d/vendor/three.module.js";
+      window.__slot019Three = THREE;
+    </script>
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond Light";
+        src: url("assets/fonts/CormorantGaramond-wght.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 300 700;
+        font-display: swap;
+      }
+
+      :root {
+        --sky-high: #d9d4c7;
+        --sky-mid: #c8c6b7;
+        --land-far: #a2a695;
+        --land-near: #626f61;
+        --hook-ink: #29362f;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        margin: 0;
+        overflow: hidden;
+        background: var(--sky-mid);
+      }
+
+      #main {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--hook-ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-high) 0%,
+          var(--sky-mid) 20%,
+          var(--land-far) 42%,
+          #829081 60%,
+          var(--land-near) 100%
+        );
+      }
+
+      #terrain {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 1080px;
+        height: 1920px;
+      }
+
+      .full-frame {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+
+      #hook {
+        z-index: 2;
+        pointer-events: none;
+        position: absolute;
+        top: 646px;
+        left: 120px;
+        display: flex;
+        width: 840px;
+        height: 140px;
+        align-items: center;
+        justify-content: center;
+        color: var(--hook-ink);
+        font-family: "Cormorant Garamond Light", Georgia, serif;
+        font-size: 100px;
+        font-weight: 300;
+        line-height: 1.12;
+        letter-spacing: -0.018em;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow: 0 2px 12px rgba(24, 30, 25, 0.28);
+      }
+
+      #caption-ink {
+        z-index: 3;
+        pointer-events: none;
+        display: block;
+        width: 1080px;
+        height: 1920px;
+        opacity: 0;
+        object-fit: contain;
+      }
+
+      #recitation {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      id="main"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8.733333"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="terrain" aria-hidden="true"></canvas>
+
+      <div
+        id="hook"
+        class="clip full-frame"
+        data-start="0"
+        data-duration="1.1"
+        data-track-index="0"
+        aria-label="Opening translation fragment"
+      >Be not deceived</div>
+
+      <img
+        id="caption-ink"
+        class="clip full-frame"
+        data-start="1.1"
+        data-duration="7.01"
+        data-track-index="1"
+        src="assets/captions/quran-3-196-libass-layer.png"
+        alt=""
+        aria-label="QPC Hafs Arabic, Saheeh International translation, and verse reference"
+        draggable="false"
+      />
+
+      <audio
+        id="recitation"
+        class="clip"
+        data-start="0"
+        data-duration="8.732875"
+        data-track-index="2"
+        data-volume="1"
+        preload="auto"
+        src="assets/audio/minshawi-3-196.mp3"
+      ></audio>
+    </main>
+
+    <script src="./runtime/vendor/gsap.min.js"></script>
+    <script src="./runtime/motion.js"></script>
+    <script>
+      const FPS = 30;
+      const DURATION = 262 / FPS;
+      const FRAMES = 262;
+      const M = Motion.film({ fps: FPS, duration: DURATION, width: 1080, height: 1920, clock: "smooth" });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = M.tl;
+
+      // Original deterministic height-field: the surface is fixed; only camera and directional light move.
+      function makeRelief(THREE, scene) {
+        const xSegments = 144;
+        const zSegments = 288;
+        const width = 30;
+        const depth = 48;
+        const positions = new Float32Array((xSegments + 1) * (zSegments + 1) * 3);
+        const colors = new Float32Array((xSegments + 1) * (zSegments + 1) * 3);
+        const low = new THREE.Color("#3e4a42");
+        const middle = new THREE.Color("#71806e");
+        const high = new THREE.Color("#b5aa8e");
+        const mix = new THREE.Color();
+        const clamp01 = (v) => Math.max(0, Math.min(1, v));
+        const smooth = (a, b, v) => {
+          const u = clamp01((v - a) / (b - a));
+          return u * u * (3 - 2 * u);
+        };
+        let p = 0;
+        for (let iz = 0; iz <= zSegments; iz++) {
+          const z = -30 + (iz / zSegments) * depth;
+          const farScale = 0.72 + 0.28 * smooth(-30, 8, z);
+          for (let ix = 0; ix <= xSegments; ix++) {
+            const x = -width / 2 + (ix / xSegments) * width;
+            const foldedX = x + 0.9 * Math.sin(z * 0.19) + 0.34 * Math.sin(z * 0.43 + x * 0.08);
+            const broadRidge = 0.66 * Math.sin(foldedX * 0.72 + z * 0.075);
+            const shoulder = 0.25 * Math.cos(foldedX * 1.47 - z * 0.11);
+            const fineFold = 0.11 * Math.sin(foldedX * 2.7 + z * 0.18);
+            const crossFold = 0.07 * Math.cos(x * 2.1 - z * 0.23);
+            const y = -0.38 + farScale * (broadRidge + shoulder + fineFold + crossFold);
+
+            positions[p] = x;
+            positions[p + 1] = y;
+            positions[p + 2] = z;
+
+            const elevation = clamp01((y + 1.14) / 2.05);
+            if (elevation < 0.58) mix.copy(low).lerp(middle, elevation / 0.58);
+            else mix.copy(middle).lerp(high, (elevation - 0.58) / 0.42);
+            colors[p] = mix.r;
+            colors[p + 1] = mix.g;
+            colors[p + 2] = mix.b;
+            p += 3;
+          }
+        }
+
+        const indices = [];
+        for (let iz = 0; iz < zSegments; iz++) {
+          for (let ix = 0; ix < xSegments; ix++) {
+            const a = iz * (xSegments + 1) + ix;
+            const b = a + 1;
+            const c = a + xSegments + 1;
+            const d = c + 1;
+            // Counter-clockwise from above; normals face the key light.
+            indices.push(a, c, b, b, c, d);
+          }
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        geometry.setIndex(indices);
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshPhysicalMaterial({
+          vertexColors: true,
+          roughness: 0.91,
+          metalness: 0.02,
+          sheen: 0.12,
+          sheenRoughness: 0.9,
+        });
+        const surface = new THREE.Mesh(geometry, material);
+        surface.name = "one continuous terrain surface";
+        const relief = new THREE.Group();
+        relief.add(surface);
+        scene.fog = new THREE.Fog(new THREE.Color("#c2c0b2"), 24, 56);
+        return { relief };
+      }
+
+      const hero = M.hero3d("#terrain", {
+        width: 1080,
+        height: 1920,
+        module: new URL("./runtime/hero3d/hero3d.js", document.baseURI).href,
+        pixelRatio: 1,
+        envMap: "room",
+        envIntensity: 0.72,
+        toneMapping: "neutral",
+        exposure: 1.02,
+        key: { position: [-7, 9, 10], intensity: 2.0, color: "#f4e5c9" },
+        rim: { position: [7, 5, -13], intensity: 0.55, color: "#c7d0c4" },
+        camera: { fov: 52, position: [0, 8.4, 16], target: [0, 1.2, -6] },
+        build: makeRelief,
+        state: (t, objects, { key }) => {
+          const cameraPosition = key(
+            t,
+            [
+              [0, [0, 8.4, 16]],
+              [4.5, [0.05, 7.7, 13.6], "glide"],
+              [DURATION, [0.16, 7.0, 11.8], "softInOut"],
+            ],
+          );
+          const keyPosition = key(
+            t,
+            [
+              [0, [-7, 9, 10]],
+              [4.5, [-0.4, 8.4, 7.2], "glide"],
+              [DURATION, [7.2, 7.0, 4.5], "softInOut"],
+            ],
+          );
+          return {
+            camera: { position: cameraPosition, target: [0, 1.05, -7], fov: 52 },
+            objects: { relief: { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 } },
+            keyPosition,
+            keyIntensity: 2.0,
+            rimIntensity: 0.55,
+            envIntensity: 0.72,
+          };
+        },
+      });
+
+      // The opening phrase clears before the first QF recitation cue. No sound effects or audio processing.
+      M.exit("#hook", { at: 29, frames: 4, ease: "accelExit", to: { y: -26 }, hide: true });
+
+      // This full, plain Arabic/English run is rendered from the QF-timed ASS file via libass.
+      // The 0.4 s fades here mirror the ASS cue; no word-by-word colour or machine captions.
+      M.kf(
+        "#caption-ink",
+        "opacity",
+        [
+          [33, 0],
+          [45, 1, "softLand"],
+          [231, 1, "cruise"],
+          [243, 0, "accelExit"],
+          [FRAMES, 0],
+        ],
+      );
+
+      M.mark(33, "word", "First QF word / recitation onset");
+      M.mark(135, "move", "The moving key crosses the stable relief");
+      M.mark(243, "exit", "Last QF word ends; natural source tail remains");
+
+      window.__ready = Motion.loaded().then(() => {
+        if (new URLSearchParams(location.search).has("selftest")) {
+          window.__slot019MotionTest = Motion.selfTest(M, { samples: 24 });
+        }
+      });
+    </script>
+  </body>
+</html>

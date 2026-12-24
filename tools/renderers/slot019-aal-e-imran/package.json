@@ -1,0 +1,12 @@
+{
+  "name": "slot019-aal-e-imran",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-review": "bash ./prepare-local-review.sh",
+    "preview": "node ../../../plug-ins/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs preview --background",
+    "check": "node ../../../plug-ins/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs check --json",
+    "snapshot": "node ../../../plug-ins/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs snapshot",
+    "render": "node ../../../plug-ins/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs render"
+  }
+}
