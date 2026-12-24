@@ -54,7 +54,7 @@ node "$HF" lint --json           # machine-readable output for CI
 node "$HF" docs <topic>           # local reference docs
 ```
 
-This is a private review draft. Do not publish or upload it.
+The MP4 is included at `outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v1.mp4` as an unapproved review draft in a public repository. Repository inclusion makes it publicly accessible; human text/audio review and source-rights verification remain open. Do not treat this as social-post approval or as rights clearance.
 
 > **Agents must use `npx hyperframes preview --background` for Studio handoff.** It opens
 > Studio the first time for this folder; after that, give the person the link. Do not rely

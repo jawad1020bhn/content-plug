@@ -4,7 +4,7 @@
 **Reciter/source:** Mohamed Siddiq El-Minshawi, Murattal; exact local file and QF timing records are documented in `SOURCES.md`.
 **Text:** Quran Foundation `text_qpc_hafs`; working English text from QuranEnc `english_saheeh`. Exact English edition/version/publisher attribution and rights remain unverified.
 **Audio:** local source MP3 only, no authored processing or added sound. No narration, music, or SFX.
-**Status:** a local composition scaffold and four review stills exist; script/storyboard approval and audio/text/rights checks remain pending. No MP4 preview or delivery render has been made.
+**Status:** a repository-hosted review MP4 and four stills exist; script/storyboard approval and audio/text/rights checks remain pending. No social post or external upload has occurred.
 
 ## PAGE
 
@@ -54,4 +54,4 @@ QF word segments are metadata for the exact local `00319196.mp3` file. The draft
 2. Qualified human review of Quran text/diacritics and translation.
 3. Independent listening/alignment review of the Minshawi source and QF word markers.
 4. Verify translation edition/attribution, audio permission, source credit, and font reuse terms.
-5. Only after those approvals, make a short local MP4 preview and request separate preview approval. No posting or upload.
+5. The review MP4 is already included in `outputs/`. It is not approved for social posting; verify the required text/audio reviews and rights before any external promotion.

@@ -1,0 +1,104 @@
+{
+  "series": "quran",
+  "slot": "019",
+  "slug": "019_aal-e-imran_3-196_minshawi",
+  "version": "v1",
+  "status": "awaiting-approval",
+  "approved": false,
+  "published": false,
+  "file": "outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v1.mp4",
+  "title": "Be Not Deceived | Surah Aal-e-Imran 3:196 | Minshawi",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 8.733333,
+  "audio_duration_s": 8.733333,
+  "source_audio_duration_s": 8.732875,
+  "video_frames": 262,
+  "video_duration_s": 8.733333,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "bytes": 1481089,
+  "sha256": "a31f5fb20fe0185441ba3134b8da1d8c7494cf36716691f50e64fae02fe558eb",
+  "credits_never_burned": true,
+  "surah": {
+    "name": "Aal-e-Imran",
+    "number": 3,
+    "ayah_range": "196"
+  },
+  "reciter": {
+    "name": "Mohamed Siddiq El-Minshawi",
+    "short_name": "Minshawi",
+    "qf_id": 9,
+    "style": "Murattal"
+  },
+  "translation": {
+    "working_label": "Saheeh International via QuranEnc english_saheeh",
+    "resource_id": "english_saheeh",
+    "exact_edition": "unverified",
+    "publisher_version_attribution": "unverified",
+    "reuse_rights_verified": false,
+    "source": "https://quranenc.com/api/v1/translation/aya/english_saheeh/3/196?without_footnotes_symbols=1"
+  },
+  "background": {
+    "type": "original deterministic procedural height-field relief",
+    "implementation": "tools/renderers/slot019-aal-e-imran/index.html",
+    "external_footage": false,
+    "real_place_depicted": false
+  },
+  "audio": {
+    "source": "https://audio.qurancdn.com/Minshawi/Murattal/mp3/003196.mp3",
+    "local_source_path": "assets/quran/009_aal-e-imran_3-193-194_minshawi/00319196.mp3",
+    "source_window_s": [
+      0.0,
+      8.732875
+    ],
+    "source_sha256": "c477d44f0566ebd9df3f31412463c20051e71678b8709f1744ef883abeca6218",
+    "authored_processing": "none; HyperFrames AAC mix at 48 kHz stereo",
+    "human_listening_reviewed": false,
+    "redistribution_rights_verified": false
+  },
+  "motion": {
+    "concept": "One continuous procedural relief; warm directional light travels across it while the camera makes a restrained push.",
+    "hook": "Be not deceived",
+    "hook_window_s": [
+      0.0,
+      1.1
+    ],
+    "caption_beats": [
+      [
+        1.1,
+        8.11
+      ]
+    ],
+    "ayah_spans": [
+      [
+        "3:196",
+        1.1,
+        8.11
+      ]
+    ],
+    "qf_word_markers": 7,
+    "caption_style": "One full Arabic RTL run and one complete English sentence; no word-by-word karaoke."
+  },
+  "qa": {
+    "report": "qa.json",
+    "image": "qa.png",
+    "all_gates_pass": false,
+    "machine_checks_pass": true,
+    "human_reviewed": false,
+    "approved_for_posting": false,
+    "rights_clearance_complete": false
+  },
+  "duration_note": "Full MP3 source retained; picture/AAC mix is 262 frames at 30 fps (8.733333 s). QF cue is 1.10–8.11 s. No human listening/alignment review has been completed.",
+  "attachments": {
+    "caption": "caption.txt",
+    "credits": "credits.txt",
+    "poster": "poster.png",
+    "qa_report": "qa.json",
+    "qa_image": "qa.png",
+    "source_notes": "SOURCE.md"
+  }
+}

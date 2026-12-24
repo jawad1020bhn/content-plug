@@ -53,6 +53,7 @@ One catalog row per distinct cut, selected by highest numeric version, except **
 | 015 | `quran-015_al-baqarah_2-257_shuraim_en_1080x1920_v2.mp4` | Al-Baqarah 2:257 | Sheikh Saud Ash-Shuraim | en | 25.50 s | 9.1 MB | `165f89838d84` | **review-ready** — Instagram cut with a first-frame title, recitation-timed edge motion, and identical v1 audio |
 | 016 | `quran-016_ad-duha_93-6-11_yasser-ad-dussary_en_1080x1920_v3.mp4` | Ad-Duha 93:6–11 | Sheikh Yasser Al-Dosari | en | 33.70 s | 19.8 MB | `dd72c7fde471` | **awaiting approval** — “A Route of Care,” original Lemo Opuscar Tabletop App Flythrough; no footage |
 | 018 | `quran-018_aal-e-imran_3-195_minshawi_en_1080x1920_v1.mp4` | Aal-e-Imran 3:195 | Mohamed Siddiq El-Minshawi | en | 64.47 s | 26.2 MB | `8ebb53bf55e6` | **awaiting human review** — simple Slot 009 v4 card; Rowwad translation; not approved or posted |
+| 019 | `quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v1.mp4` | Aal-e-Imran 3:196 | Mohamed Siddiq El-Minshawi | en | 8.73 s | 1.5 MB | `a31f5fb20fe0` | **repository review draft; awaiting human review and rights verification** — procedural relief; Saheeh International via QuranEnc `english_saheeh` (edition/rights unverified); not approved or posted |
 
 Also present: `metadata/<slot>/` with caption, credit, post, poster, and QA files. Versioned revisions may use `caption_vN.txt`, `credits_vN.txt`, `post_vN.json`, `poster_vN.png`, and `qa_vN.png` so earlier approval records remain intact.
 
