@@ -1,0 +1,19 @@
+REVIEW DRAFT — NOT APPROVED FOR SOCIAL POSTING
+
+Aal-e-Imran 3:196
+Arabic source: Quran Foundation QPC Hafs working text; qualified verification pending.
+English source text, reproduced verbatim from QuranEnc key english_saheeh:
+“Be not deceived by the [uninhibited] movement of the disbelievers throughout the land.”
+
+Aal-e-Imran 3:197
+Arabic source: Quran Foundation QPC Hafs working text; qualified verification pending.
+English source text, reproduced verbatim from QuranEnc key english_saheeh:
+“[It is but] a small enjoyment; then their [final] refuge is Hell, and wretched is the resting place.”
+
+QuranEnc listing: version 1.1.2, last updated 2025-06-24; listing title “English Translation - Noor International Center,” described as issued by Noor International Center. The QuranEnc text, brackets, and punctuation are preserved. Underlying printed edition and full rights-holder clearance remain unverified; human Quran/translation review is pending.
+
+Source records: https://quranenc.com/api/v1/translation/aya/english_saheeh/3/196?without_footnotes_symbols=1
+https://quranenc.com/api/v1/translation/aya/english_saheeh/3/197?without_footnotes_symbols=1
+https://quranenc.com/api/v1/translations/list/en?localization=en
+
+No human audio listening/alignment review is complete. Do not post or promote this draft.

@@ -3,15 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Slot 019 — Aal-e-Imran 3:196 (review draft)</title>
-    <!-- Motion.hero3d imports this same local ESM module. The direct import is declarative for the composition checker. -->
-    <script type="module">
-      import * as THREE from "./runtime/hero3d/vendor/three.module.js";
-      window.__slot019Three = THREE;
-    </script>
+    <title>Slot 019 v2 — Aal-e-Imran 3:196–197 (review draft)</title>
     <style>
       @font-face {
-        font-family: "Cormorant Garamond Light";
+        font-family: "Cormorant Garamond";
         src: url("assets/fonts/CormorantGaramond-wght.ttf") format("truetype");
         font-style: normal;
         font-weight: 300 700;
@@ -19,11 +14,12 @@
       }
 
       :root {
-        --sky-high: #d9d4c7;
-        --sky-mid: #c8c6b7;
-        --land-far: #a2a695;
-        --land-near: #626f61;
-        --hook-ink: #29362f;
+        --sky-high: #eee8dc;
+        --sky-mid: #c8c8b9;
+        --land-far: #84917d;
+        --land-near: #293a31;
+        --ink: #26352d;
+        --brass: #c9a86f;
       }
 
       *,
@@ -47,13 +43,14 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        color: var(--hook-ink);
+        color: var(--ink);
         background: linear-gradient(
           180deg,
           var(--sky-high) 0%,
-          var(--sky-mid) 20%,
-          var(--land-far) 42%,
-          #829081 60%,
+          #ded9cb 20%,
+          var(--sky-mid) 36%,
+          var(--land-far) 54%,
+          #5e705e 73%,
           var(--land-near) 100%
         );
       }
@@ -61,51 +58,100 @@
       #terrain {
         position: absolute;
         inset: 0;
+        z-index: 1;
         display: block;
         width: 1080px;
         height: 1920px;
       }
 
-      .full-frame {
+      #atmosphere {
         position: absolute;
         inset: 0;
-        width: 1080px;
-        height: 1920px;
+        z-index: 2;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(239, 231, 214, 0.16) 0%, rgba(228, 218, 198, 0.02) 35%, rgba(13, 24, 18, 0.12) 100%),
+          radial-gradient(ellipse at 50% 54%, transparent 36%, rgba(18, 27, 21, 0.22) 100%);
+      }
+
+      #eyebrow,
+      #hook,
+      #closing-ref {
+        position: absolute;
+        z-index: 4;
+        pointer-events: none;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        text-align: center;
+      }
+
+      #eyebrow {
+        top: 304px;
+        left: 110px;
+        width: 860px;
+        color: rgba(38, 53, 45, 0.76);
+        font-size: 28px;
+        font-weight: 400;
+        letter-spacing: 0.22em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        text-shadow: 0 1px 7px rgba(239, 231, 214, 0.35);
+      }
+
+      #eyebrow::after {
+        position: absolute;
+        top: 64px;
+        left: 385px;
+        width: 90px;
+        height: 2px;
+        content: "";
+        background: linear-gradient(90deg, transparent, var(--brass), transparent);
       }
 
       #hook {
-        z-index: 2;
-        pointer-events: none;
-        position: absolute;
-        top: 646px;
-        left: 120px;
+        top: 690px;
+        left: 110px;
         display: flex;
-        width: 840px;
-        height: 140px;
+        width: 860px;
+        height: 150px;
         align-items: center;
         justify-content: center;
-        color: var(--hook-ink);
-        font-family: "Cormorant Garamond Light", Georgia, serif;
+        color: var(--ink);
         font-size: 100px;
         font-weight: 300;
-        line-height: 1.12;
-        letter-spacing: -0.018em;
-        text-align: center;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        text-shadow: 0 3px 22px rgba(239, 231, 214, 0.72), 0 1px 2px rgba(17, 28, 21, 0.18);
         white-space: nowrap;
-        text-shadow: 0 2px 12px rgba(24, 30, 25, 0.28);
       }
 
-      #caption-ink {
-        z-index: 3;
-        pointer-events: none;
+      #caption-196,
+      #caption-197 {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
         display: block;
         width: 1080px;
         height: 1920px;
-        opacity: 0;
         object-fit: contain;
+        opacity: 0;
+        pointer-events: none;
       }
 
-      #recitation {
+      #closing-ref {
+        bottom: 700px;
+        left: 140px;
+        z-index: 5;
+        width: 800px;
+        color: rgba(255, 247, 227, 0.98);
+        font-size: 36px;
+        font-weight: 400;
+        letter-spacing: 0.16em;
+        opacity: 0;
+        text-shadow: 0 2px 12px rgba(13, 22, 17, 0.42);
+      }
+
+      #recitation-196,
+      #recitation-197 {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -120,42 +166,68 @@
       id="main"
       data-composition-id="main"
       data-start="0"
-      data-duration="8.733333"
+      data-duration="24.5"
       data-width="1080"
       data-height="1920"
+      data-fps="30"
     >
-      <canvas id="terrain" aria-hidden="true"></canvas>
+      <canvas id="terrain" aria-hidden="true" data-layout-allow-overflow></canvas>
+      <div id="atmosphere" aria-hidden="true"></div>
 
+      <div id="eyebrow" class="clip" data-start="0" data-duration="24.5">
+        Aal-e-Imran · 3:196–197
+      </div>
       <div
         id="hook"
-        class="clip full-frame"
+        class="clip"
         data-start="0"
-        data-duration="1.1"
-        data-track-index="0"
+        data-duration="2.2"
         aria-label="Opening translation fragment"
       >Be not deceived</div>
 
       <img
-        id="caption-ink"
-        class="clip full-frame"
-        data-start="1.1"
+        id="caption-196"
+        class="clip"
+        data-start="3.3"
         data-duration="7.01"
-        data-track-index="1"
-        src="assets/captions/quran-3-196-libass-layer.png"
+        src="assets/captions/quran-3-196-v2.png"
         alt=""
-        aria-label="QPC Hafs Arabic, Saheeh International translation, and verse reference"
+        aria-label="Aal-e-Imran 3:196, Arabic and English draft caption"
         draggable="false"
       />
+      <img
+        id="caption-197"
+        class="clip"
+        data-start="11.632875"
+        data-duration="10.12"
+        src="assets/captions/quran-3-197-v2.png"
+        alt=""
+        aria-label="Aal-e-Imran 3:197, Arabic and English draft caption"
+        draggable="false"
+      />
+      <div id="closing-ref" class="clip" data-start="22.05" data-duration="2.45">
+        Aal-e-Imran · 3:196–197
+      </div>
 
       <audio
-        id="recitation"
+        id="recitation-196"
         class="clip"
-        data-start="0"
+        data-start="2.2"
         data-duration="8.732875"
         data-track-index="2"
         data-volume="1"
         preload="auto"
         src="assets/audio/minshawi-3-196.mp3"
+      ></audio>
+      <audio
+        id="recitation-197"
+        class="clip"
+        data-start="10.932875"
+        data-duration="11.2145"
+        data-track-index="2"
+        data-volume="1"
+        preload="auto"
+        src="assets/audio/minshawi-3-197.mp3"
       ></audio>
     </main>
 
@@ -163,49 +235,66 @@
     <script src="./runtime/motion.js"></script>
     <script>
       const FPS = 30;
-      const DURATION = 262 / FPS;
-      const FRAMES = 262;
+      const FRAMES = 735;
+      const DURATION = FRAMES / FPS;
+      const INTRO = 2.2;
+      const FIRST_AUDIO = 8.732875;
+      const CUE_196_START = INTRO + 1.1;
+      const CUE_196_END = INTRO + 8.11;
+      const CUE_197_START = INTRO + FIRST_AUDIO + 0.7;
+      const CUE_197_END = INTRO + FIRST_AUDIO + 10.82;
       const M = Motion.film({ fps: FPS, duration: DURATION, width: 1080, height: 1920, clock: "smooth" });
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = M.tl;
 
-      // Original deterministic height-field: the surface is fixed; only camera and directional light move.
-      function makeRelief(THREE, scene) {
-        const xSegments = 144;
-        const zSegments = 288;
-        const width = 30;
-        const depth = 48;
+      const clamp01 = (value) => Math.max(0, Math.min(1, value));
+      const smoothStep = (a, b, value) => {
+        const x = clamp01((value - a) / (b - a));
+        return x * x * (3 - 2 * x);
+      };
+
+      // A single original height-field: its broad folded ridges catch a travelling warm light.
+      const terrainHeight = (x, z) => {
+        const farScale = 0.58 + 0.42 * smoothStep(-36, 9, z);
+        const foldedX = x + 1.45 * Math.sin(z * 0.16) + 0.5 * Math.sin(z * 0.37 + x * 0.06);
+        const broadRidge = 1.08 * Math.sin(foldedX * 0.42 + z * 0.055);
+        const shoulder = 0.48 * Math.cos(foldedX * 0.9 - z * 0.095);
+        const fineFold = 0.18 * Math.sin(foldedX * 1.9 + z * 0.15);
+        const crossFold = 0.12 * Math.cos(x * 0.78 - z * 0.16);
+        const valley = -0.42 * Math.exp(-Math.pow((x - 1.7 * Math.sin(z * 0.08)) / 3.7, 2));
+        return -0.42 + farScale * (broadRidge + shoulder + fineFold + crossFold + valley);
+      };
+
+      const TRAIL_SEGMENTS = 240;
+      const TRAIL_RADIAL_SEGMENTS = 8;
+      const TRAIL_INDEXES_PER_SEGMENT = TRAIL_RADIAL_SEGMENTS * 6;
+      let trailCurve = null;
+
+      function makeRelief(Three, scene) {
+        const xSegments = 180;
+        const zSegments = 360;
+        const width = 56;
+        const depth = 60;
         const positions = new Float32Array((xSegments + 1) * (zSegments + 1) * 3);
         const colors = new Float32Array((xSegments + 1) * (zSegments + 1) * 3);
-        const low = new THREE.Color("#3e4a42");
-        const middle = new THREE.Color("#71806e");
-        const high = new THREE.Color("#b5aa8e");
-        const mix = new THREE.Color();
-        const clamp01 = (v) => Math.max(0, Math.min(1, v));
-        const smooth = (a, b, v) => {
-          const u = clamp01((v - a) / (b - a));
-          return u * u * (3 - 2 * u);
-        };
+        const low = new Three.Color("#24352d");
+        const middle = new Three.Color("#667662");
+        const high = new Three.Color("#c1ad7e");
+        const mix = new Three.Color();
         let p = 0;
+
         for (let iz = 0; iz <= zSegments; iz++) {
-          const z = -30 + (iz / zSegments) * depth;
-          const farScale = 0.72 + 0.28 * smooth(-30, 8, z);
+          const z = -36 + (iz / zSegments) * depth;
           for (let ix = 0; ix <= xSegments; ix++) {
             const x = -width / 2 + (ix / xSegments) * width;
-            const foldedX = x + 0.9 * Math.sin(z * 0.19) + 0.34 * Math.sin(z * 0.43 + x * 0.08);
-            const broadRidge = 0.66 * Math.sin(foldedX * 0.72 + z * 0.075);
-            const shoulder = 0.25 * Math.cos(foldedX * 1.47 - z * 0.11);
-            const fineFold = 0.11 * Math.sin(foldedX * 2.7 + z * 0.18);
-            const crossFold = 0.07 * Math.cos(x * 2.1 - z * 0.23);
-            const y = -0.38 + farScale * (broadRidge + shoulder + fineFold + crossFold);
-
+            const y = terrainHeight(x, z);
             positions[p] = x;
             positions[p + 1] = y;
             positions[p + 2] = z;
 
-            const elevation = clamp01((y + 1.14) / 2.05);
-            if (elevation < 0.58) mix.copy(low).lerp(middle, elevation / 0.58);
-            else mix.copy(middle).lerp(high, (elevation - 0.58) / 0.42);
+            const elevation = clamp01((y + 1.95) / 3.25);
+            if (elevation < 0.6) mix.copy(low).lerp(middle, elevation / 0.6);
+            else mix.copy(middle).lerp(high, (elevation - 0.6) / 0.4);
             colors[p] = mix.r;
             colors[p + 1] = mix.g;
             colors[p + 2] = mix.b;
@@ -213,37 +302,77 @@
           }
         }
 
-        const indices = [];
+        const indexes = [];
         for (let iz = 0; iz < zSegments; iz++) {
           for (let ix = 0; ix < xSegments; ix++) {
             const a = iz * (xSegments + 1) + ix;
             const b = a + 1;
             const c = a + xSegments + 1;
             const d = c + 1;
-            // Counter-clockwise from above; normals face the key light.
-            indices.push(a, c, b, b, c, d);
+            indexes.push(a, c, b, b, c, d);
           }
         }
 
-        const geometry = new THREE.BufferGeometry();
-        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-        geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-        geometry.setIndex(indices);
+        const geometry = new Three.BufferGeometry();
+        geometry.setAttribute("position", new Three.BufferAttribute(positions, 3));
+        geometry.setAttribute("color", new Three.BufferAttribute(colors, 3));
+        geometry.setIndex(indexes);
         geometry.computeVertexNormals();
 
-        const material = new THREE.MeshPhysicalMaterial({
-          vertexColors: true,
-          roughness: 0.91,
-          metalness: 0.02,
-          sheen: 0.12,
-          sheenRoughness: 0.9,
-        });
-        const surface = new THREE.Mesh(geometry, material);
-        surface.name = "one continuous terrain surface";
-        const relief = new THREE.Group();
+        const surface = new Three.Mesh(
+          geometry,
+          new Three.MeshPhysicalMaterial({
+            vertexColors: true,
+            roughness: 0.9,
+            metalness: 0.01,
+            sheen: 0.16,
+            sheenRoughness: 0.88,
+          }),
+        );
+        surface.name = "single continuous folded terrain";
+        const relief = new Three.Group();
         relief.add(surface);
-        scene.fog = new THREE.Fog(new THREE.Color("#c2c0b2"), 24, 56);
-        return { relief };
+        scene.fog = new Three.Fog(new Three.Color("#c8c4b5"), 30, 74);
+
+        const points = [];
+        for (let i = 0; i <= TRAIL_SEGMENTS; i++) {
+          const u = i / TRAIL_SEGMENTS;
+          const x = -5 + 22 * u;
+          const z = 4 - 39 * u + 2.4 * Math.sin(Math.PI * 2 * u);
+          points.push(new Three.Vector3(x, terrainHeight(x, z) + 0.12, z));
+        }
+        trailCurve = new Three.CatmullRomCurve3(points, false, "catmullrom", 0.16);
+        const trailGeometry = new Three.TubeGeometry(
+          trailCurve,
+          TRAIL_SEGMENTS,
+          0.05,
+          TRAIL_RADIAL_SEGMENTS,
+          false,
+        );
+        trailGeometry.setDrawRange(0, 0);
+        const trail = new Three.Mesh(
+          trailGeometry,
+          new Three.MeshBasicMaterial({
+            color: "#e2bf7d",
+            transparent: true,
+            opacity: 0.86,
+            depthWrite: false,
+            toneMapped: false,
+          }),
+        );
+        trail.name = "warm moving glint across the land";
+        trail.renderOrder = 2;
+
+        const beacon = new Three.Mesh(
+          new Three.SphereGeometry(0.17, 18, 14),
+          new Three.MeshBasicMaterial({ color: "#fff0cf", toneMapped: false }),
+        );
+        beacon.name = "travelling light point";
+        const beaconLight = new Three.PointLight("#e2bf7d", 1.4, 4.2, 1.8);
+        beacon.add(beaconLight);
+        beacon.visible = false;
+
+        return { relief, trail, beacon };
       }
 
       const hero = M.hero3d("#terrain", {
@@ -252,65 +381,112 @@
         module: new URL("./runtime/hero3d/hero3d.js", document.baseURI).href,
         pixelRatio: 1,
         envMap: "room",
-        envIntensity: 0.72,
+        envIntensity: 0.58,
         toneMapping: "neutral",
-        exposure: 1.02,
-        key: { position: [-7, 9, 10], intensity: 2.0, color: "#f4e5c9" },
-        rim: { position: [7, 5, -13], intensity: 0.55, color: "#c7d0c4" },
-        camera: { fov: 52, position: [0, 8.4, 16], target: [0, 1.2, -6] },
+        exposure: 1.0,
+        key: { position: [-14, 11, 13], intensity: 2.7, color: "#f7dfad" },
+        rim: { position: [9, 7, -18], intensity: 0.72, color: "#bfcec0" },
+        camera: { fov: 48, position: [0, 12, 28], target: [0, 1, -8] },
         build: makeRelief,
         state: (t, objects, { key }) => {
-          const cameraPosition = key(
-            t,
-            [
-              [0, [0, 8.4, 16]],
-              [4.5, [0.05, 7.7, 13.6], "glide"],
-              [DURATION, [0.16, 7.0, 11.8], "softInOut"],
-            ],
-          );
-          const keyPosition = key(
-            t,
-            [
-              [0, [-7, 9, 10]],
-              [4.5, [-0.4, 8.4, 7.2], "glide"],
-              [DURATION, [7.2, 7.0, 4.5], "softInOut"],
-            ],
-          );
+          const cameraPosition = key(t, [
+            [0, [0, 12, 28]],
+            [2.2, [0, 8.8, 20], "glide"],
+            [10.7, [-8.5, 6.4, 14], "softInOut"],
+            [16.3, [2.6, 4.7, 9], "glide"],
+            [21.9, [7.4, 6.1, 15], "softInOut"],
+            [24.5, [0, 10.4, 27], "glide"],
+          ]);
+          const cameraTarget = key(t, [
+            [0, [0, 1, -8]],
+            [2.2, [0, 0.8, -7]],
+            [10.7, [-1.6, 0.2, -10], "softInOut"],
+            [16.3, [0.5, 0.0, -13], "glide"],
+            [21.9, [1.2, 0.3, -9], "softInOut"],
+            [24.5, [0, 1, -8], "glide"],
+          ]);
+          const keyPosition = key(t, [
+            [0, [-18, 10, 14]],
+            [3.3, [-12, 10, 9], "glide"],
+            [10.7, [-1, 10, 2], "softInOut"],
+            [16.3, [8, 10, -3], "glide"],
+            [21.9, [18, 9, -12], "softInOut"],
+            [24.5, [20, 11, -15], "glide"],
+          ]);
+
+          const progress = smoothStep(3.25, 21.65, t);
+          const visibleIndexCount = Math.floor(progress * TRAIL_SEGMENTS) * TRAIL_INDEXES_PER_SEGMENT;
+          const trailFade = 1 - smoothStep(21.55, 23.35, t);
+          if (objects.trail) {
+            objects.trail.geometry.setDrawRange(0, visibleIndexCount);
+            objects.trail.material.opacity = 0.86 * trailFade;
+          }
+          const beaconPosition = trailCurve ? trailCurve.getPointAt(progress).toArray() : [0, 0, 0];
+          const beaconScale = 0.9 + 0.1 * Math.sin(t * 3.1);
+
           return {
-            camera: { position: cameraPosition, target: [0, 1.05, -7], fov: 52 },
-            objects: { relief: { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 } },
+            camera: { position: cameraPosition, target: cameraTarget, fov: 48 },
+            objects: {
+              relief: { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 },
+              beacon: {
+                position: beaconPosition,
+                scale: beaconScale,
+                visible: t >= 3.25 && t <= 22.25,
+              },
+            },
             keyPosition,
-            keyIntensity: 2.0,
-            rimIntensity: 0.55,
-            envIntensity: 0.72,
+            keyIntensity: 2.7,
+            rimIntensity: 0.72,
+            envIntensity: 0.58,
           };
         },
       });
 
-      // The opening phrase clears before the first QF recitation cue. No sound effects or audio processing.
-      M.exit("#hook", { at: 29, frames: 4, ease: "accelExit", to: { y: -26 }, hide: true });
+      // Bring the hook in, then let the two complete ayat take the full typographic frame.
+      M.enter("#hook", {
+        at: 0,
+        frames: 18,
+        ease: "softLand",
+        from: { y: 34, opacity: 0, scale: 0.97 },
+      });
+      M.exit("#hook", { at: 49, frames: 17, ease: "accelExit", to: { y: -18 }, hide: true });
 
-      // This full, plain Arabic/English run is rendered from the QF-timed ASS file via libass.
-      // The 0.4 s fades here mirror the ASS cue; no word-by-word colour or machine captions.
-      M.kf(
-        "#caption-ink",
-        "opacity",
-        [
-          [33, 0],
-          [45, 1, "softLand"],
-          [231, 1, "cruise"],
-          [243, 0, "accelExit"],
-          [FRAMES, 0],
-        ],
-      );
+      const f196Start = Math.round(CUE_196_START * FPS);
+      const f196End = Math.round(CUE_196_END * FPS);
+      const f197Start = Math.round(CUE_197_START * FPS);
+      const f197End = Math.round(CUE_197_END * FPS);
+      M.kf("#caption-196", "opacity", [
+        [0, 0],
+        [f196Start, 0],
+        [f196Start + 12, 1, "softLand"],
+        [f196End - 12, 1, "cruise"],
+        [f196End, 0, "accelExit"],
+        [FRAMES, 0],
+      ]);
+      M.kf("#caption-197", "opacity", [
+        [0, 0],
+        [f197Start, 0],
+        [f197Start + 12, 1, "softLand"],
+        [f197End - 12, 1, "cruise"],
+        [f197End, 0, "accelExit"],
+        [FRAMES, 0],
+      ]);
+      M.enter("#closing-ref", {
+        at: Math.round(22.05 * FPS),
+        frames: 18,
+        ease: "softLand",
+        from: { y: 18, opacity: 0 },
+      });
 
-      M.mark(33, "word", "First QF word / recitation onset");
-      M.mark(135, "move", "The moving key crosses the stable relief");
-      M.mark(243, "exit", "Last QF word ends; natural source tail remains");
+      M.mark(0, "opening", "Be not deceived");
+      M.mark(f196Start, "verse", "Aal-e-Imran 3:196 begins");
+      M.mark(Math.round(CUE_197_START * FPS), "verse", "Aal-e-Imran 3:197 begins");
+      M.mark(Math.round(21.65 * FPS), "move", "The warm glint reaches the far ridge and fades");
+      M.mark(Math.round(22.05 * FPS), "resolve", "Quiet wide view / verse reference");
 
       window.__ready = Motion.loaded().then(() => {
         if (new URLSearchParams(location.search).has("selftest")) {
-          window.__slot019MotionTest = Motion.selfTest(M, { samples: 24 });
+          window.__slot019MotionTest = Motion.selfTest(M, { samples: 32 });
         }
       });
     </script>

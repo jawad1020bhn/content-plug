@@ -1,0 +1,128 @@
+{
+  "status": "awaiting-human-review",
+  "approved_for_posting": false,
+  "published": false,
+  "published_scope": "external distribution/social release; public source-repository availability is recorded separately",
+  "public_repository_publication": {
+    "authorized_by_user": true,
+    "repository_visibility": "public",
+    "public_after_push_to_branch_and_pr": true,
+    "public_main_merge_requested": true,
+    "social_posting_or_promotion_authorized": false,
+    "human_review_and_rights_gates_cleared": false
+  },
+  "external_promotion_authorized": false,
+  "human_reviewed": false,
+  "render": {
+    "tool": "HyperFrames",
+    "version": "0.10.69",
+    "quality": "looks / CRF 16",
+    "capture": "screenshot capture, software GPU, one worker, low-memory mode",
+    "duration_s": 24.5,
+    "fps": 30,
+    "frames": 735,
+    "resolution": "1080x1920",
+    "output": "outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v2.mp4",
+    "bytes": 13689860,
+    "sha256": "9c3910613c5c34c287822d628f0f8f4b1e29e6c10e8eef2fb67c39d6e4c32ffd",
+    "non_blocking_render_warnings": [
+      "Chrome could not run fc-list to count available fonts; glyphs were present in the captured review frames.",
+      "Software WebGL reported GPU stalls during ReadPixels; render completed."
+    ]
+  },
+  "caption_generation": {
+    "passed": true,
+    "strict": true,
+    "cue_count": 2,
+    "range": "3:196–197",
+    "cues": [
+      {
+        "verse_key": "3:196",
+        "start_s": 3.3,
+        "end_s": 10.31,
+        "cps": 12.3,
+        "arabic_source": "text_qpc_hafs"
+      },
+      {
+        "verse_key": "3:197",
+        "start_s": 11.632875,
+        "end_s": 21.752875,
+        "cps": 9.9,
+        "arabic_source": "text_qpc_hafs"
+      }
+    ],
+    "translation_text_matches_quranenc_api": true,
+    "translation_source_key": "english_saheeh",
+    "translation_source_version": "1.1.2",
+    "human_text_review": false,
+    "human_alignment_review": false
+  },
+  "hyperframes_check": {
+    "passed": true,
+    "version": "0.10.69",
+    "report_id": "ad7cf685-1ca3-464f-b9ba-71c46ba8b241",
+    "revision": "e5c472e1-1dd5-43cd-91f2-067368988fb5",
+    "no_cache": true,
+    "samples_s": [0.8, 2.6, 4.8, 10.6, 12.5, 17.5, 22.8, 23.7],
+    "lint": {
+      "passed": true,
+      "errors": 0,
+      "warnings": 2,
+      "warning_codes": [
+        "composition_file_too_large",
+        "timeline_track_too_dense"
+      ],
+      "requestanimationframe_staticguard_error": false
+    },
+    "runtime": true,
+    "layout": true,
+    "layout_findings": 0,
+    "contrast": true,
+    "contrast_samples_checked": 7,
+    "contrast_samples_passed": 7,
+    "audio_source_check": true,
+    "craft_pass_enabled": false
+  },
+  "media_probe": {
+    "passed": true,
+    "video": "H.264, 1080x1920, 30/1 fps, 735 frames, 24.500000 s",
+    "audio": "AAC, 48 kHz, stereo, 24.500000 s"
+  },
+  "full_decode": true,
+  "output_volume_detect": {
+    "mean_dbfs": -22.3,
+    "sample_peak_dbfs": -1.2,
+    "machine_check_only": true,
+    "human_listening": false
+  },
+  "visual_review": {
+    "qa_sheet": "qa_v2.png",
+    "poster": "poster_v2.png",
+    "still_samples_s": [0.8, 2.6, 4.8, 10.6, 12.5, 17.5, 23.7],
+    "human_full_motion_review": false,
+    "caption_readability_human_approved": false
+  },
+  "rights": {
+    "audio_redistribution": "unverified",
+    "translation_print_edition": "not independently established",
+    "translation_republication_terms": "QuranEnc conditional terms observed; no blanket clearance claimed",
+    "translation_rights_clearance_complete": false,
+    "arabic_font_external_use": "unverified",
+    "quran_text_and_translation_review": "pending"
+  },
+  "human_review": {
+    "arabic_text": false,
+    "translation": false,
+    "audio_listening": false,
+    "timing_alignment": false,
+    "visual_motion": false
+  },
+  "attachments": {
+    "caption": "caption_v2.txt",
+    "credits": "credits_v2_draft.txt",
+    "source_notes": "SOURCE_v2.md",
+    "manifest": "post_v2.json",
+    "poster": "poster_v2.png",
+    "qa_image": "qa_v2.png"
+  }
+}
