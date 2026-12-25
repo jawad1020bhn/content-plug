@@ -1,0 +1,22 @@
+POST-DESCRIPTION CREDIT — DRAFT; DO NOT POST UNTIL APPROVED
+Do not burn these credits into the video.
+
+Quran text and QF word-segment timing: Quran Foundation.
+Arabic: QPC Hafs / UthmanicHafs1Ver18 — King Fahd Glorious Quran Printing Complex (KFGQPC); external-use terms and attribution review pending.
+Reciter: Mohamed Siddiq El-Minshawi (Murattal), sources:
+https://audio.qurancdn.com/Minshawi/Murattal/mp3/003196.mp3
+https://audio.qurancdn.com/Minshawi/Murattal/mp3/003197.mp3
+
+English translation: Saheeh International text via QuranEnc key english_saheeh; QuranEnc listing title “English Translation - Noor International Center,” described as issued by Noor International Center; version 1.1.2, last updated 2025-06-24. Source: QuranEnc.com.
+Verse records:
+https://quranenc.com/api/v1/translation/aya/english_saheeh/3/196?without_footnotes_symbols=1
+https://quranenc.com/api/v1/translation/aya/english_saheeh/3/197?without_footnotes_symbols=1
+Version listing and terms:
+https://quranenc.com/api/v1/translations/list/en?localization=en
+https://quranenc.com/en/browse/english_saheeh/3/197
+QuranEnc’s published reuse terms are conditional; text is kept verbatim. Edition-specific and rights-holder review remains pending.
+
+Fonts: KFGQPC Uthmanic Hafs (terms pending) + Cormorant Garamond (SIL OFL 1.1).
+Timing: QF word segments for tracked El-Minshawi Murattal audio 3:196–197; no human listening/alignment review yet.
+
+No audio redistribution permission, Arabic font clearance, Quran text/translation approval, or independent listening/alignment signoff is implied. Nothing is uploaded automatically; no external post is authorized.

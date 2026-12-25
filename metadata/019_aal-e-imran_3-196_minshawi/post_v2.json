@@ -1,0 +1,124 @@
+{
+  "series": "quran",
+  "slot": "019",
+  "slug": "019_aal-e-imran_3-196_minshawi",
+  "version": "v2",
+  "status": "awaiting-human-review",
+  "approved": false,
+  "published": false,
+  "published_scope": "external distribution/social release; public source-repository availability is recorded separately",
+  "public_repository_publication": {
+    "authorized_by_user": true,
+    "repository_visibility": "public",
+    "scope": "GitHub source repository only",
+    "public_after_push_to_branch_and_pr": true,
+    "public_main_merge_requested": true,
+    "social_posting_or_promotion_authorized": false,
+    "human_review_and_rights_gates_cleared": false
+  },
+  "external_promotion_authorized": false,
+  "file": "outputs/quran-019_aal-e-imran_3-196_minshawi_en_1080x1920_v2.mp4",
+  "title": "Be Not Deceived / A Small Enjoyment | Aal-e-Imran 3:196–197 | Minshawi",
+  "canvas": "1080x1920",
+  "fps": 30,
+  "language": "en",
+  "duration_s": 24.5,
+  "source_audio_duration_s": 19.947375,
+  "video_frames": 735,
+  "video_duration_s": 24.5,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "bytes": 13689860,
+  "sha256": "9c3910613c5c34c287822d628f0f8f4b1e29e6c10e8eef2fb67c39d6e4c32ffd",
+  "credits_never_burned": true,
+  "surah": {
+    "name": "Aal-e-Imran",
+    "number": 3,
+    "ayah_range": "196–197"
+  },
+  "reciter": {
+    "name": "Mohamed Siddiq El-Minshawi",
+    "short_name": "Minshawi",
+    "qf_id": 9,
+    "style": "Murattal"
+  },
+  "translation": {
+    "working_label": "Saheeh International text via QuranEnc key english_saheeh; QuranEnc listing title English Translation - Noor International Center, issued by Noor International Center",
+    "resource_id": "english_saheeh",
+    "quranenc_version": "1.1.2",
+    "quranenc_last_updated": "2025-06-24",
+    "source": "https://quranenc.com/api/v1/translation/aya/english_saheeh/3/196?without_footnotes_symbols=1",
+    "source_3_197": "https://quranenc.com/api/v1/translation/aya/english_saheeh/3/197?without_footnotes_symbols=1",
+    "source_listing": "https://quranenc.com/api/v1/translations/list/en?localization=en",
+    "publisher_attribution_verified_from_listing": "Issued by Noor International Center",
+    "text_compared_verbatim_to_api": true,
+    "published_terms_are_conditional": true,
+    "underlying_print_edition_verified": false,
+    "rights_clearance_complete": false,
+    "human_translation_reviewed": false
+  },
+  "background": {
+    "type": "original deterministic procedural terrain and lighting",
+    "implementation": "tools/renderers/slot019-aal-e-imran/index.html",
+    "external_footage": false,
+    "real_place_depicted": false
+  },
+  "audio": {
+    "sources": [
+      {
+        "verse_key": "3:196",
+        "source": "https://audio.qurancdn.com/Minshawi/Murattal/mp3/003196.mp3",
+        "source_duration_s": 8.732875,
+        "source_sha256": "c477d44f0566ebd9df3f31412463c20051e71678b8709f1744ef883abeca6218",
+        "composition_start_s": 2.2
+      },
+      {
+        "verse_key": "3:197",
+        "source": "https://audio.qurancdn.com/Minshawi/Murattal/mp3/003197.mp3",
+        "source_duration_s": 11.2145,
+        "source_sha256": "9bb127370207c1eb65396d1e210faaed802c755e3fa1a18d2a9ce22010b77ffb",
+        "composition_start_s": 10.932875
+      }
+    ],
+    "authored_processing": "Unmodified source MP3 clips placed adjacently; encoded by HyperFrames as 48 kHz stereo AAC.",
+    "human_listening_reviewed": false,
+    "alignment_reviewed": false,
+    "redistribution_rights_verified": false
+  },
+  "motion": {
+    "concept": "Single procedural terrain field with visibly progressing camera/light keys and a warm moving beacon trail.",
+    "hook": "Be not deceived",
+    "hook_window_s": [
+      0,
+      2.2
+    ],
+    "ayah_spans": [
+      ["3:196", 3.3, 10.31],
+      ["3:197", 11.632875, 21.752875]
+    ],
+    "closing_reference_s": [22.05, 24.5],
+    "caption_style": "Full Arabic QPC Hafs verse and complete verbatim English text; no word-by-word karaoke."
+  },
+  "qa": {
+    "report": "qa_v2.json",
+    "image": "qa_v2.png",
+    "poster": "poster_v2.png",
+    "all_gates_pass": false,
+    "machine_checks_pass": true,
+    "human_reviewed": false,
+    "approved_for_posting": false,
+    "rights_clearance_complete": false
+  },
+  "duration_note": "The two full source MP3s total 19.947375 s. They begin at 2.2 s and 10.932875 s in a 24.5 s picture/AAC composition; the final picture ends after the recitation. No human listening/alignment review has been completed.",
+  "attachments": {
+    "caption": "caption_v2.txt",
+    "credits": "credits_v2_draft.txt",
+    "source_notes": "SOURCE_v2.md",
+    "qa_report": "qa_v2.json",
+    "qa_image": "qa_v2.png",
+    "poster": "poster_v2.png",
+    "v1_manifest_preserved": "post.json"
+  }
+}
